@@ -3,7 +3,7 @@
 Cada entrada indica la diferencia, su justificación y dónde está en el código o la
 configuración. Solo se atribuye al «diseño del T1» lo que el encargo del proyecto
 enumera como tal; el resto se declara como **decisión de implementación**. Las
-afirmaciones que dependen de Caddy recreado en WSL (estáticos, `m.js`, digest)
+afirmaciones que dependen de Caddy recreado en WSL (estáticos, `m.js`, recreación con la imagen fijada)
 figuran como **pendientes de verificación**.
 
 ## A. Diferencias de infraestructura
@@ -18,10 +18,9 @@ figuran como **pendientes de verificación**.
   `infra/caddy/Caddyfile` (`reverse_proxy cbs07-app:8000`); `compose.yaml` (alias
   `cbs07-app`).
 - **Exposición:** el servicio `app` no define `ports`, de modo que 8000 no se publica
-  al anfitrión. **Comprobación pendiente de ejecución por el usuario (WSL):**
-  `docker compose --env-file /dev/null port app 8000` debe fallar o no mostrar nada, y
-  `docker network inspect cbs07-t2-net --format '{{range .Containers}}{{.Name}} {{end}}'`
-  debe listar únicamente los contenedores de `app` y `caddy`.
+  al anfitrión. **Comprobado por el usuario en WSL (2026-12-17; salida aportada
+  por él):** el puerto 8000 de `app` no está publicado y la red `cbs07-t2-net` solo
+  contiene `cbs07-t2-caddy-1` y `cbs07-t2-app-1`.
 
 ### 2. HTTPS en el puerto 8443 (en lugar de 443)
 
@@ -59,8 +58,15 @@ figuran como **pendientes de verificación**.
   (`docker compose --env-file /dev/null up -d caddy`); el servicio de `/static/` por
   Caddy no se ha comprobado aquí. Tampoco se ha comprobado el `Content-Type` de
   `https://attacker.test:8443/m.js` (regla `@mjs` del `Caddyfile`).
-- **Pendiente:** fijar la imagen `caddy:2` por digest (RepoDigest) obtenido en WSL
-  (`compose.yaml`, TODO); no se ha verificado ningún digest.
+- **Imagen de Caddy fijada:** `caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7`
+  (`compose.yaml`; `scripts/verificar_host.sh` usa la misma referencia). Origen:
+  salida de WSL aportada por el usuario el 2026-12-17 (no verificada desde el
+  contenedor): `RepoDigests` = `caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7`, `caddy version` v2.11.9, `caddy
+  validate` válido (solo aviso de formato). Observación: el `Id` de la imagen
+  coincide con el RepoDigest, habitual con el almacén de imágenes containerd de
+  Docker.
+- **Pendiente:** que el usuario confirme la recreación de Caddy con la imagen fijada
+  (`docker compose --env-file /dev/null up -d caddy`).
 
 ### 5. Sin HSTS
 

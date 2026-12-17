@@ -25,8 +25,12 @@ for volumen in cbs07-t2_caddy_data cbs07-t2_caddy_config cbs07-t2-claude-persona
     docker volume inspect "$volumen" >/dev/null 2>&1 \
         || fallo "No existe el volumen anterior $volumen." 'Comprueba el contexto Docker. No se creará un volumen vacío que sustituya tus datos.'
 done
-imagen_caddy="$(docker image inspect caddy:2 --format '{{.Id}}')" \
-    || fallo 'No existe la imagen local caddy:2.' 'Revisa el contexto o recupera la imagen usada en el laboratorio.'
+# Debe coincidir con la imagen de caddy en compose.yaml (referencia fijada por digest).
+REF_CADDY='caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7'
+grep -qF -- "image: $REF_CADDY" "$RAIZ/compose.yaml" \
+    || fallo 'REF_CADDY de este script no coincide con la imagen de caddy en compose.yaml.' 'Actualiza ambos con la misma referencia.'
+imagen_caddy="$(docker image inspect "$REF_CADDY" --format '{{.Id}}')" \
+    || fallo "No existe localmente la imagen fijada $REF_CADDY." "En WSL: docker pull $REF_CADDY (solo en una instalación nueva; en la actual la imagen ya existe y no debe descargarse de nuevo)."
 mkdir -p "$RAIZ/.local"
 python3 - "$RAIZ" "$contexto" "$opciones" "$imagen_caddy" <<'PY'
 from datetime import datetime, timezone

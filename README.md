@@ -33,18 +33,18 @@ Indicación de dónde se ejecuta cada comando:
 
 - Django escucha en `0.0.0.0:8000` **dentro** del contenedor; ese puerto no se
   publica al anfitrión (el servicio `app` de `compose.yaml` no tiene `ports`) y en
-  la red `cbs07-t2-net` solo deben estar `app` y `caddy`. **Pendiente de ejecución
-  por el usuario (no comprobado):** en WSL,
-  `docker compose --env-file /dev/null port app 8000` debe fallar o no mostrar
-  nada, y
-  `docker network inspect cbs07-t2-net --format '{{range .Containers}}{{.Name}} {{end}}'`
-  debe listar únicamente los contenedores de `app` y `caddy`.
+  la red `cbs07-t2-net` solo deben estar `app` y `caddy`. **Comprobado por el
+  usuario en WSL (2026-12-17; salida aportada por él, no verificada desde el
+  contenedor):** `docker compose --env-file /dev/null port app 8000` indicó que no
+  está publicado, y `docker network inspect cbs07-t2-net` listó solo
+  `cbs07-t2-caddy-1` y `cbs07-t2-app-1`.
 - Estáticos: con `DEBUG=False` (valor por defecto; `LAB_DEBUG`) Django no los sirve.
   `collectstatic` los deja en `staticfiles/` (ignorado por Git; lo ejecuta el
   lanzador) y Caddy los sirve en `https://helpdesk.test:8443/static/` desde el
   montaje de solo lectura `./staticfiles:/var/www/helpdesk-static`. Tras actualizar
   `compose.yaml` hay que recrear Caddy (WSL, con `staticfiles/` ya creado):
-  `docker compose --env-file /dev/null up -d caddy`.
+  `docker compose --env-file /dev/null up -d caddy`. La recreación con la imagen
+  fijada por digest **queda pendiente de que el usuario la confirme**.
 - Cabeceras base de Django en todos los perfiles: `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: same-origin`, `Cache-Control: no-store` y `X-Lab-Profile` (perfil
   efectivo). La CSP depende del perfil (CT-05, sección 10). **No se define HSTS**
@@ -70,16 +70,22 @@ evidencias), `.devcontainer/local/`, `logs/` (registro de eventos de seguridad) 
 | Componente | Versión |
 | --- | --- |
 | Imagen `app` | `mcr.microsoft.com/devcontainers/javascript-node:24-bookworm@sha256:3c8ce4987c62687416c86d803e2bef2a193ed25b370ed4378992c3b154dd65d5` |
-| Imagen `caddy` | `caddy:2`, con `pull_policy: never` (etiqueta **local**; hay que tenerla ya en el Docker de WSL) |
+| Imagen `caddy` | `caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7`, con `pull_policy: never` (la imagen debe existir ya en el Docker de WSL) |
 | Feature Python | `ghcr.io/devcontainers/features/python:1.8.2` fijada por `devcontainer-lock.json`; Python 3.13.18 |
 | Python / Django | 3.13.18 / Django 5.2.20 (ver `requirements.txt`) |
 | Pruebas de navegador | Playwright 1.66.0 y Chromium (ver `requirements-navegador.txt`) |
 
-**Pendiente (TODO también en `compose.yaml`):** fijar Caddy por digest real
-obtenido en WSL. `caddy:2` es una etiqueta móvil local. `.local/infraestructura.json`
-registra el *ID de imagen local* (`sha256:…`), que **no** es un RepoDigest
-descargable. Falta fijar Caddy por digest; no se ha comprobado ningún digest
-publicable.
+**Caddy fijado por digest.** Datos aportados por el usuario desde WSL el 2026-12-17
+(no verificados desde el contenedor, donde no hay Docker): `RepoDigests` =
+`caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7`; `caddy version` = v2.11.9; `caddy validate`: configuración válida
+(solo aviso de formato). El `Id` local de la imagen coincide con el RepoDigest
+(habitual con el almacén de imágenes containerd de Docker). Con digest, Docker
+resuelve la imagen por digest; la etiqueta `2.11.9` es informativa.
+`scripts/verificar_host.sh` inspecciona esa misma referencia (definida también en
+`compose.yaml`; deben coincidir) y, si falta localmente, indica
+`docker pull` (solo en una instalación nueva). Tras cambiar `compose.yaml` hay que
+recrear Caddy en WSL (`docker compose --env-file /dev/null up -d caddy`); esa
+recreación con la imagen fijada **está pendiente de que el usuario la confirme**.
 
 ### Marcador de XSS
 
@@ -164,9 +170,10 @@ instalada en Windows. La red también puede crearse a mano:
 
 ### 4.4 Imagen de Caddy (WSL) [no reprobado]
 
-La imagen `caddy:2` debe existir localmente (`docker image inspect caddy:2`); el
-Compose no la descarga. Descargarla (`docker pull caddy:2`) es una decisión de la
-instalación nueva y queda como pendiente fijarla por digest.
+La imagen fijada (`caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7`) debe existir localmente
+(`docker image inspect` con esa referencia); el Compose no la descarga
+(`pull_policy: never`). Descargarla (`docker pull caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7`) es una decisión
+de la instalación nueva; en la instalación actual ya existe.
 
 ### 4.5 Abrir el contenedor (WSL y VS Code) [probado en el entorno actual]
 
@@ -370,6 +377,9 @@ benignos con tildes y comillas; comprueba que el perfil de la cabecera
 CSP de consola en C, que `borrador.js` llegue desde `/static/` con 200 y sin
 `X-Lab-Profile`, y deja `resumen.json` y capturas en `.local/navegador-<marca>/`.
 No borra lo que crea: `navegador.sh` restaura la base antes de cada ejecución.
+En `flujo_perfiles` del perfil A, los casos de atributo (`value` de la búsqueda y
+`title` de soporte) salen N/A por diseño: CT-02 está apagado en A, de modo que no hay
+escape que comprobar.
 Código de salida distinto de 0 si falla algún caso. Ambas comparten
 `pruebas_navegador/comun.py` (protecciones de `LAB_DB_PATH`, CA temporal).
 
@@ -602,15 +612,14 @@ Resumen; el detalle completo con justificaciones y ubicación en el código est�
 
 ## 15. Pendientes
 
-- Fijar `caddy` por digest (obtenido en WSL).
 - Generar `requirements.txt` con `pip-tools` (no instalado): pendiente; los
   requisitos usan `==` de forma manual.
-- Comprobar en WSL que `app:8000` no se publica y la red solo tiene `app` y `caddy`
-  (sección 2).
 - Reproducción completa en un entorno limpio: hito 9.
 - Pasos de instalación **no reprobados** en este hito: 4.1–4.4 (red/volúmenes/imagen
   en instalación nueva), 4.9 (exportación y confianza de la CA, hosts de Windows),
   copia de la plantilla del perfil (4.2) y apertura del contenedor desde cero.
+- Pendiente: que el usuario confirme la recreación de Caddy en WSL con la imagen
+  fijada por digest (`docker compose --env-file /dev/null up -d caddy`).
 - Pendiente de verificación tras recrear Caddy en WSL: estáticos en
   `https://helpdesk.test:8443/static/` servidos por Caddy, `Content-Type` de
   `https://attacker.test:8443/m.js` y el montaje `./staticfiles`.
