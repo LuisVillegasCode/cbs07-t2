@@ -4,6 +4,9 @@ from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
+from config.politica import aplicar_politica
+from config.seguridad import registrar_evento
+
 from .acceso import obtener_ticket, puede_cambiar_estado, tickets_visibles
 from .forms import BusquedaForm, ComentarioForm, EstadoForm, TicketForm
 from .models import Ticket
@@ -83,8 +86,8 @@ def comentar(request, pk):
                   contexto_detalle(request, ticket, comentario_form=formulario), status=400)
 
 
+@aplicar_politica
 @login_required
-@require_POST
 def cambiar_estado(request, pk):
     ticket = obtener_ticket(request.user, pk)
     formulario = EstadoForm(request.POST)
@@ -93,8 +96,13 @@ def cambiar_estado(request, pk):
                       contexto_detalle(request, ticket, estado_form=formulario), status=400)
     nuevo_estado = formulario.cleaned_data["estado"]
     if not puede_cambiar_estado(request.user, ticket, nuevo_estado):
+        registrar_evento(request, "permiso_denegado", 403, ticket=ticket.pk,
+                         estado_anterior=ticket.estado, estado_nuevo=nuevo_estado)
         raise PermissionDenied("No tienes permiso para realizar este cambio de estado.")
     if ticket.estado != nuevo_estado:
+        anterior = ticket.estado
         ticket.estado = nuevo_estado
         ticket.save(update_fields=["estado"])
+        registrar_evento(request, "cambio_estado", 302, ticket=ticket.pk,
+                         estado_anterior=anterior, estado_nuevo=nuevo_estado)
     return redirect("tickets:detalle", pk=ticket.pk)

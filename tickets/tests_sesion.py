@@ -10,9 +10,10 @@ from datetime import datetime, timedelta, timezone as tz
 from unittest import mock
 
 from django.contrib.auth import get_user_model
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
+from config.lab import cargar
 from config.sesion import CLAVE_ACTIVIDAD, CLAVE_AUTENTICACION
 from .models import Comentario, Ticket
 
@@ -207,6 +208,7 @@ class SesionTests(TestCase):
             self.assert_login(self.detalle(), self.url_detalle())
 
     # --- Cookie ------------------------------------------------------------
+    @override_settings(LAB=cargar({}))  # asume el perfil por defecto C (SameSite=Lax)
     def test_atributos_de_la_cookie_tras_login(self):
         with reloj(T0):
             r = self.login()

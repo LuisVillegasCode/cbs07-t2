@@ -1,0 +1,148 @@
+"""Interruptores del laboratorio (PoC XSS/CSRF).
+
+Una sola aplicación cuyos controles se encienden/apagan solo por variables de
+entorno + reinicio (nunca desde una petición). Perfil por defecto: C (seguro).
+
+Acceso: ``settings.LAB`` es un objeto inmutable (dataclass frozen) con los
+atributos ``perfil`` (efectivo), ``perfil_base``, ``ct02``, ``ct03``, ``ct05``,
+``ct06``, ``ct07`` y ``ct08``. Siempre se lee ``settings.LAB`` en tiempo de
+petición/renderizado, nunca se copia a variables de módulo.
+
+Variables: LAB_PROFILE (A, B, S, C, D1, D2, D1D2, M, L, G; ausente o vacía = C)
+y sobrescrituras opcionales LAB_CT02..LAB_CT08 (vacías = ausentes). Los valores
+se comparan de forma exacta (solo se recortan espacios en los extremos); un
+valor desconocido detiene el arranque con ImproperlyConfigured.
+"""
+import logging
+from dataclasses import dataclass
+from typing import Mapping
+
+from django.apps import AppConfig
+from django.core.exceptions import ImproperlyConfigured
+
+CONTROLES = ("CT02", "CT03", "CT05", "CT06", "CT07", "CT08")
+
+VALORES_VALIDOS = {
+    "CT02": ("off", "d1", "on"),
+    "CT03": ("off", "on"),
+    "CT05": ("off", "d2", "strict"),
+    "CT06": ("off", "on"),
+    "CT07": ("off", "on"),
+    "CT08": ("none", "lax"),
+}
+
+PERFILES = {
+    "A": ("off", "off", "off", "off", "off", "none"),
+    "B": ("on", "on", "off", "on", "off", "none"),
+    "S": ("off", "off", "strict", "off", "off", "none"),
+    "C": ("on", "on", "strict", "on", "on", "lax"),
+    "D1": ("d1", "off", "off", "off", "off", "none"),
+    "D2": ("off", "off", "d2", "off", "off", "none"),
+    "D1D2": ("d1", "off", "d2", "off", "off", "none"),
+    "M": ("off", "off", "off", "off", "on", "none"),
+    "L": ("off", "off", "off", "off", "off", "lax"),
+    "G": ("off", "off", "off", "on", "on", "none"),
+}
+PERFIL_POR_DEFECTO = "C"
+
+
+@dataclass(frozen=True)
+class Lab:
+    perfil: str
+    perfil_base: str
+    ct02: str
+    ct03: str
+    ct05: str
+    ct06: str
+    ct07: str
+    ct08: str
+
+    def valores(self):
+        return {c: getattr(self, c.lower()) for c in CONTROLES}
+
+    def resumen(self):
+        pares = " ".join(f"{c}={v}" for c, v in self.valores().items())
+        return f"perfil={self.perfil} base={self.perfil_base} {pares}"
+
+
+def _leer(entorno, nombre):
+    valor = entorno.get(nombre)
+    return (valor or "").strip()
+
+
+def cargar(entorno: Mapping) -> Lab:
+    base = _leer(entorno, "LAB_PROFILE") or PERFIL_POR_DEFECTO
+    if base not in PERFILES:
+        raise ImproperlyConfigured(
+            f"LAB_PROFILE inválido: {base!r}. Valores válidos: {', '.join(PERFILES)}."
+        )
+    valores = dict(zip(CONTROLES, PERFILES[base]))
+    sobrescrito = False
+    for control in CONTROLES:
+        nombre = f"LAB_{control}"
+        valor = _leer(entorno, nombre)
+        if not valor:
+            continue
+        if valor not in VALORES_VALIDOS[control]:
+            raise ImproperlyConfigured(
+                f"{nombre} inválido: {valor!r}. Valores válidos: "
+                f"{', '.join(VALORES_VALIDOS[control])}."
+            )
+        valores[control] = valor
+        sobrescrito = True
+    perfil = f"CUSTOM({base})" if sobrescrito else base
+    return Lab(perfil, base, **{c.lower(): v for c, v in valores.items()})
+
+
+def contexto(request):
+    """Context processor: expone el objeto LAB (valores de lista blanca)."""
+    from django.conf import settings
+
+    return {"lab": settings.LAB}
+
+
+_SAMESITE = {"none": "None", "lax": "Lax"}
+
+
+def samesite_para(lab):
+    return _SAMESITE[lab.ct08]
+
+
+class LabMiddleware:
+    """Debe ir PRIMERO en MIDDLEWARE (su respuesta se procesa al final).
+
+    - Añade X-Lab-Profile a toda respuesta.
+    - CT-08: fija SameSite de la cookie de sesión según settings.LAB.
+    El perfil nunca se lee de la petición.
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        from django.conf import settings
+
+        response = self.get_response(request)
+        lab = settings.LAB
+        response["X-Lab-Profile"] = lab.perfil
+        # Nada se cachea en intermediarios/navegador (no reutilizar nonces ni
+        # páginas autenticadas). Se aplica a todas las respuestas de Django.
+        response["Cache-Control"] = "no-store"
+        morsel = response.cookies.get(settings.SESSION_COOKIE_NAME)
+        if morsel is not None:
+            morsel["samesite"] = samesite_para(lab)
+        return response
+
+
+class LabConfig(AppConfig):
+    name = "config.lab"
+    label = "lab_config"
+    _registrado = False
+
+    def ready(self):
+        from django.conf import settings
+
+        if LabConfig._registrado:
+            return
+        LabConfig._registrado = True
+        logging.getLogger("laboratorio").info("Laboratorio iniciado: %s", settings.LAB.resumen())

@@ -14,9 +14,14 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
+from config import lab
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".local" / "django.env")
+
+# Interruptores del laboratorio (valor inválido => ImproperlyConfigured).
+LAB = lab.cargar(os.environ)
 
 
 # Quick-start development settings - unsuitable for production
@@ -35,6 +40,7 @@ ALLOWED_HOSTS = ["helpdesk.test"]
 
 INSTALLED_APPS = [
     "config.sesion.SesionConfig",
+    "config.lab.LabConfig",
     "tickets",
     'django.contrib.admin',
     'django.contrib.auth',
@@ -45,7 +51,11 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'config.lab.LabMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    # CSP justo tras SecurityMiddleware: su respuesta cubre también los rechazos
+    # de CSRF y de sesión posteriores; el nonce existe antes de renderizar.
+    'config.csp.LabCSPMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -67,6 +77,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'config.lab.contexto',
             ],
         },
     },
@@ -134,7 +145,8 @@ SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_NAME = "__Host-helpdesk"
 SESSION_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = "Lax"
+# Valor inicial coherente con LAB; la cookie real la fija LabMiddleware (CT-08).
+SESSION_COOKIE_SAMESITE = lab.samesite_para(LAB)
 SESSION_COOKIE_PATH = "/"
 SESSION_COOKIE_DOMAIN = None
 
@@ -152,6 +164,7 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 CSRF_USE_SESSIONS = True
 CSRF_TRUSTED_ORIGINS = []
+CSRF_FAILURE_VIEW = "config.politica.fallo_csrf"
 # END LAB HTTPS
 
 
@@ -160,3 +173,29 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "tickets:lista"
 LOGOUT_REDIRECT_URL = "login"
 # END LAB AUTH
+
+
+# Registro: "laboratorio" a consola (otras entregas añaden más loggers aquí).
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
+        # El mensaje ya es una línea JSON: se emite tal cual.
+        "crudo": {"format": "%(message)s"},
+    },
+    "handlers": {
+        "consola": {"class": "logging.StreamHandler", "formatter": "simple"},
+        "seguridad_consola": {
+            "class": "logging.StreamHandler",
+            "formatter": "crudo",
+            "stream": "ext://sys.stdout",
+        },
+    },
+    "loggers": {
+        # Eventos de seguridad (JSON por línea). Otras entregas añaden aquí el
+        # archivo logs/security.jsonl a la lista de handlers.
+        "seguridad": {"handlers": ["seguridad_consola"], "level": "INFO", "propagate": False},
+        "laboratorio": {"handlers": ["consola"], "level": "INFO", "propagate": False},
+    },
+}

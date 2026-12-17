@@ -9,3 +9,7 @@
     color: #a00000;
     font-weight: bold;
 }
+.comentario-contenido {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

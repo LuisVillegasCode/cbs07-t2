@@ -58,13 +58,24 @@
         return "";
     }
 
+    // CT-03: por defecto (valor ausente o distinto de "off") se pinta como
+    // texto. Solo el perfil debil ("off") interpreta HTML.
+    function pintar(valor) {
+        if (document.body.dataset.ct03 === "off") {
+            vista.innerHTML = valor;
+        } else {
+            vista.textContent = valor;
+        }
+    }
+
     function actualizar() {
         var valor = area.value;
-        vista.textContent = valor;
         var n = longitud(valor);
+        // Se valida el maximo ANTES de pintar: si excede, la vista queda vacia.
+        pintar(n > MAX ? "" : valor);
         contador.textContent = n + " / " + MAX;
         var visible = valor !== "";
-        vista.hidden = !visible;
+        vista.hidden = !visible || n > MAX;
         contador.hidden = !visible;
         btnEnlace.hidden = !visible;
         btnDescartar.hidden = !(visible || location.hash !== "" || pendiente !== null);
