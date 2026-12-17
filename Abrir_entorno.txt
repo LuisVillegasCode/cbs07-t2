@@ -1,0 +1,110 @@
+GUÍA DE INICIO — CBS07 T2
+Configuración actual: app y Caddy mediante Compose; Django se inicia dentro de Personal.
+
+1. ENTRAR A WSL
+En PowerShell de Windows:
+	wsl.exe -d Ubuntu-24.04 --cd <RUTA_DEL_REPOSITORIO>
+
+2. ABRIR EL PROYECTO
+En WSL:
+	docker context use rootless
+	docker info --format '{{json .SecurityOptions}}'
+	code .
+
+3. ABRIR EL CONTENEDOR PERSONAL
+En VS Code: Ctrl+Shift+P → Dev Containers: Reopen in Container.
+Selecciona “CBS07 T2 - Personal” si lo solicita.
+VS Code prepara app y Caddy.
+Confirma que la terminal muestre: node ➜ /workspaces/cbs07-t2
+
+4. INICIAR EL LABORATORIO
+Dentro del contenedor Personal:
+	cd /workspaces/cbs07-t2
+	bash scripts/dev.sh
+
+No necesitas activar .venv: el lanzador selecciona su Python.
+Espera “LABORATORIO ACTIVO” y mantén esa terminal abierta.
+Abre en Chrome o Edge de Windows:
+	https://helpdesk.test:8443/login/
+	https://attacker.test:8443/
+	https://evil.helpdesk.test:8443/
+
+Credenciales: .local/credenciales_laboratorio.json.
+El lanzador ya está instalado; no copies nuevamente el antiguo dev.sh de WSL.
+
+5. DETENER O REINICIAR
+Ctrl+C en la terminal del lanzador detiene únicamente su Django.
+Para reiniciar, también después de cambiar código, ejecuta dentro de Personal:
+	bash scripts/dev.sh
+
+Cerrar la ventana Personal solicita detener app y Caddy.
+Los datos y volúmenes persistentes se conservan.
+
+PROBLEMAS FRECUENTES
+
+• La terminal muestra PS y una ruta \\wsl.localhost:
+  Estás en PowerShell. Repite los pasos 1 a 3.
+
+• Docker no responde:
+  En WSL:
+	systemctl --user status docker
+  Si el servicio está instalado y detenido:
+	systemctl --user start docker
+
+• Falla la apertura de Personal:
+  Revisa la salida de Dev Containers; la comprobación [host] indica la causa.
+
+• Falta la red cbs07-t2-net:
+  Normalmente se prepara al abrir Personal. Si no pudo crearse, revisa en WSL:
+	docker network inspect cbs07-t2-net
+  Si confirma que no existe:
+	docker network create cbs07-t2-net
+  Reintenta abrir Personal.
+
+• Falta un volumen:
+  Comprueba el contexto y los volúmenes en WSL:
+	docker context show
+	docker volume ls --filter name=cbs07-t2
+  Revisa los existentes antes de crear sustitutos, especialmente el de la CA.
+
+• Puerto 8000 ocupado:
+  Detén el Django o lanzador anterior con Ctrl+C en su terminal.
+  Después inicia bash scripts/dev.sh dentro de Personal.
+
+• “Permission denied” al cargar caddy-root.crt:
+  Dentro de Personal, permite leer el certificado público:
+	sudo chmod 0644 .local/caddy-root.crt
+  Vuelve a ejecutar el lanzador.
+
+• Conexión rechazada en 8443 o HTTP 502:
+  Revisa en WSL:
+	cd <RUTA_DEL_REPOSITORIO>
+	docker compose --env-file /dev/null ps -a
+	docker compose --env-file /dev/null logs --tail 30 caddy
+  Si Caddy está detenido:
+	docker compose --env-file /dev/null up -d caddy
+  Después reinicia el lanzador dentro de Personal.
+
+• Error del lanzador:
+  Dentro de Personal, consulta la ruta de registros que mostró:
+	tail -n 60 RUTA_DE_REGISTROS/lanzador.log
+	tail -n 60 RUTA_DE_REGISTROS/django.log
+  Sustituye RUTA_DE_REGISTROS por la ruta de esa ejecución.
+
+• Error al leer .env desde Compose:
+  El secreto ahora está en .local/django.env.
+  No recrees .env en la raíz. Si existen ambos, revisa antes de moverlos.
+  Para diagnóstico manual de Compose conserva --env-file /dev/null.
+
+• “DisallowedHost” al abrir localhost:
+  Usa el dominio HTTPS del laboratorio:
+	https://helpdesk.test:8443/login/
+
+• Migraciones pendientes:
+  Dentro de Personal, revisa y aplica:
+	.venv/bin/python manage.py showmigrations --plan
+	.venv/bin/python manage.py migrate
+  Después ejecuta:
+	bash scripts/dev.sh
+
+Documentación completa (primera instalación, restauración, pruebas, diagnóstico): README.md

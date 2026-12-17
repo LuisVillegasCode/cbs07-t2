@@ -1,0 +1,6 @@
+asgiref==3.13.0
+Django==5.2.20
+django-csp==4.0
+packaging==26.4
+python-dotenv==1.2.4
+sqlparse==0.6.1

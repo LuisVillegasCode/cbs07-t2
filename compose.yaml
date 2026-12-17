@@ -1,0 +1,58 @@
+name: cbs07-t2
+
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/javascript-node:24-bookworm@sha256:3c8ce4987c62687416c86d803e2bef2a193ed25b370ed4378992c3b154dd65d5
+    init: true
+    user: node
+    working_dir: /workspaces/cbs07-t2
+    command: ["sleep", "infinity"]
+    security_opt:
+      - seccomp=unconfined
+    environment:
+      DISABLE_AUTOUPDATER: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/workspaces/cbs07-t2
+      - claude_personal:/home/node/.claude
+      - codex_personal:/home/node/.codex
+    networks:
+      laboratorio:
+        aliases:
+          - cbs07-app
+
+  caddy:
+    image: caddy:2
+    pull_policy: never
+    ports:
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      laboratorio:
+        aliases:
+          - helpdesk.test
+          - attacker.test
+          - evil.helpdesk.test
+
+networks:
+  laboratorio:
+    external: true
+    name: cbs07-t2-net
+
+volumes:
+  caddy_data:
+    external: true
+    name: cbs07-t2_caddy_data
+  caddy_config:
+    external: true
+    name: cbs07-t2_caddy_config
+  claude_personal:
+    external: true
+    name: cbs07-t2-claude-personal
+  codex_personal:
+    external: true
+    name: cbs07-t2-codex-personal

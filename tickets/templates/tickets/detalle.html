@@ -1,0 +1,65 @@
+{% extends "tickets/base.html" %}
+{% load static %}
+{% block titulo %}Detalle del ticket · Helpdesk{% endblock %}
+{% block contenido %}
+    <h2>T-{{ ticket.pk|stringformat:"02d" }}: {{ ticket.titulo }}</h2>
+    <p>Propietario: {{ ticket.propietario.username }}</p>
+    <p>Estado: {{ ticket.get_estado_display }}</p>
+    <h3>Descripción</h3>
+    <p>{{ ticket.descripcion|linebreaksbr }}</p>
+
+    <h3>Estado del ticket</h3>
+    {{ estado_form.errors }}
+    {% if puede_cerrar %}
+        <form method="post" action="{% url 'tickets:estado' ticket.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="estado" value="cerrado">
+            <button type="submit">Cerrar ticket</button>
+        </form>
+    {% endif %}
+    {% if puede_reabrir %}
+        <form method="post" action="{% url 'tickets:estado' ticket.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="estado" value="abierto">
+            <button type="submit">Reabrir ticket</button>
+        </form>
+    {% endif %}
+
+    <h3>Comentarios</h3>
+    {% for comentario in comentarios %}
+        <article>
+            <p>{{ comentario.autor.username }} — {{ comentario.creado_en|date:"Y-m-d H:i:s" }}</p>
+            <p>{{ comentario.contenido|linebreaksbr }}</p>
+        </article>
+    {% empty %}<p>Este ticket todavía no tiene comentarios.</p>{% endfor %}
+
+    <h3>Agregar comentario</h3>
+    <form method="post" action="{% url 'tickets:comentar' ticket.pk %}">
+        {% csrf_token %}
+        {{ comentario_form.as_p }}
+        <button type="submit">Publicar comentario</button>
+    </form>
+
+    <section id="borrador-panel" aria-labelledby="borrador-titulo" data-max="2000">
+        <h3 id="borrador-titulo">Vista previa del borrador</h3>
+        <p id="borrador-estado" role="status" aria-live="polite"></p>
+        <p id="borrador-error" role="alert" hidden></p>
+        <div id="borrador-aviso" hidden>
+            <p>El comentario ya tiene texto. El enlace contiene otro borrador.</p>
+            <button type="button" id="borrador-reemplazar">Reemplazar por el borrador del enlace</button>
+        </div>
+        <p id="borrador-contador" hidden>0 / 2000</p>
+        <pre id="borrador-vista" class="borrador-vista" hidden></pre>
+        <p>
+            <button type="button" id="borrador-enlace-boton" hidden>Obtener enlace del borrador</button>
+            <button type="button" id="borrador-descartar" hidden>Descartar borrador</button>
+        </p>
+        <p id="borrador-enlace-bloque" hidden>
+            <label for="borrador-enlace">Enlace compartible</label>
+            <input type="text" id="borrador-enlace" readonly size="60">
+        </p>
+        <noscript><p>La vista previa requiere JavaScript; el formulario funciona sin él.</p></noscript>
+    </section>
+    <link rel="stylesheet" href="{% static 'tickets/borrador.css' %}">
+    <script src="{% static 'tickets/borrador.js' %}" defer></script>
+{% endblock %}

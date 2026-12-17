@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Helpdesk CBS07{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>Helpdesk CBS07</h1>
+        {% if user.is_authenticated %}
+            <p>Usuario: {{ user.username }}</p>
+            <nav>
+                <a href="{% url 'tickets:lista' %}">Tickets</a>
+                <a href="{% url 'tickets:crear' %}">Nuevo ticket</a>
+            </nav>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        {% endif %}
+    </header>
+    <hr>
+    <main>{% block contenido %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+    admin off
+    auto_https disable_redirects
+    skip_install_trust
+}
+
+https://helpdesk.test:8443 {
+    tls internal
+
+    reverse_proxy cbs07-app:8000 {
+        header_up X-Forwarded-Proto https
+    }
+}
+
+https://attacker.test:8443 {
+    tls internal
+    root * /srv/attacker
+    file_server
+}
+
+https://evil.helpdesk.test:8443 {
+    tls internal
+    root * /srv/evil
+    file_server
+}

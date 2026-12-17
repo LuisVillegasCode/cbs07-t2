@@ -1,0 +1,44 @@
+# --- Entorno local del Dev Container y herramientas del asistente ---
+.devcontainer/local/
+.claude/
+.codex/
+.local/
+
+# --- Entornos virtuales ---
+.venv/
+.venv-*/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+
+# --- Variables de entorno y secretos (solo se versiona .env.example) ---
+.env
+.env.*
+!.env.example
+
+# --- Bases de datos SQLite (desarrollo, respaldos y temporales de pruebas) ---
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# --- Registros ---
+logs/
+
+# --- Caddy: datos, configuración generada, claves y certificados ---
+caddy_data/
+caddy_config/
+*.key
+*.pem
+*.crt
+
+# --- Resultados de Playwright (trazas, capturas, informes) ---
+test-results/
+playwright-report/
+blob-report/
+
+# --- Salida de collectstatic ---
+staticfiles/

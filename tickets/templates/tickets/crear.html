@@ -1,0 +1,10 @@
+{% extends "tickets/base.html" %}
+{% block titulo %}Nuevo ticket · Helpdesk{% endblock %}
+{% block contenido %}
+    <h2>Nuevo ticket</h2>
+    <form method="post" action="{% url 'tickets:crear' %}">
+        {% csrf_token %}
+        {{ formulario.as_p }}
+        <button type="submit">Crear ticket</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,31 @@
+{
+    "name": "CBS07 T2 - Personal",
+    "remoteUser": "node",
+    "updateRemoteUserUID": false,
+    "workspaceFolder": "/workspaces/cbs07-t2",
+    "features": {
+        "ghcr.io/devcontainers/features/python:1.8.2": {
+            "version": "3.13.18",
+            "installTools": false,
+            "installJupyterlab": false
+        }
+    },
+    "postCreateCommand": "sudo chown node:node /home/node/.claude /home/node/.codex && npm install -g @anthropic-ai/claude-code@2.1.332 @openai/codex@0.172.0 && git config --global --add safe.directory /workspaces/cbs07-t2",
+    "dockerComposeFile": "../../compose.yaml",
+    "service": "app",
+    "runServices": [
+        "app",
+        "caddy"
+    ],
+    "shutdownAction": "stopCompose",
+    "initializeCommand": [
+        "bash",
+        "${localWorkspaceFolder}/scripts/verificar_host.sh"
+    ],
+    "portsAttributes": {
+        "8000": {
+            "label": "Django interno: usar helpdesk.test:8443",
+            "onAutoForward": "ignore"
+        }
+    }
+}

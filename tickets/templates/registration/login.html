@@ -1,0 +1,13 @@
+{% extends "tickets/base.html" %}
+
+{% block titulo %}Iniciar sesión · Helpdesk{% endblock %}
+
+{% block contenido %}
+    <h2>Iniciar sesión</h2>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit">Ingresar</button>
+    </form>
+{% endblock %}

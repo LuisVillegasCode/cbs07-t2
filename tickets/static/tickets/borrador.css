@@ -1,0 +1,11 @@
+.borrador-vista {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 1px solid #999;
+    padding: 0.5em;
+    min-height: 2em;
+}
+#borrador-error {
+    color: #a00000;
+    font-weight: bold;
+}
