@@ -93,6 +93,11 @@ class LimitesSesionMiddleware:
                 registrar_evento(request, "sesion_expirada", 302, motivo=motivo)
                 request._sesion_expirada = True  # evita registrar además "logout"
                 logout(request)
+                if request.path == "/csp-report/":
+                    # El navegador puede adjuntar una cookie caducada al enviar
+                    # informes CSP: la sesión se invalida igualmente, pero no se
+                    # redirige (el endpoint es anónimo y devuelve 204/4xx).
+                    return self.get_response(request)
                 if request.method in ("GET", "HEAD"):
                     return redirect_to_login(request.get_full_path())
                 # Métodos no seguros: sin next (la ruta del POST no admite GET).
