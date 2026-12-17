@@ -118,7 +118,7 @@ figuran como **pendientes de verificación**.
   (`SESSION_COOKIE_AGE` = `LAB_SESSION_IDLE_SECONDS`, 900), un middleware propio
   aplica la vida máxima absoluta (`LAB_SESSION_MAX_SECONDS`, 14400), repite la
   comprobación de inactividad y detecta sesiones caducadas por inactividad
-  (cookie presente con sesión inexistente; motivo `inactividad_o_invalida`).
+  (cookie presente con sesión inexistente; motivo `inactividad_o_invalida`). Motivos de `sesion_expirada`: `vida_maxima` (marca de autenticación con la sesión aún viva), `inactividad` (middleware con la sesión aún viva), `inactividad_o_invalida` (sesión ya inexistente en el almacén) y `sin_marcas`.
 - **Justificación:** Django no ofrece una vida máxima absoluta; la actividad no debe
   reiniciarla.
 - **Dónde:** `config/sesion.py` (`LimitesSesionMiddleware`); `config/settings.py`;

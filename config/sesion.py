@@ -13,6 +13,9 @@ Semántica (enteros en segundos de época; límites con ``>=``):
   actividad reciente; la actividad NO reinicia este máximo;
 - expira si ahora - actividad >= SESION_INACTIVIDAD_MAXIMA (900 s por defecto);
   además Django caduca la sesión en servidor con SESSION_COOKIE_AGE = inactividad;
+- motivos de ``sesion_expirada``: ``vida_maxima`` (marca de autenticación, sesión
+  aún viva), ``inactividad`` (marca de actividad, sesión aún viva),
+  ``inactividad_o_invalida`` (la sesión ya no existe en el almacén) y ``sin_marcas``;
 - sesión autenticada sin marcas válidas (o con marcas en el futuro respecto a
   la autenticación) se trata como inválida y exige nueva autenticación.
 """
@@ -64,7 +67,7 @@ class LimitesSesionMiddleware:
       al login SIN next; GET/HEAD siguen su flujo (login_required añade next).
     - Defensa en profundidad (sesión viva en servidor): si el middleware detecta
       ahora - actividad >= inactividad (motivo ``inactividad``), ahora - autenticación
-      >= vida máxima (``duracion_maxima``, la actividad no la reinicia) o marcas
+      >= vida máxima (``vida_maxima``, la actividad no la reinicia) o marcas
       ausentes/incoherentes (``sin_marcas``), hace logout (flush) y redirige.
     - /csp-report/ nunca redirige (el navegador adjunta cookies caducadas); la
       sesión se invalida igualmente.
@@ -96,7 +99,7 @@ class LimitesSesionMiddleware:
             if inicio is None or actividad is None or inicio > ahora or not inicio <= actividad <= ahora:
                 motivo = "sin_marcas"
             elif ahora - inicio >= settings.SESION_DURACION_MAXIMA:
-                motivo = "duracion_maxima"
+                motivo = "vida_maxima"
             elif ahora - actividad >= settings.SESION_INACTIVIDAD_MAXIMA:
                 motivo = "inactividad"
             else:

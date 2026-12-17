@@ -330,12 +330,22 @@ class VidaMaximaTests(CicloBase):
                 self.assertEqual(self.client.get(reverse("tickets:lista"), **RED).status_code, 200)
         with reloj(T0 + 299 * SEG):
             self.assertEqual(self.client.get(reverse("tickets:lista"), **RED).status_code, 200)
+        # La sesión sigue viva en el almacén y la marca de autenticación es la causa.
+        from django.contrib.sessions.models import Session
+        with reloj(T0 + 299 * SEG):
+            marcas = self.client.session
+            clave = marcas.session_key
+            autenticacion, actividad = marcas[CLAVE_AUTENTICACION], marcas[CLAVE_ACTIVIDAD]
+        self.assertTrue(Session.objects.filter(session_key=clave).exists())
+        self.assertEqual(autenticacion, int(T0.timestamp()))
+        self.assertEqual(actividad, int(T0.timestamp()) + 299)  # actividad reciente
         with reloj(T0 + 300 * SEG), self.assertLogs("seguridad", "INFO") as cm:
             r = self.client.get(reverse("tickets:lista"), **RED)  # 1 s desde la actividad
         self.assertEqual(r["Location"], reverse("login") + "?next=" + reverse("tickets:lista"))
         (e,) = [e for e in self.eventos(cm) if e["evento"] == "sesion_expirada"]
-        self.assertEqual((e["motivo"], e["usuario"]), ("duracion_maxima", "cic"))
+        self.assertEqual((e["motivo"], e["usuario"]), ("vida_maxima", "cic"))
         self.assertEqual([x for x in self.eventos(cm) if x["evento"] == "logout"], [])
+        self.assertFalse(Session.objects.filter(session_key=clave).exists())  # logout (flush)
 
     def test_post_a_max_sin_next_y_sin_efectos(self):
         with reloj(T0):

@@ -56,6 +56,21 @@ def caso(nombre, condicion, detalle=""):
     return condicion
 
 
+def caso_atributo(nombre, condicion, detalle=""):
+    """Valor con comillas en un atributo HTML: solo exigible con CT-02 activo.
+
+    En el perfil A (CT-02 off) la salida es cruda por diseño y las comillas rompen
+    el atributo: se registra N/A (no es un fallo de la aplicación).
+    """
+    if PERFIL == "A":
+        print(f"N/A {nombre} (CT-02 off: salida cruda por diseño; resultado observado: "
+              f"{'coincide' if condicion else 'no coincide'})", flush=True)
+        resultados.append({"caso": nombre, "resultado": "N/A",
+                           "detalle": "CT-02 off: atributo sin escapar por diseño"})
+        return condicion
+    return caso(nombre, condicion, detalle)
+
+
 def info(nombre, detalle):
     print(f"INFO {nombre}: {detalle}", flush=True)
     resultados.append({"caso": nombre, "resultado": "INFO", "detalle": detalle})
@@ -200,7 +215,7 @@ def main():
             caso("5 la búsqueda encuentra el ticket", page.locator("li a", has_text=ID).count() == 1)
             visible = norm(page.locator("p", has_text="Búsqueda:").first.text_content())
             caso("5 término mostrado como texto", visible == f"Búsqueda: {norm(TERMINO)}", visible)
-            caso("5 value de la caja de búsqueda idéntico", page.locator("#id_q").input_value() == TERMINO)
+            caso_atributo("5 value de la caja de búsqueda idéntico", page.locator("#id_q").input_value() == TERMINO)
             page.screenshot(path=str(salida / "05-busqueda.png"))
 
             # 6. Editar perfil
@@ -235,7 +250,7 @@ def main():
             page.goto(f"{BASE}/tickets/")
             span = page.locator("li", has_text=ID).locator("span[title]")
             titulo_attr = span.first.get_attribute("title") if span.count() else None
-            caso("8 listado de soporte: span con title = nombre visible de usuario_a",
+            caso_atributo("8 listado de soporte: span con title = nombre visible de usuario_a",
                  titulo_attr == NOMBRE, repr(titulo_attr))
             page.screenshot(path=str(salida / "08-soporte.png"))
 

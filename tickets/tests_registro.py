@@ -190,7 +190,7 @@ class EventosTests(Base):
     def test_sesion_expirada_por_motivo(self):
         casos = {
             "inactividad": lambda s, n: s.update({CLAVE_AUTENTICACION: n - 10_000, CLAVE_ACTIVIDAD: n - 10_000}),
-            "duracion_maxima": lambda s, n: s.update({CLAVE_AUTENTICACION: n - 99_999}),
+            "vida_maxima": lambda s, n: s.update({CLAVE_AUTENTICACION: n - 99_999}),
             "sin_marcas": lambda s, n: (s.pop(CLAVE_ACTIVIDAD), s.pop(CLAVE_AUTENTICACION)),
         }
         from django.utils import timezone

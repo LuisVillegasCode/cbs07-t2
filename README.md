@@ -481,8 +481,8 @@ servidor (`django.log` del lanzador). Una línea JSON por evento, con las claves
 `sec_fetch_mode`, `sec_fetch_dest` y `caso`, más los datos propios de cada evento.
 
 Eventos: `login_ok`, `login_fallido` (con `username_intentado`), `logout`,
-`sesion_expirada` (con `motivo`: `inactividad`, `duracion_maxima`, `sin_marcas` o
-`inactividad_o_invalida`), `csrf_reject` (con `motivo`), `fetch_metadata_reject`,
+`sesion_expirada` (con `motivo`: `inactividad`, `vida_maxima`, `sin_marcas` o
+`inactividad_o_invalida`: `vida_maxima` se detecta por la marca de autenticación con la sesión aún viva; `inactividad` por la marca de actividad con la sesión aún viva; `inactividad_o_invalida` cuando la sesión ya no existe en el almacén), `csrf_reject` (con `motivo`), `fetch_metadata_reject`,
 `permiso_denegado`, `cambio_estado`, `perfil_actualizado` (con `campos`) y
 `csp_report`.
 
