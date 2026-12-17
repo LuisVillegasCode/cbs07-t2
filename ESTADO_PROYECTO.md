@@ -103,7 +103,7 @@ Los resultados del navegador y de `.local/hito2-evidencia/` son de una ejecució
 | `SESSION_COOKIE_SAMESITE` | `"Lax"` | 137 |
 | `SESSION_COOKIE_PATH/DOMAIN` | `"/"` / `None` | 138-139 |
 | `SESION_INACTIVIDAD_MAXIMA` / `SESION_DURACION_MAXIMA` | 15·60 / 4·60·60 | 145-146 |
-| `SESSION_COOKIE_AGE` | inactividad + 60 s = 960 | 149 |
+| `SESSION_COOKIE_AGE` | = inactividad (900 s; LAB_SESSION_IDLE_SECONDS) | 157-161 |
 | `SESSION_SAVE_EVERY_REQUEST` | `True` | 150 |
 | `SECURE_CONTENT_TYPE_NOSNIFF` | `True` | 151 |
 | `CSRF_USE_SESSIONS` | `True` (token CSRF en la sesión, sin cookie `csrftoken`) | 153 |

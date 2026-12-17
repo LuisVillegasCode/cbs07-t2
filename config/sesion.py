@@ -9,9 +9,10 @@ sesión (nunca relojes ni campos del cliente):
 - ``sesion_actividad``: instante de la última solicitud vigente.
 
 Semántica (enteros en segundos de época; límites con ``>=``):
-- expira si ahora - autenticación >= SESION_DURACION_MAXIMA (4 h), aunque haya
+- expira si ahora - autenticación >= SESION_DURACION_MAXIMA (14400 s = 4 h por defecto), aunque haya
   actividad reciente; la actividad NO reinicia este máximo;
-- expira si ahora - actividad >= SESION_INACTIVIDAD_MAXIMA (15 min);
+- expira si ahora - actividad >= SESION_INACTIVIDAD_MAXIMA (900 s por defecto);
+  además Django caduca la sesión en servidor con SESSION_COOKIE_AGE = inactividad;
 - sesión autenticada sin marcas válidas (o con marcas en el futuro respecto a
   la autenticación) se trata como inválida y exige nueva autenticación.
 """
@@ -51,56 +52,70 @@ def _entero(valor):
 
 
 class LimitesSesionMiddleware:
-    """Aplica inactividad y duración máxima a usuarios autenticados.
+    """Aplica inactividad y duración máxima. Va justo después de AuthenticationMiddleware.
 
-    Debe ir justo después de AuthenticationMiddleware. Cuenta como actividad
-    toda solicitud de un usuario autenticado y vigente que llegue a este
-    middleware (vistas de la app, login/logout, /salud/, admin). Los estáticos
-    servidos por runserver no pasan por aquí. Si la sesión no es vigente se
-    hace logout() (flush) y se redirige al login para cualquier método, sin
-    ejecutar la vista: no hay consultas ni modificaciones.
+    Reparto de decisiones:
+    - Inactividad: la decide primero Django (SESSION_COOKIE_AGE = inactividad,
+      expire_date renovada en cada petición). Al caducar, la petición llega como
+      anónima con la cookie aún presente y la sesión cargada vacía: se registra
+      ``sesion_expirada`` con motivo ``inactividad_o_invalida`` (no se distingue de
+      una cookie inválida/forjada/de logout). SessionMiddleware borra la cookie en
+      esa respuesta, así que no se repite. Si el método no es GET/HEAD se redirige
+      al login SIN next; GET/HEAD siguen su flujo (login_required añade next).
+    - Defensa en profundidad (sesión viva en servidor): si el middleware detecta
+      ahora - actividad >= inactividad (motivo ``inactividad``), ahora - autenticación
+      >= vida máxima (``duracion_maxima``, la actividad no la reinicia) o marcas
+      ausentes/incoherentes (``sin_marcas``), hace logout (flush) y redirige.
+    - /csp-report/ nunca redirige (el navegador adjunta cookies caducadas); la
+      sesión se invalida igualmente.
+    Las vistas nunca se ejecutan con efectos para una sesión expirada. Los límites
+    se leen de settings en cada petición.
     """
+
+    RUTA_CSP = "/csp-report/"
 
     def __init__(self, get_response):
         self.get_response = get_response
 
+    def _al_login(self, request):
+        from django.contrib.auth.views import redirect_to_login
+
+        if request.method in ("GET", "HEAD"):
+            return redirect_to_login(request.get_full_path())
+        # Métodos no seguros: sin next (la ruta del POST no admite GET).
+        return redirect_to_login("", redirect_field_name=None)
+
     def __call__(self, request):
+        from .seguridad import registrar_evento
+
         if request.user.is_authenticated:
             ahora = _ahora()
             sesion = request.session
             inicio = _entero(sesion.get(CLAVE_AUTENTICACION))
             actividad = _entero(sesion.get(CLAVE_ACTIVIDAD))
-            valida = (
-                inicio is not None
-                and actividad is not None
-                and inicio <= ahora
-                and inicio <= actividad <= ahora
-                and ahora - inicio < settings.SESION_DURACION_MAXIMA
-                and ahora - actividad < settings.SESION_INACTIVIDAD_MAXIMA
-            )
-            if not valida:
+            if inicio is None or actividad is None or inicio > ahora or not inicio <= actividad <= ahora:
+                motivo = "sin_marcas"
+            elif ahora - inicio >= settings.SESION_DURACION_MAXIMA:
+                motivo = "duracion_maxima"
+            elif ahora - actividad >= settings.SESION_INACTIVIDAD_MAXIMA:
+                motivo = "inactividad"
+            else:
+                motivo = None
+            if motivo is not None:
                 from django.contrib.auth import logout
 
-                from .seguridad import registrar_evento
-                from django.contrib.auth.views import redirect_to_login
-
-                if inicio is None or actividad is None or inicio > ahora or not inicio <= actividad <= ahora:
-                    motivo = "sin_marcas"
-                elif ahora - inicio >= settings.SESION_DURACION_MAXIMA:
-                    motivo = "duracion_maxima"
-                else:
-                    motivo = "inactividad"
                 registrar_evento(request, "sesion_expirada", 302, motivo=motivo)
                 request._sesion_expirada = True  # evita registrar además "logout"
                 logout(request)
-                if request.path == "/csp-report/":
-                    # El navegador puede adjuntar una cookie caducada al enviar
-                    # informes CSP: la sesión se invalida igualmente, pero no se
-                    # redirige (el endpoint es anónimo y devuelve 204/4xx).
+                if request.path == self.RUTA_CSP:
                     return self.get_response(request)
-                if request.method in ("GET", "HEAD"):
-                    return redirect_to_login(request.get_full_path())
-                # Métodos no seguros: sin next (la ruta del POST no admite GET).
-                return redirect_to_login("", redirect_field_name=None)
+                return self._al_login(request)
             sesion[CLAVE_ACTIVIDAD] = ahora
+        elif request.COOKIES.get(settings.SESSION_COOKIE_NAME) and request.session.is_empty():
+            # Cookie no vacía, anónimo y sesión inexistente en el almacén.
+            redirigir = request.path != self.RUTA_CSP and request.method not in ("GET", "HEAD")
+            registrar_evento(request, "sesion_expirada", 302 if redirigir else None,
+                             motivo="inactividad_o_invalida")
+            if redirigir:
+                return self._al_login(request)
         return self.get_response(request)

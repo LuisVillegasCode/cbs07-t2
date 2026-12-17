@@ -94,6 +94,33 @@ def cargar(entorno: Mapping) -> Lab:
     return Lab(perfil, base, **{c.lower(): v for c, v in valores.items()})
 
 
+SESION_IDLE_DEFECTO = 900
+SESION_MAX_DEFECTO = 14400
+
+
+def _entero_positivo(entorno, nombre, defecto):
+    bruto = _leer(entorno, nombre)
+    if not bruto:
+        return defecto
+    # Solo dígitos ASCII (sin signo, sin decimales, sin separadores).
+    if not (bruto.isascii() and bruto.isdigit()) or int(bruto) <= 0:
+        raise ImproperlyConfigured(f"{nombre} inválido: {bruto!r}. Se espera un entero positivo.")
+    return int(bruto)
+
+
+def sesion_desde_entorno(entorno: Mapping):
+    """(inactividad, duración máxima) en segundos desde LAB_SESSION_IDLE_SECONDS
+    (900) y LAB_SESSION_MAX_SECONDS (14400). Enteros positivos; se exige
+    inactividad <= duración máxima (si no, ImproperlyConfigured)."""
+    idle = _entero_positivo(entorno, "LAB_SESSION_IDLE_SECONDS", SESION_IDLE_DEFECTO)
+    maximo = _entero_positivo(entorno, "LAB_SESSION_MAX_SECONDS", SESION_MAX_DEFECTO)
+    if idle > maximo:
+        raise ImproperlyConfigured(
+            "LAB_SESSION_IDLE_SECONDS no puede ser mayor que LAB_SESSION_MAX_SECONDS."
+        )
+    return idle, maximo
+
+
 def contexto(request):
     """Context processor: expone el objeto LAB (valores de lista blanca)."""
     from django.conf import settings

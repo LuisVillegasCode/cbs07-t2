@@ -150,15 +150,13 @@ SESSION_COOKIE_SAMESITE = lab.samesite_para(LAB)
 SESSION_COOKIE_PATH = "/"
 SESSION_COOKIE_DOMAIN = None
 
-# Sesión: inactividad 15 min y máximo absoluto 4 h desde la autenticación
-# (aplicados por config.sesion.LimitesSesionMiddleware con reloj del servidor).
-# Defensa en profundidad: la expiración de Django en servidor (expire_date) se
-# renueva en cada solicitud y es algo mayor que la inactividad máxima.
-SESION_INACTIVIDAD_MAXIMA = 15 * 60
-SESION_DURACION_MAXIMA = 4 * 60 * 60
-# Margen de 60 s: el middleware decide el límite exacto (y la redirección sin
-# next en métodos no seguros); la expiración de Django solo actúa como respaldo.
-SESSION_COOKIE_AGE = SESION_INACTIVIDAD_MAXIMA + 60
+# Sesión (CT-09). Inactividad: la caducidad de Django en servidor (expire_date,
+# renovada en cada petición por SESSION_SAVE_EVERY_REQUEST) con
+# SESSION_COOKIE_AGE = inactividad; el middleware repite la comprobación
+# (defensa en profundidad) y aplica además la vida máxima desde la autenticación.
+# Variables LAB_SESSION_IDLE_SECONDS (900) y LAB_SESSION_MAX_SECONDS (14400).
+SESION_INACTIVIDAD_MAXIMA, SESION_DURACION_MAXIMA = lab.sesion_desde_entorno(os.environ)
+SESSION_COOKIE_AGE = SESION_INACTIVIDAD_MAXIMA
 SESSION_SAVE_EVERY_REQUEST = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
