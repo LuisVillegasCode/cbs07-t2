@@ -15,7 +15,7 @@ def es_soporte(usuario):
 
 
 def tickets_visibles(usuario):
-    consulta = Ticket.objects.select_related("propietario")
+    consulta = Ticket.objects.select_related("propietario", "propietario__perfil")
 
     if not usuario_activo(usuario):
         return consulta.none()

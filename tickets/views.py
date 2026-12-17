@@ -2,20 +2,22 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
 from django.shortcuts import redirect, render
+from django.http import HttpResponseNotAllowed
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from config.politica import aplicar_politica
 from config.seguridad import registrar_evento
 
-from .acceso import obtener_ticket, puede_cambiar_estado, tickets_visibles
-from .forms import BusquedaForm, ComentarioForm, EstadoForm, TicketForm
-from .models import Ticket
+from .acceso import es_soporte, obtener_ticket, puede_cambiar_estado, tickets_visibles
+from .forms import BusquedaForm, ComentarioForm, EstadoForm, PerfilForm, TicketForm
+from .models import Perfil, Ticket
 
 
 def contexto_detalle(request, ticket, comentario_form=None, estado_form=None):
     return {
         "ticket": ticket,
-        "comentarios": ticket.comentarios.select_related("autor"),
+        "comentarios": ticket.comentarios.select_related("autor", "autor__perfil"),
         "comentario_form": comentario_form if comentario_form is not None else ComentarioForm(),
         "estado_form": estado_form if estado_form is not None else EstadoForm(),
         "puede_cerrar": (
@@ -47,6 +49,7 @@ def lista(request):
         estado_http = 400
     return render(request, "tickets/lista.html", {
         "formulario": formulario, "consulta": consulta, "tickets": tickets,
+        "ver_nombre_visible": es_soporte(request.user),
     }, status=estado_http)
 
 
@@ -106,3 +109,40 @@ def cambiar_estado(request, pk):
         registrar_evento(request, "cambio_estado", 302, ticket=ticket.pk,
                          estado_anterior=anterior, estado_nuevo=nuevo_estado)
     return redirect("tickets:detalle", pk=ticket.pk)
+
+
+def _perfil_de(usuario):
+    perfil, _ = Perfil.objects.get_or_create(
+        usuario=usuario, defaults={"nombre_visible": usuario.get_username()[:60]}
+    )
+    return perfil
+
+
+@login_required
+def _perfil_get(request):
+    formulario = PerfilForm(instance=_perfil_de(request.user))
+    return render(request, "tickets/perfil.html", {"formulario": formulario})
+
+
+@aplicar_politica
+@login_required
+def _perfil_post(request):
+    # Solo se edita el perfil de request.user; cualquier campo de usuario enviado se ignora.
+    perfil = _perfil_de(request.user)
+    formulario = PerfilForm(request.POST, instance=perfil)
+    if not formulario.is_valid():
+        return render(request, "tickets/perfil.html", {"formulario": formulario}, status=400)
+    campos = list(formulario.changed_data)
+    formulario.save()
+    registrar_evento(request, "perfil_actualizado", 302, campos=campos)
+    return redirect("perfil")
+
+
+@csrf_exempt
+def perfil(request):
+    """GET/HEAD muestran el formulario; POST pasa por la política CT-06/CT-07."""
+    if request.method in ("GET", "HEAD"):
+        return _perfil_get(request)
+    if request.method == "POST":
+        return _perfil_post(request)
+    return HttpResponseNotAllowed(["GET", "HEAD", "POST"])

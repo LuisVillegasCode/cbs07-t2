@@ -13,6 +13,7 @@
             <nav>
                 <a href="{% url 'tickets:lista' %}">Tickets</a>
                 <a href="{% url 'tickets:crear' %}">Nuevo ticket</a>
+                <a href="{% url 'perfil' %}">Perfil</a>
             </nav>
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}

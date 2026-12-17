@@ -14,7 +14,8 @@ from django.core.management.base import CommandError
 from django.db import connection
 from django.test import TransactionTestCase, override_settings
 
-from tickets.models import Comentario, Ticket
+from tickets import laboratorio
+from tickets.models import Comentario, Perfil, Ticket
 
 User = get_user_model()
 
@@ -55,6 +56,8 @@ class RestauracionBase(TransactionTestCase):
         )
         Comentario.objects.create(ticket=extra, autor=a, contenido="c")
         Comentario.objects.create(ticket=t1, autor=b, contenido="d")
+        Perfil.objects.filter(usuario=a).update(nombre_visible="<b>x</b>", firma="f")
+        Perfil.objects.filter(usuario=b).update(nombre_visible="Otro")
         a.groups.add(Group.objects.get(name="Soporte"))
         b.is_active = False
         b.save()
@@ -99,6 +102,10 @@ class RestauracionBase(TransactionTestCase):
         self.assertEqual(t[1].titulo, "Consulta sobre una solicitud")
         self.assertTrue(all(x.estado == "abierto" for x in t))
         self.assertEqual(Comentario.objects.count(), 0)
+        self.assertEqual(Perfil.objects.count(), 3)
+        for n, (visible, firma) in laboratorio.PERFILES_INICIALES.items():
+            p = Perfil.objects.get(usuario__username=n)
+            self.assertEqual((p.nombre_visible, p.firma), (visible, firma))
 
 
 class RestauracionTests(RestauracionBase):
@@ -119,6 +126,7 @@ class RestauracionTests(RestauracionBase):
         self.assertIn("Comentarios eliminados: 2", salida)
         self.assertIn("Sesiones invalidadas: 1", salida)
         self.assertIn("Cuentas corregidas: 2", salida)
+        self.assertIn("Perfiles restablecidos: 2", salida)
         self.assertIn("iniciar sesión de nuevo", salida)
         for valor in creds.values():
             self.assertNotIn(valor, salida)
@@ -255,3 +263,34 @@ class PrepararIdempotenteTests(RestauracionBase):
         )
         self.assertEqual(Ticket.objects.get(pk=2).titulo, "Cambiado")
         self.assertEqual(self.estado()["tickets"], antes["tickets"])
+
+
+class PerfilesLaboratorioTests(RestauracionBase):
+    def test_preparar_crea_perfiles_iniciales(self):
+        self.assertEstadoInicial()
+
+    def test_preparar_no_sobrescribe_perfil_existente(self):
+        Perfil.objects.filter(usuario__username="usuario_a").update(
+            nombre_visible="Mío", firma="mi firma"
+        )
+        call_command("preparar_laboratorio", stdout=StringIO())
+        p = Perfil.objects.get(usuario__username="usuario_a")
+        self.assertEqual((p.nombre_visible, p.firma), ("Mío", "mi firma"))
+        self.assertEqual(Perfil.objects.count(), 3)
+
+    def test_preparar_crea_perfil_faltante(self):
+        Perfil.objects.filter(usuario__username="usuario_b").delete()
+        call_command("preparar_laboratorio", stdout=StringIO())
+        self.assertEqual(
+            Perfil.objects.get(usuario__username="usuario_b").nombre_visible,
+            "Usuario B",
+        )
+
+    def test_restaurar_crea_perfil_faltante_y_no_imprime_valores(self):
+        Perfil.objects.all().delete()
+        Perfil.objects.create(usuario=User.objects.get(username="usuario_a"), nombre_visible="SECRETO-X")
+        salida = self.restaurar()
+        self.assertEstadoInicial()
+        self.assertIn("Perfiles restablecidos: 3", salida)
+        self.assertNotIn("SECRETO-X", salida)
+        self.assertNotIn("Usuario A", salida)

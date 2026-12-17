@@ -53,3 +53,16 @@ class Comentario(models.Model):
 
     def __str__(self):
         return f"Comentario {self.pk} del ticket {self.ticket_id}"
+
+
+class Perfil(models.Model):
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="perfil",
+    )
+    nombre_visible = models.CharField(max_length=60)
+    firma = models.CharField(max_length=300, blank=True, default="")
+
+    def __str__(self):
+        return f"Perfil de {self.usuario_id}"

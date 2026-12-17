@@ -8,7 +8,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from tickets import laboratorio
-from tickets.models import Ticket
+from tickets.models import Perfil, Ticket
 
 
 class Command(BaseCommand):
@@ -30,6 +30,7 @@ class Command(BaseCommand):
                 name=laboratorio.GRUPO_SOPORTE
             )
             usuarios = {}
+            recien_creados = set()
 
             for nombre in laboratorio.USUARIOS:
                 usuario, creado = User.objects.get_or_create(
@@ -42,6 +43,7 @@ class Command(BaseCommand):
                 )
 
                 if creado:
+                    recien_creados.add(nombre)
                     clave = credenciales.setdefault(
                         nombre, secrets.token_urlsafe(18)
                     )
@@ -70,6 +72,18 @@ class Command(BaseCommand):
                     )
 
                 usuarios[nombre] = usuario
+
+            for nombre, (visible, firma) in laboratorio.PERFILES_INICIALES.items():
+                perfil, nuevo = Perfil.objects.get_or_create(
+                    usuario=usuarios[nombre],
+                    defaults={"nombre_visible": visible, "firma": firma},
+                )
+                # El perfil que la señal acaba de crear con la cuenta nueva
+                # recibe los valores iniciales; uno previo no se sobrescribe.
+                if not nuevo and nombre in recien_creados:
+                    perfil.nombre_visible = visible
+                    perfil.firma = firma
+                    perfil.save(update_fields=["nombre_visible", "firma"])
 
             datos = laboratorio.TICKETS_INICIALES
 

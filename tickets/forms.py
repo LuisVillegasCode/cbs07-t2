@@ -1,7 +1,7 @@
 from django import forms
 from django.core.exceptions import ValidationError
 
-from .models import Comentario, Ticket
+from .models import Comentario, Perfil, Ticket
 
 
 def texto_no_vacio(valor):
@@ -40,3 +40,18 @@ class ComentarioForm(forms.ModelForm):
 
 class EstadoForm(forms.Form):
     estado = forms.ChoiceField(choices=Ticket.Estado.choices)
+
+
+class PerfilForm(forms.ModelForm):
+    nombre_visible = forms.CharField(
+        label="Nombre visible", max_length=60, strip=False,
+        validators=[texto_no_vacio],
+    )
+    firma = forms.CharField(
+        label="Firma", max_length=300, strip=False, required=False,
+        widget=forms.Textarea(attrs={"rows": 4}),
+    )
+
+    class Meta:
+        model = Perfil
+        fields = ["nombre_visible", "firma"]
