@@ -84,8 +84,8 @@ resuelve la imagen por digest; la etiqueta `2.11.9` es informativa.
 `scripts/verificar_host.sh` inspecciona esa misma referencia (definida también en
 `compose.yaml`; deben coincidir) y, si falta localmente, indica
 `docker pull` (solo en una instalación nueva). Tras cambiar `compose.yaml` hay que
-recrear Caddy en WSL (`docker compose --env-file /dev/null up -d caddy`); esa
-recreación con la imagen fijada **está pendiente de que el usuario la confirme**.
+recrear Caddy en WSL (`docker compose --env-file /dev/null up -d caddy`). Hecho por
+el usuario el 2026-12-17 con la imagen fijada (`caddy version`: v2.11.9).
 
 ### Marcador de XSS
 
@@ -538,9 +538,9 @@ Tras actualizar el código hay migraciones nuevas (`0002_perfil` y
    `docker compose --env-file /dev/null up -d caddy`.
 3. Personal: `bash scripts/dev.sh` (ejecuta `collectstatic`).
 
-Pendiente de verificación tras recrear Caddy: que `/static/` y `m.js` los sirva
-Caddy como se describe en las secciones 2 y 3 (el lanzador comprueba
-`/static/tickets/borrador.js`, pero esa comprobación no se ha ejecutado aquí).
+Comprobado tras recrear Caddy: `/static/` lo sirve Caddy (200, sin `X-Lab-Profile`)
+y `m.js` llega con `application/javascript` (pruebas de navegador y cabeceras en
+`.local/hito2-cierre-evidencia/`; ver `HITO2_CIERRE.md`).
 
 ## 11. Diagnóstico
 
@@ -618,13 +618,7 @@ Resumen; el detalle completo con justificaciones y ubicación en el código est�
 - Pasos de instalación **no reprobados** en este hito: 4.1–4.4 (red/volúmenes/imagen
   en instalación nueva), 4.9 (exportación y confianza de la CA, hosts de Windows),
   copia de la plantilla del perfil (4.2) y apertura del contenedor desde cero.
-- Pendiente: que el usuario confirme la recreación de Caddy en WSL con la imagen
-  fijada por digest (`docker compose --env-file /dev/null up -d caddy`).
-- Pendiente de verificación tras recrear Caddy en WSL: estáticos en
-  `https://helpdesk.test:8443/static/` servidos por Caddy, `Content-Type` de
-  `https://attacker.test:8443/m.js` y el montaje `./staticfiles`.
-- Base de trabajo: aplicar las migraciones nuevas (sección 10, «Actualizar una
-  instalación existente»).
+- Hashes en `requirements.txt` (`pip-tools` no disponible).
 - Probados en el hito 2 (antes de los interruptores): navegador (vista previa),
   restauración en copia aislada, lanzador y canal HTTPS. Detalles en
   `docs/Informe_Hito2.md`.

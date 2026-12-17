@@ -54,10 +54,9 @@ figuran como **pendientes de verificación**.
   `STATIC_ROOT`); `compose.yaml` (montaje `./staticfiles:/var/www/helpdesk-static:ro`);
   `infra/caddy/Caddyfile` (`handle_path /static/*`); `scripts/laboratorio.py`
   (`collectstatic` y `comprobar_estatico_caddy`).
-- **Pendiente de verificación:** requiere recrear Caddy en WSL
-  (`docker compose --env-file /dev/null up -d caddy`); el servicio de `/static/` por
-  Caddy no se ha comprobado aquí. Tampoco se ha comprobado el `Content-Type` de
-  `https://attacker.test:8443/m.js` (regla `@mjs` del `Caddyfile`).
+- **Comprobado** tras recrear Caddy en WSL: `/static/` servido por Caddy (200, sin
+  `X-Lab-Profile`) y `https://attacker.test:8443/m.js` con `application/javascript`
+  (regla `@mjs` del `Caddyfile`); evidencia en `.local/hito2-cierre-evidencia/`.
 - **Imagen de Caddy fijada:** `caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7`
   (`compose.yaml`; `scripts/verificar_host.sh` usa la misma referencia). Origen:
   salida de WSL aportada por el usuario el 2026-12-17 (no verificada desde el
@@ -65,8 +64,8 @@ figuran como **pendientes de verificación**.
   validate` válido (solo aviso de formato). Observación: el `Id` de la imagen
   coincide con el RepoDigest, habitual con el almacén de imágenes containerd de
   Docker.
-- **Pendiente:** que el usuario confirme la recreación de Caddy con la imagen fijada
-  (`docker compose --env-file /dev/null up -d caddy`).
+- **Recreación con la imagen fijada:** hecha por el usuario en WSL el 2026-12-17
+  (`docker compose --env-file /dev/null up -d caddy`; `caddy version` → v2.11.9).
 
 ### 5. Sin HSTS
 

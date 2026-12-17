@@ -1,3 +1,5 @@
+> **OBSOLETO:** este documento describe un estado anterior del proyecto. El estado vigente del hito 2 está en [`HITO2_CIERRE.md`](HITO2_CIERRE.md).
+
 # ESTADO_PROYECTO — CBS07 T2 (Caso 2, XSS y CSRF)
 
 Inspección de solo lectura realizada el 2026-12-17 desde el Dev Container Personal (usuario `node`).

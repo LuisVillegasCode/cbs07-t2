@@ -1,4 +1,4 @@
-# HITO2_CIERRE — borrador para revisión
+# HITO2_CIERRE — cierre del hito 2
 
 Fecha de las comprobaciones: 2026-12-17. Rama de trabajo: `hito2-interruptores` (la línea
 base está en `main`). Sin secretos, contraseñas, cookies, tokens ni nonces.
@@ -9,7 +9,7 @@ Convenciones:
   pendiente o no comprobada), PENDIENTE (no hecho).
 - Las rutas `.local/...` están **fuera de Git** (`.gitignore`: `.local/`); son evidencia
   local reproducible con `scripts/navegador.sh`, no se versiona.
-- Los números de línea son los de la rama en el momento de redactar este borrador
+- Los números de línea son los de la rama en el momento de redactar este documento
   (obtenidos con `grep -n`/`cat -n`).
 - Lo comprobado por el usuario en WSL (Docker, red, digest) se cita como dato aportado
   por él: desde el contenedor no hay Docker y no se pudo verificar.
@@ -23,7 +23,7 @@ Convenciones:
 | 1.1 `.gitignore` | HECHO | `.gitignore:5` (`.local/`), `:12` (`__pycache__/`), `:16-17` (`.env`, `.env.*`, `!.env.example`), `:21-26` (`db.sqlite3`, `*.sqlite3`, journal/wal/shm), `:29` (`logs/`), `:32-35` (Caddy: datos, config, `*.key`, `*.pem`, `*.crt`), `:39-41` (Playwright: `test-results/`, `playwright-report/`, `blob-report/`), `:44` (`staticfiles/`). `git check-ignore -v db.sqlite3 .env logs/x .local/x tickets/__pycache__/x staticfiles/x test-results/x playwright-report/x`: todos ignorados |
 | 1.2 `git status --ignored` | HECHO | Ignorados: `.claude/`, `.devcontainer/`, `.local/`, `.venv*/`, `db.sqlite3`, `logs/`, `staticfiles/` y los `__pycache__/`; sin secretos ni la base en la lista de versionables (`git ls-files` no contiene `*.sqlite3` ni `.env`). Aviso no fatal: `could not open directory '.local/arranques/<marca>/': Permission denied` (un directorio de arranque antiguo, ignorado por Git) |
 | 1.3 `.env.example` | HECHO | `.env.example`: `DJANGO_SECRET_KEY`, `LAB_PROFILE`, `LAB_CT02..LAB_CT08` (comentadas), `LAB_DEBUG`, `LAB_SESSION_IDLE_SECONDS`, `LAB_SESSION_MAX_SECONDS`, `LAB_DB_PATH`, con valores de ejemplo no sensibles; `git ls-files` lo incluye; `.gitignore:17` (`!.env.example`) |
-| 1.4 Rutas personales | HECHO | `git grep -n -i "/home/[a-z]"` y búsqueda del nombre de usuario personal del anfitrión sobre lo versionado: solo `/home/node/...` (usuario del contenedor, en `compose.yaml:17-18` y `infra/devcontainer-personal/devcontainer.json:13`). `git show HEAD:Abrir_entorno.txt` sin rutas ni usuarios del anfitrión (usa `<RUTA_DEL_REPOSITORIO>`). Ver sección 5: `Abrir_entorno.txt` tiene un cambio local del usuario (`~/proyectos`) no confirmado, que no se tocó |
+| 1.4 Rutas personales | HECHO | `git grep -n -i "/home/[a-z]"` y búsqueda del nombre de usuario personal del anfitrión sobre lo versionado: solo `/home/node/...` (usuario del contenedor, en `compose.yaml:17-18` y `infra/devcontainer-personal/devcontainer.json:13`). `git show HEAD:Abrir_entorno.txt` sin rutas ni usuarios del anfitrión (usa `<RUTA_DEL_REPOSITORIO>`). El cambio local del usuario en `Abrir_entorno.txt` se descartó (sección 5) |
 | 1.5 Permisos de `db.sqlite3` 0600 | HECHO | `stat -c '%a %n' db.sqlite3` → `600 db.sqlite3` |
 | 1.6 Commit de línea base | HECHO | `60342fe Línea base: aplicación funcional del hito 2 (antes de interruptores)`; es el único commit de `main` (`git log main --oneline`) |
 
@@ -167,7 +167,7 @@ Convenciones:
 | 8.1 `LAB_DEBUG` (por defecto `False`); estáticos servidos por Caddy; `ALLOWED_HOSTS` solo `helpdesk.test` | HECHO | `config/lab.py:103-117`; `config/settings.py:35,37,138-140`; `infra/caddy/Caddyfile:10-17`; `scripts/laboratorio.py:222-234` (collectstatic); `tests_entorno.py:18-57`; navegador: `PASS 10 borrador.js servido desde /static/ con 200 y sin X-Lab-Profile (Caddy)` (`.local/hito2-cierre-evidencia/C_flujo_perfiles.txt:29`) |
 | 8.2 Puerto 8000 no publicado y solo `app`/`caddy` en la red | HECHO | `compose.yaml` (servicio `app` sin `ports`); documentado en `README.md:34-39` y `docs/registro_diferencias.md` (entrada 1). Comprobado por el usuario en WSL el 2026-12-17 (dato aportado por él, no verificable desde el contenedor): `docker compose port app 8000` → no publicado; red `cbs07-t2-net`: `cbs07-t2-caddy-1`, `cbs07-t2-app-1` |
 | 8.3 Prueba de navegador sin escribir en la base de trabajo | HECHO | `scripts/navegador.sh:46` (`LAB_DB_PATH=.local/bases/navegador.sqlite3`), `:62` (restaura antes de cada ejecución); `config/lab.py:125-149`; `.local/hito2-cierre-evidencia/db_antes.txt` y `db_despues.txt`: sha256 de `db.sqlite3` idéntico (prefijo `25becfca...`) y mismos conteos |
-| 8.4 Caddy por versión y digest | PARCIAL | `compose.yaml` (imagen `caddy:2.11.9@sha256:ba5419d5...1b4ab7`, `pull_policy: never`); `scripts/verificar_host.sh` usa la misma referencia; anotado en `README.md` (sección 3) y `docs/registro_diferencias.md`. El digest y la versión (v2.11.9, `caddy validate` válido) los aportó el usuario desde WSL; el `Id` coincide con el RepoDigest (habitual con containerd). **Pendiente:** el usuario debe confirmar la recreación de Caddy con la imagen fijada (`docker compose --env-file /dev/null up -d caddy`) |
+| 8.4 Caddy por versión y digest | HECHO | `compose.yaml` (imagen `caddy:2.11.9@sha256:ba5419d5...1b4ab7`, `pull_policy: never`); `scripts/verificar_host.sh` usa la misma referencia; anotado en `README.md` (sección 3) y `docs/registro_diferencias.md`. El digest y la versión (v2.11.9, `caddy validate` válido) los aportó el usuario desde WSL; el `Id` coincide con el RepoDigest (habitual con containerd). Recreado por el usuario en WSL el 2026-12-17 (`docker compose --env-file /dev/null up -d caddy`; `caddy version` → v2.11.9); tras ello, `/static/tickets/borrador.js` → 200 y `m.js` → `application/javascript` por Caddy |
 | 8.5 `requirements.txt` con `==`; hashes si hay `pip-tools` | PARCIAL | `requirements.txt` con versiones exactas (`grep -c "==" requirements.txt` → 6); `pip-compile` no está en `.venv/bin` (solo `pip`, `pip3`, `pip3.13`); sin hashes: anotado como pendiente (`README.md` sección 15) |
 | 8.6 `Referrer-Policy: same-origin`, `nosniff`; sin HSTS | HECHO | `config/settings.py:167-170`; `tests_entorno.py:118` `test_cabeceras_en_todos_los_perfiles`, `:130` `test_sin_hsts_configurado`; `cabeceras_C.json`; decisión en `docs/registro_diferencias.md` entrada 5 |
 
@@ -305,6 +305,7 @@ CT08: lax
 ## 4. `git log --oneline`
 
 ```
+911e80a Sección 8.4 y 11: digest de Caddy y cierre del hito 2
 ac9b67d Sección 6 (ajuste) y 9: motivo vida_maxima y pruebas de navegador
 924c01f Sección 9: recorrido funcional en navegador por perfil
 725d3c7 Sección 10: documentación de perfiles y registro de diferencias
@@ -317,11 +318,11 @@ c3e3fb8 Sección 3: extensión de perfil (FL-05)
 60342fe Línea base: aplicación funcional del hito 2 (antes de interruptores)
 ```
 
-Los cambios posteriores a `ac9b67d` (fijación del digest de Caddy, `verificar_host.sh`,
-README, registro de diferencias y este documento) se confirman en un commit final
-«Sección 8.4 y 11: digest de Caddy y cierre del hito 2», encima de `ac9b67d` en la rama
-`hito2-interruptores` (su identificador se obtiene con `git log --oneline -1`).
-`Abrir_entorno.txt` conserva un cambio local del usuario que no se incluyó.
+Listado verificado con `git log --oneline` en la rama `hito2-interruptores`. Las
+correcciones posteriores a `911e80a` (8.4 marcado como HECHO tras la recreación de Caddy,
+documentos obsoletos señalados y este ajuste del cierre) van en un commit adicional
+«Cierre del hito 2: 8.4 hecho y documentos obsoletos señalados»; su identificador se
+obtiene con `git log --oneline -1`.
 
 ## 5. Problemas encontrados, decisiones y desviaciones
 
@@ -364,15 +365,14 @@ README, registro de diferencias y este documento) se confirman en un commit fina
 13. **Digest de Caddy aportado por el usuario** (WSL, 2026-12-17): `caddy:2.11.9@sha256:ba5419d5...`
     (v2.11.9; `caddy validate` válido, solo aviso de formato). El `Id` de la imagen coincide con
     el RepoDigest, habitual con el almacén de imágenes containerd de Docker. No se verificó
-    desde el contenedor (sin Docker). **La recreación de Caddy con la imagen fijada queda
-    pendiente de confirmación del usuario.**
+    desde el contenedor (sin Docker). El usuario recreó Caddy con la imagen fijada el
+    2026-12-17 (`caddy version` → v2.11.9).
 14. **`pip-tools` no disponible:** `requirements.txt` tiene versiones exactas (`==`) pero sin
     hashes; pendiente anotado.
 15. **HSTS no configurado**, por decisión (CA local y cambios entre perfiles); `check --deploy`
     advierte `security.W004` a propósito.
-16. **`Abrir_entorno.txt` con un cambio local del usuario no confirmado:** sustituye el
-    marcador `<RUTA_DEL_REPOSITORIO>` por `~/proyectos`. No se tocó ni se confirmó; la versión
-    versionada (`HEAD`) no contiene rutas ni usuarios del anfitrión.
+16. **`Abrir_entorno.txt`:** el cambio local del usuario (`~/proyectos`) se descartó por
+    indicación suya (`git restore`); la versión versionada usa `<RUTA_DEL_REPOSITORIO>`.
 17. **Alcance de las pruebas de navegador:** validan Chromium headless del contenedor con la
     CA de Caddy en una base NSS temporal; **no** validan Chrome ni Edge de Windows, ni el
     archivo `hosts` de Windows.
@@ -385,10 +385,8 @@ README, registro de diferencias y este documento) se confirman en un commit fina
 
 ## 6. No verificado / pendiente
 
-- **Recreación de Caddy con la imagen fijada por digest** (`docker compose --env-file
-  /dev/null up -d caddy`) y su arranque correcto: pendiente de confirmación del usuario en
-  WSL. Los datos del digest y de la versión son los aportados por el usuario, no verificados
-  desde el contenedor.
+- **Digest y versión de Caddy:** constan como salida aportada por el usuario en WSL; no son
+  verificables desde el contenedor (sin Docker).
 - **Comprobaciones de WSL** (puerto 8000 no publicado y contenido de la red `cbs07-t2-net`):
   solo constan como salida aportada por el usuario; no son reproducibles desde el contenedor.
 - **Hashes en `requirements.txt`** (`pip-tools` no disponible).
@@ -397,7 +395,3 @@ README, registro de diferencias y este documento) se confirman en un commit fina
 - **Reproducción en una instalación limpia** (red, volúmenes, imagen, apertura del
   contenedor desde cero, copia de la plantilla del perfil): no reprobada (pendiente del hito 9
   del proyecto según el README).
-- **`Abrir_entorno.txt`:** cambio local del usuario sin confirmar.
-- **Commit de los cambios posteriores a `ac9b67d`** (digest, `verificar_host.sh`, README,
-  registro de diferencias y este documento): no realizado, por indicación expresa.
-- **Revisión por Opus** de este borrador: pendiente.
