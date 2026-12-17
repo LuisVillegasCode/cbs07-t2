@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CSRF V6 - iframe sandboxed (Origin: null)</title>
+</head>
+<body>
+<h1>V6: Formulario POST dentro de un iframe "sandbox" (Origin: null)</h1>
+<p>
+  El formulario autoenviado vive dentro de un
+  <code>&lt;iframe sandbox="allow-forms allow-scripts"&gt;</code> que carga
+  <code>v6_inner.html</code>. Un documento en un iframe "sandboxed" sin el
+  permiso <code>allow-same-origin</code> se trata como un origen único y
+  opaco: cuando envía el formulario, el navegador manda la cabecera
+  <code>Origin: null</code> en lugar del origen real del atacante. Esto
+  permite comprobar si la política de la app distingue "Origin ausente o
+  null" de "Origin cruzado conocido" (resultado incierto: depende de cómo
+  Django/CsrfViewMiddleware traten un Origin "null").
+</p>
+<p>Query recibida se reenvía al iframe para parametrizar id/estado.</p>
+<iframe id="marco" sandbox="allow-forms allow-scripts" style="width:1px;height:1px;border:0" title="marco sandbox"></iframe>
+<script>
+  (function () {
+    var qs = window.location.search;
+    document.getElementById("marco").src = "v6_inner.html" + qs;
+  })();
+</script>
+</body>
+</html>

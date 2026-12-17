@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Índice de vectores CSRF - laboratorio CBS07</title>
+</head>
+<body>
+<h1>Vectores CSRF del laboratorio</h1>
+<p>
+  Todas las páginas de este directorio apuntan exclusivamente a
+  <code>https://helpdesk.test:8443</code> (la propia app del laboratorio) y
+  no realizan robo de cookies, exfiltración ni peticiones a dominios
+  externos reales. Parámetros de query comunes: <code>id</code> (pk del
+  ticket, por defecto 2), <code>estado</code> (<code>cerrado</code> o
+  <code>abierto</code>, por defecto <code>cerrado</code>), <code>token</code>
+  (solo V8) y <code>nombre</code> (solo variantes de perfil).
+</p>
+<h2>Ticket: /tickets/&lt;id&gt;/estado/</h2>
+<ul>
+  <li><a href="v1.html">V1</a> - formulario POST de nivel superior, autoenviado.</li>
+  <li><a href="v2.html">V2</a> - formulario POST dentro de un iframe oculto.</li>
+  <li><a href="v3.html">V3</a> - fetch no-cors con credentials:"include".</li>
+  <li><a href="v4.html">V4</a> - formulario con enctype="text/plain" (resultado incierto).</li>
+  <li><a href="v5.html">V5</a> - formulario sin cabecera Referer.</li>
+  <li><a href="v6.html">V6</a> - formulario en iframe sandbox (Origin: null).</li>
+  <li><a href="v7.html">V7</a> - control negativo: enlace/img con GET (no debe mutar).</li>
+  <li><a href="v8.html">V8</a> - variantes de token CSRF (sin-token / token-invalido / token-ajeno).</li>
+</ul>
+<h2>Perfil: /perfil/</h2>
+<ul>
+  <li><a href="perfil_v1.html">Perfil V1</a> - formulario POST de nivel superior.</li>
+  <li><a href="perfil_v3.html">Perfil V3</a> - fetch no-cors con credentials:"include".</li>
+</ul>
+</body>
+</html>

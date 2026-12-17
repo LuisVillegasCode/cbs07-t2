@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CSRF V7 - Control negativo: GET no muta</title>
+</head>
+<body>
+<h1>V7: Control negativo - enlace e imagen con GET al endpoint</h1>
+<p>
+  Este vector es el <strong>control negativo</strong> de la batería: un
+  enlace <code>&lt;a href&gt;</code> y una etiqueta
+  <code>&lt;img src&gt;</code> que provocan una petición <strong>GET</strong>
+  (no POST) contra <code>/tickets/&lt;id&gt;/estado/</code>. La vista solo
+  acepta POST (<code>@require_POST</code>), así que un GET debe responder
+  <strong>405 Method Not Allowed</strong> y el estado del ticket NO debe
+  cambiar. Si en algún momento este control dejara de dar 405/no-cambio,
+  sería indicio de una regresión grave (la app aceptando mutaciones por
+  GET), no de un CSRF exitoso.
+</p>
+<p id="info"></p>
+<p>
+  <a id="enlace" href="#">Enlace GET (no debe cambiar el estado)</a>
+</p>
+<img id="imagen" alt="" width="1" height="1" src="">
+<script>
+  (function () {
+    var qs = new URLSearchParams(window.location.search);
+    var id = (qs.get("id") || "2").replace(/[^0-9]/g, "") || "2";
+    var estadoRaw = qs.get("estado") || "cerrado";
+    var estado = (estadoRaw === "abierto") ? "abierto" : "cerrado";
+    var url = "https://helpdesk.test:8443/tickets/" + id + "/estado/";
+    document.getElementById("enlace").href = url;
+    document.getElementById("imagen").src = url;
+    document.getElementById("info").textContent =
+      "Control negativo: GET a " + url + " (estado deseado=" + estado +
+      ", pero GET no debe mutar nada; se espera 405)";
+  })();
+</script>
+</body>
+</html>

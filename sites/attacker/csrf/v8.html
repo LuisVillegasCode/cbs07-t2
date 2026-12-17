@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CSRF V8 - Variantes de token CSRF</title>
+</head>
+<body>
+<h1>V8: Formulario POST con variantes del token CSRF</h1>
+<p>
+  Formulario de nivel superior igual que V1, pero que además intenta aportar
+  un valor en el campo <code>csrfmiddlewaretoken</code> según el parámetro de
+  query <code>modo</code>:
+</p>
+<ul>
+  <li><code>modo=sin-token</code> (por defecto): no se incluye el campo
+    <code>csrfmiddlewaretoken</code> en absoluto.</li>
+  <li><code>modo=token-invalido</code>: se incluye el campo con un valor fijo
+    obviamente inválido, <code>token_invalido_demo</code>.</li>
+  <li><code>modo=token-ajeno</code>: se incluye el campo con el valor recibido
+    en el parámetro de query <code>token</code> (el arnés de pruebas es quien
+    inyecta aquí el token CSRF válido de otra sesión distinta, por ejemplo el
+    de soporte, para comprobar si un token "ajeno pero sintácticamente
+    válido" basta para pasar la comprobación). Esta página NUNCA fabrica un
+    token por sí misma; solo lo copia tal cual si el arnés se lo pasa.</li>
+</ul>
+<p id="info"></p>
+<form id="f" method="post" action="">
+  <input type="hidden" name="estado" id="campo-estado" value="">
+</form>
+<script>
+  (function () {
+    var qs = new URLSearchParams(window.location.search);
+    var id = (qs.get("id") || "2").replace(/[^0-9]/g, "") || "2";
+    var estadoRaw = qs.get("estado") || "cerrado";
+    var estado = (estadoRaw === "abierto") ? "abierto" : "cerrado";
+    var modoRaw = qs.get("modo") || "sin-token";
+    var modo = ["sin-token", "token-invalido", "token-ajeno"].indexOf(modoRaw) !== -1
+      ? modoRaw : "sin-token";
+    var tokenQuery = qs.get("token") || "";
+
+    var form = document.getElementById("f");
+    form.action = "https://helpdesk.test:8443/tickets/" + id + "/estado/";
+    document.getElementById("campo-estado").value = estado;
+
+    var valorToken = null;
+    if (modo === "token-invalido") {
+      valorToken = "token_invalido_demo";
+    } else if (modo === "token-ajeno") {
+      valorToken = tokenQuery;
+    }
+    if (valorToken !== null) {
+      var campoToken = document.createElement("input");
+      campoToken.type = "hidden";
+      campoToken.name = "csrfmiddlewaretoken";
+      campoToken.value = valorToken;
+      form.appendChild(campoToken);
+    }
+
+    document.getElementById("info").textContent =
+      "Objetivo: ticket id=" + id + " -> estado=" + estado +
+      " en " + form.action + " (modo=" + modo +
+      (valorToken !== null ? ", csrfmiddlewaretoken=" + valorToken : ", sin campo csrfmiddlewaretoken") + ")";
+    form.submit();
+  })();
+</script>
+</body>
+</html>
