@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prueba de navegador sin escribir en db.sqlite3 (uso exclusivo en Personal).
-# Uso: bash scripts/navegador.sh [PERFIL=C] [prueba=pruebas_navegador/vista_previa.py]
+# Uso: bash scripts/navegador.sh [PERFIL=C] [prueba=vista_previa]
+# prueba: vista_previa | flujo_perfiles (o una ruta pruebas_navegador/<nombre>.py).
 # Usa .local/bases/navegador.sqlite3, restaurada antes de cada ejecución, y un
 # lanzador propio que se detiene al terminar. No toca procesos ajenos.
 set -eu
@@ -10,7 +11,12 @@ if [ ! -e /.dockerenv ] || [ "$RAIZ" != /workspaces/cbs07-t2 ]; then
     exit 1
 fi
 PERFIL="${1:-C}"
-PRUEBA="${2:-pruebas_navegador/vista_previa.py}"
+PRUEBA="${2:-vista_previa}"
+case "$PRUEBA" in
+    */*|*.py) ;;
+    *[!A-Za-z0-9_]*|"") printf 'Nombre de prueba inválido.\n' >&2; exit 1 ;;
+    *) PRUEBA="pruebas_navegador/$PRUEBA.py" ;;
+esac
 case "$PERFIL" in
     [A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9][A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9]) ;;
     *) printf 'Perfil inválido.\n' >&2; exit 1 ;;

@@ -350,6 +350,29 @@ lanzador y guarda la salida en `.local/navegador-<marca>/`. `vista_previa.py` ex
 página publica `data-ct03="off"`, informa los casos literales como no aplicables.
 Requiere Caddy recreado con el compose actualizado (estáticos).
 
+Pruebas disponibles (segundo argumento, sin extensión; por defecto `vista_previa`):
+
+```bash
+bash scripts/navegador.sh A vista_previa     # CT-03 off: casos literales N/A
+bash scripts/navegador.sh B vista_previa
+bash scripts/navegador.sh C vista_previa
+bash scripts/navegador.sh A flujo_perfiles
+bash scripts/navegador.sh B flujo_perfiles
+bash scripts/navegador.sh C flujo_perfiles
+```
+
+`vista_previa` asume CT-03 activo (B y C); en A sus casos literales se marcan N/A.
+`flujo_perfiles` es un recorrido funcional legítimo (login, ticket, comentario,
+vista previa, búsqueda, perfil, cerrar/reabrir con `soporte`, logout) con textos
+benignos con tildes y comillas; comprueba que el perfil de la cabecera
+`X-Lab-Profile` coincide con el solicitado, registra el modo de
+`Content-Security-Policy` (C: estricta con nonce; A y B: ausente), exige 0 errores
+CSP de consola en C, que `borrador.js` llegue desde `/static/` con 200 y sin
+`X-Lab-Profile`, y deja `resumen.json` y capturas en `.local/navegador-<marca>/`.
+No borra lo que crea: `navegador.sh` restaura la base antes de cada ejecución.
+Código de salida distinto de 0 si falla algún caso. Ambas comparten
+`pruebas_navegador/comun.py` (protecciones de `LAB_DB_PATH`, CA temporal).
+
 El script crea una base NSS y un HOME temporales bajo `.local/navegador-<marca>/`
 para que Chromium confíe en la CA pública de Caddy; **no ignora errores de
 certificado**. Guarda capturas y `resumen.json` allí. Solo borra los comentarios
