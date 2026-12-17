@@ -80,8 +80,18 @@ class LimitesSesionMiddleware:
             )
             if not valida:
                 from django.contrib.auth import logout
+
+                from .seguridad import registrar_evento
                 from django.contrib.auth.views import redirect_to_login
 
+                if inicio is None or actividad is None or inicio > ahora or not inicio <= actividad <= ahora:
+                    motivo = "sin_marcas"
+                elif ahora - inicio >= settings.SESION_DURACION_MAXIMA:
+                    motivo = "duracion_maxima"
+                else:
+                    motivo = "inactividad"
+                registrar_evento(request, "sesion_expirada", 302, motivo=motivo)
+                request._sesion_expirada = True  # evita registrar además "logout"
                 logout(request)
                 if request.method in ("GET", "HEAD"):
                     return redirect_to_login(request.get_full_path())

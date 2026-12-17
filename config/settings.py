@@ -175,6 +175,12 @@ LOGOUT_REDIRECT_URL = "login"
 # END LAB AUTH
 
 
+# Las pruebas no escriben en logs/ ni en stdout (ver config/pruebas.py).
+TEST_RUNNER = "config.pruebas.EjecutorAislado"
+
+# La carpeta de registros debe existir al configurar el logging.
+(BASE_DIR / "logs").mkdir(mode=0o700, exist_ok=True)
+
 # Registro: "laboratorio" a consola (otras entregas añaden más loggers aquí).
 LOGGING = {
     "version": 1,
@@ -186,6 +192,12 @@ LOGGING = {
     },
     "handlers": {
         "consola": {"class": "logging.StreamHandler", "formatter": "simple"},
+        "seguridad_archivo": {
+            "class": "config.registro.ArchivoSeguro",
+            "filename": str(BASE_DIR / "logs" / "security.jsonl"),
+            "formatter": "crudo",
+            "encoding": "utf-8",
+        },
         "seguridad_consola": {
             "class": "logging.StreamHandler",
             "formatter": "crudo",
@@ -193,9 +205,8 @@ LOGGING = {
         },
     },
     "loggers": {
-        # Eventos de seguridad (JSON por línea). Otras entregas añaden aquí el
-        # archivo logs/security.jsonl a la lista de handlers.
-        "seguridad": {"handlers": ["seguridad_consola"], "level": "INFO", "propagate": False},
+        # Eventos de seguridad (JSON por línea) a logs/security.jsonl y stdout.
+        "seguridad": {"handlers": ["seguridad_archivo", "seguridad_consola"], "level": "INFO", "propagate": False},
         "laboratorio": {"handlers": ["consola"], "level": "INFO", "propagate": False},
     },
 }

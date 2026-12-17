@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
+from django.http import Http404
 from django.shortcuts import redirect, render
 from django.http import HttpResponseNotAllowed
 from django.views.decorators.csrf import csrf_exempt
@@ -12,6 +13,20 @@ from config.seguridad import registrar_evento
 from .acceso import es_soporte, obtener_ticket, puede_cambiar_estado, tickets_visibles
 from .forms import BusquedaForm, ComentarioForm, EstadoForm, PerfilForm, TicketForm
 from .models import Perfil, Ticket
+
+
+def _ticket_o_404(request, pk):
+    """obtener_ticket + registro: si el ticket existe pero no es visible para el
+    usuario autenticado, la respuesta sigue siendo 404 (no revela existencia) y se
+    registra permiso_denegado. Ids inexistentes: 404 sin registro (decisión: la
+    respuesta no distingue y el registro solo cubre accesos a recursos reales)."""
+    try:
+        return obtener_ticket(request.user, pk)
+    except Http404:
+        if request.user.is_authenticated and Ticket.objects.filter(pk=pk).exists():
+            registrar_evento(request, "permiso_denegado", 404, ticket=pk,
+                             motivo="ticket_no_visible")
+        raise
 
 
 def contexto_detalle(request, ticket, comentario_form=None, estado_form=None):
@@ -56,7 +71,7 @@ def lista(request):
 @login_required
 @require_safe
 def detalle(request, pk):
-    ticket = obtener_ticket(request.user, pk)
+    ticket = _ticket_o_404(request, pk)
     return render(request, "tickets/detalle.html", contexto_detalle(request, ticket))
 
 
@@ -77,7 +92,7 @@ def crear(request):
 @login_required
 @require_POST
 def comentar(request, pk):
-    ticket = obtener_ticket(request.user, pk)
+    ticket = _ticket_o_404(request, pk)
     formulario = ComentarioForm(request.POST)
     if formulario.is_valid():
         comentario = formulario.save(commit=False)
@@ -92,7 +107,7 @@ def comentar(request, pk):
 @aplicar_politica
 @login_required
 def cambiar_estado(request, pk):
-    ticket = obtener_ticket(request.user, pk)
+    ticket = _ticket_o_404(request, pk)
     formulario = EstadoForm(request.POST)
     if not formulario.is_valid():
         return render(request, "tickets/detalle.html",

@@ -142,6 +142,9 @@ class LabConfig(AppConfig):
     def ready(self):
         from django.conf import settings
 
+        from .seguridad import conectar_senales
+
+        conectar_senales()  # idempotente (dispatch_uid)
         if LabConfig._registrado:
             return
         LabConfig._registrado = True
