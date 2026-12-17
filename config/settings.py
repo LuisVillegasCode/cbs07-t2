@@ -31,7 +31,8 @@ LAB = lab.cargar(os.environ)
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# LAB_DEBUG (true/false/1/0/yes/no/on/off); por defecto False.
+DEBUG = lab.depurar(os.environ)
 
 ALLOWED_HOSTS = ["helpdesk.test"]
 
@@ -89,10 +90,13 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# LAB_DB_PATH (lista blanca): db.sqlite3 o .local/bases/<nombre>.sqlite3.
+LABORATORIO_SQLITE = lab.ruta_base_datos(os.environ, BASE_DIR)
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': LABORATORIO_SQLITE,
     }
 }
 
@@ -131,7 +135,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+# Con DEBUG=False Caddy sirve estos archivos (collectstatic) en /static/.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -159,6 +165,9 @@ SESION_INACTIVIDAD_MAXIMA, SESION_DURACION_MAXIMA = lab.sesion_desde_entorno(os.
 SESSION_COOKIE_AGE = SESION_INACTIVIDAD_MAXIMA
 SESSION_SAVE_EVERY_REQUEST = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+# Sin HSTS (SECURE_HSTS_SECONDS no se define): con una CA local complicaría el
+# cambio entre perfiles y el uso de HTTP/otros hosts del laboratorio.
 
 CSRF_USE_SESSIONS = True
 CSRF_TRUSTED_ORIGINS = []

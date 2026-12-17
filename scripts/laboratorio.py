@@ -1,6 +1,7 @@
 """Arranque local de Django: sin Docker CLI, sin migraciones ni cambios de datos."""
 from datetime import datetime
 import fcntl
+import hashlib
 import importlib.metadata
 import json
 import os
@@ -111,6 +112,39 @@ def http(url, contexto=None, headers=None):
         raise Fallo(f"{url}: {diagnostico(error, urllib.parse.urlsplit(url).hostname)}") from error
 
 
+ACCION_CADDY = ("En WSL: recrea Caddy con el compose actualizado: "
+                "docker compose --env-file /dev/null up -d caddy")
+TOTAL_ETAPAS = 9
+
+
+def http_estatico(url, contexto):
+    """GET del estático vía Caddy. Devuelve (estado, cabeceras, cuerpo) sin lanzar por HTTP != 200."""
+    manejadores = [urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=contexto)]
+    try:
+        with urllib.request.build_opener(*manejadores).open(urllib.request.Request(url), timeout=4) as r:
+            return r.status, r.headers, r.read(1048576)
+    except urllib.error.HTTPError as error:
+        return error.code, error.headers, b""
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        raise Fallo(f"{url}: {diagnostico(error, urllib.parse.urlsplit(url).hostname)}") from error
+
+
+def comprobar_estatico_caddy(contexto):
+    url = "https://helpdesk.test:8443/static/tickets/borrador.js"
+    estado, cabeceras, _ = http_estatico(url, contexto)
+    tipo = (cabeceras.get("Content-Type") or "").split(";")[0].strip().lower()
+    por_django = cabeceras.get("X-Lab-Profile") is not None
+    exigir(estado == 200 and not por_django and tipo in ("application/javascript", "text/javascript"),
+           f"{url}: HTTP {estado}, Content-Type {tipo or 'ausente'}"
+           f"{', respuesta de Django' if por_django else ''}; se esperaba 200 con JavaScript servido por Caddy. "
+           f"Acción: {ACCION_CADDY}")
+    print(f"OK estáticos vía Caddy: HTTP 200, Content-Type {tipo}")
+
+
+def sha256(ruta):
+    return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()
+
+
 def salud(cuerpo):
     try:
         datos = json.loads(cuerpo)
@@ -132,7 +166,7 @@ def ejecutar(log_dir):
     def etapa(texto):
         nonlocal etapa_actual
         etapa_actual += 1
-        print(f"\n[{etapa_actual}/8] {texto}")
+        print(f"\n[{etapa_actual}/{TOTAL_ETAPAS}] {texto}")
 
     try:
         etapa("Contenedor Personal y configuración del proyecto")
@@ -169,8 +203,13 @@ def ejecutar(log_dir):
         from django.db import connection
         from django.db.migrations.executor import MigrationExecutor
         exigir(connection.vendor == "sqlite", "Se esperaba SQLite.")
+        from django.conf import settings
         base = Path(connection.settings_dict["NAME"]).resolve()
-        exigir(base == RAIZ / "db.sqlite3" and base.is_file(), "No existe la SQLite esperada; no se creará otra base automáticamente.")
+        exigir(base == Path(settings.LABORATORIO_SQLITE) and base.is_file(),
+               f"No existe la SQLite configurada ({base.relative_to(RAIZ)}); no se creará otra base automáticamente. "
+               "Acción: revisa LAB_DB_PATH o prepárala con migrate y preparar_laboratorio.")
+        print(f"Perfil efectivo: {settings.LAB.perfil}; DEBUG activo: {settings.DEBUG}")
+        print(f"LAB_DB_PATH efectivo: {base.relative_to(RAIZ)}")
         try:
             call_command("check")
             ejecutor = MigrationExecutor(connection)
@@ -179,6 +218,21 @@ def ejecutar(log_dir):
         finally:
             connection.close()
         print("Esquema verificado; no se aplicaron migraciones ni se cargaron datos.")
+
+        etapa("Estáticos de Django (collectstatic)")
+        resultado = subprocess.run([sys.executable, "manage.py", "collectstatic", "--noinput"],
+                                   cwd=RAIZ, capture_output=True, text=True)
+        exigir(resultado.returncode == 0,
+               "collectstatic falló: " + (resultado.stderr.strip().splitlines() or ["sin detalle"])[-1]
+               + ". Acción: ejecuta .venv/bin/python manage.py collectstatic --noinput y revisa permisos de staticfiles/.")
+        print(resultado.stdout.strip().splitlines()[-1] if resultado.stdout.strip() else "collectstatic ejecutado")
+        origen = RAIZ / "tickets/static/tickets/borrador.js"
+        copia = RAIZ / "staticfiles/tickets/borrador.js"
+        exigir(copia.is_file(), "Falta staticfiles/tickets/borrador.js tras collectstatic. "
+                                "Acción: revisa STATIC_ROOT y que tickets/static/tickets/borrador.js exista.")
+        exigir(sha256(origen) == sha256(copia), "staticfiles/tickets/borrador.js no coincide (sha256) con tickets/static/tickets/borrador.js. "
+                                                "Acción: ejecuta collectstatic de nuevo y revisa que nada modifique staticfiles/.")
+        print("staticfiles/tickets/borrador.js coincide con el original (sha256).")
 
         etapa("DNS, Caddy y sitios HTTPS estáticos")
         certificado = RAIZ / ".local/caddy-root.crt"
@@ -237,6 +291,7 @@ def ejecutar(log_dir):
         exigir(b'name="username"' in cuerpo, "No se recibió el formulario de acceso esperado.")
         (log_dir / "login.html").write_bytes(cuerpo)
         print("Helpdesk confirma HTTPS y responde con el formulario de acceso.")
+        comprobar_estatico_caddy(contexto)
 
         etapa("Laboratorio activo y supervisión")
         print("\nLABORATORIO ACTIVO")

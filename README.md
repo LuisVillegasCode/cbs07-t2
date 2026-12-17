@@ -28,7 +28,24 @@ Indicación de dónde se ejecuta cada comando:
 | `app` | Contenedor Personal (imagen Node 24 con feature Python). Aquí se ejecuta Django con el lanzador. Alias de red `cbs07-app`. | `cbs07-t2-net` |
 | `caddy` | Proxy HTTPS con CA interna (`tls internal`). Publica solo `127.0.0.1:8443`. Alias `helpdesk.test`, `attacker.test`, `evil.helpdesk.test`. | `cbs07-t2-net` |
 
-- Django escucha en el puerto 8000 **dentro** de la red; ese puerto no se publica.
+- Django escucha en `0.0.0.0:8000` **dentro** del contenedor; ese puerto no se
+  publica al anfitrión (el servicio `app` de `compose.yaml` no tiene `ports`) y en
+  la red `cbs07-t2-net` solo deben estar `app` y `caddy`. **Pendiente de ejecución
+  por el usuario (no comprobado):** en WSL,
+  `docker compose --env-file /dev/null port app 8000` debe fallar o no mostrar
+  nada, y
+  `docker network inspect cbs07-t2-net --format '{{range .Containers}}{{.Name}} {{end}}'`
+  debe listar únicamente los contenedores de `app` y `caddy`.
+- Estáticos: con `DEBUG=False` (valor por defecto; `LAB_DEBUG`) Django no los sirve.
+  `collectstatic` los deja en `staticfiles/` (ignorado por Git; lo ejecuta el
+  lanzador) y Caddy los sirve en `https://helpdesk.test:8443/static/` desde el
+  montaje de solo lectura `./staticfiles:/var/www/helpdesk-static`. Tras actualizar
+  `compose.yaml` hay que recrear Caddy (WSL, con `staticfiles/` ya creado):
+  `docker compose --env-file /dev/null up -d caddy`.
+- Cabeceras base de Django en todos los perfiles: `X-Content-Type-Options: nosniff`
+  y `Referrer-Policy: same-origin`. **No se define HSTS**
+  (`SECURE_HSTS_SECONDS`): con una CA local complicaría el cambio entre perfiles y
+  hosts del laboratorio; `check --deploy` advertirá `security.W004` a propósito.
 - Caddy hace proxy de `helpdesk.test:8443` hacia `cbs07-app:8000` con
   `X-Forwarded-Proto: https`; `attacker.test` y `evil.helpdesk.test` sirven los
   sitios estáticos de `sites/`.
@@ -53,10 +70,32 @@ evidencias) y `.devcontainer/local/`.
 | Python / Django | 3.13.18 / Django 5.2.20 (ver `requirements.txt`) |
 | Pruebas de navegador | Playwright 1.66.0 y Chromium (ver `requirements-navegador.txt`) |
 
-**Pendiente:** `caddy:2` es una etiqueta móvil local. `.local/infraestructura.json`
+**Pendiente (TODO también en `compose.yaml`):** fijar Caddy por digest real
+obtenido en WSL. `caddy:2` es una etiqueta móvil local. `.local/infraestructura.json`
 registra el *ID de imagen local* (`sha256:…`), que **no** es un RepoDigest
 descargable. Falta fijar Caddy por digest; no se ha comprobado ningún digest
 publicable.
+
+### Marcador de XSS
+
+El marcador que usan los laboratorios para demostrar ejecución de script es
+**siempre el par**: el atributo `data-lab-xss` en `<html>` y un mensaje de consola
+con prefijo `LAB_XSS_MARKER:`. `https://attacker.test:8443/m.js` (servido por
+Caddy con `Content-Type: application/javascript`) ejecuta
+`document.documentElement.setAttribute('data-lab-xss', 'm.js')` y
+`console.log('LAB_XSS_MARKER:m.js')`. Ver ambos distingue la **ejecución** de un
+script de la simple **inserción de marcado** (un `<script>` insertado pero no
+ejecutado no deja ninguno de los dos).
+
+### Entorno y reproducibilidad
+
+- `LAB_DEBUG`: `true/false/1/0/yes/no/on/off` (sin distinguir mayúsculas); vacío o
+  ausente = `False`; otro valor detiene el arranque.
+- `LAB_DB_PATH`: solo `db.sqlite3` (por defecto) o `.local/bases/<nombre>.sqlite3`
+  con `<nombre>` de 1 a 40 caracteres `[A-Za-z0-9_-]`; relativa al proyecto, sin
+  `..`, sin rutas absolutas ni enlaces simbólicos. Es también la única base sobre la
+  que opera `restaurar_laboratorio`. El lanzador acepta la base configurada si
+  existe (no crea bases).
 
 ## 4. Primera preparación (instalación nueva)
 
@@ -283,6 +322,17 @@ Con el laboratorio activo (`bash scripts/dev.sh` en otra terminal):
 .venv-navegador/bin/python pruebas_navegador/vista_previa.py
 ```
 
+**Sin escribir en la base de trabajo:** usa mejor
+`bash scripts/navegador.sh [PERFIL=C]`. Si hay un lanzador activo, se niega. Usa
+`.local/bases/navegador.sqlite3` (la crea con `migrate` y `preparar_laboratorio` si
+falta, con las credenciales de `.local/credenciales_laboratorio.json`), la restaura
+con `restaurar_laboratorio --confirmar` antes de cada ejecución, arranca su propio
+lanzador con `LAB_DB_PATH` y `LAB_PROFILE`, ejecuta la prueba, detiene solo ese
+lanzador y guarda la salida en `.local/navegador-<marca>/`. `vista_previa.py` exige
+`LAB_DB_PATH` y se niega si falta o apunta a `db.sqlite3`; asume CT-03 activo y, si la
+página publica `data-ct03="off"`, informa los casos literales como no aplicables.
+Requiere Caddy recreado con el compose actualizado (estáticos).
+
 El script crea una base NSS y un HOME temporales bajo `.local/navegador-<marca>/`
 para que Chromium confíe en la CA pública de Caddy; **no ignora errores de
 certificado**. Guarda capturas y `resumen.json` allí. Solo borra los comentarios
@@ -354,7 +404,11 @@ Solo las que se deducen de la configuración:
 
 ## 14. Pendientes
 
-- Fijar `caddy` por digest.
+- Fijar `caddy` por digest (obtenido en WSL).
+- Generar `requirements.txt` con `pip-tools` (no instalado): pendiente; los
+  requisitos usan `==` de forma manual.
+- Comprobar en WSL que `app:8000` no se publica y la red solo tiene `app` y `caddy`
+  (sección 2).
 - Reproducción completa en un entorno limpio: hito 9.
 - Pasos de instalación **no reprobados** en este hito: 4.1–4.4 (red/volúmenes/imagen
   en instalación nueva), 4.9 (exportación y confianza de la CA, hosts de Windows),

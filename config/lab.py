@@ -14,7 +14,9 @@ se comparan de forma exacta (solo se recortan espacios en los extremos); un
 valor desconocido detiene el arranque con ImproperlyConfigured.
 """
 import logging
+import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Mapping
 
 from django.apps import AppConfig
@@ -92,6 +94,65 @@ def cargar(entorno: Mapping) -> Lab:
         sobrescrito = True
     perfil = f"CUSTOM({base})" if sobrescrito else base
     return Lab(perfil, base, **{c.lower(): v for c, v in valores.items()})
+
+
+_VERDADEROS = ("true", "1", "yes", "on")
+_FALSOS = ("false", "0", "no", "off")
+
+
+def depurar(entorno: Mapping) -> bool:
+    """DEBUG desde LAB_DEBUG (true/false/1/0/yes/no/on/off, sin distinguir
+    mayúsculas). Ausente o vacío = False; otro valor => ImproperlyConfigured."""
+    bruto = _leer(entorno, "LAB_DEBUG")
+    if not bruto:
+        return False
+    valor = bruto.lower()
+    if valor in _VERDADEROS:
+        return True
+    if valor in _FALSOS:
+        return False
+    raise ImproperlyConfigured(
+        f"LAB_DEBUG inválido: {bruto!r}. Valores válidos: "
+        f"{', '.join(_VERDADEROS + _FALSOS)}."
+    )
+
+
+_NOMBRE_BASE = re.compile(r"[A-Za-z0-9_-]{1,40}")
+_PREFIJO_BASES = ".local/bases/"
+_SUFIJO_BASES = ".sqlite3"
+
+
+def ruta_base_datos(entorno: Mapping, base_dir) -> Path:
+    """Ruta resuelta de la SQLite desde LAB_DB_PATH (lista blanca estricta).
+
+    Solo "db.sqlite3" (por defecto) o ".local/bases/<nombre>.sqlite3" con
+    <nombre> = [A-Za-z0-9_-]{1,40}, relativa a base_dir. No se aceptan rutas
+    absolutas, "..", ni enlaces simbólicos: la ruta resuelta debe ser
+    exactamente base_dir/db.sqlite3 o base_dir/.local/bases/<nombre>.sqlite3.
+    """
+    bruto = _leer(entorno, "LAB_DB_PATH") or "db.sqlite3"
+    raiz = Path(base_dir).resolve()
+    if bruto == "db.sqlite3":
+        esperado = raiz / "db.sqlite3"
+    elif bruto.startswith(_PREFIJO_BASES) and bruto.endswith(_SUFIJO_BASES):
+        nombre = bruto[len(_PREFIJO_BASES):-len(_SUFIJO_BASES)]
+        if not _NOMBRE_BASE.fullmatch(nombre):
+            raise ImproperlyConfigured(f"LAB_DB_PATH inválido: {bruto!r}. {_AYUDA_DB}")
+        esperado = raiz / ".local" / "bases" / (nombre + _SUFIJO_BASES)
+    else:
+        raise ImproperlyConfigured(f"LAB_DB_PATH inválido: {bruto!r}. {_AYUDA_DB}")
+    if (raiz / bruto).resolve() != esperado:
+        raise ImproperlyConfigured(
+            f"LAB_DB_PATH inválido: {bruto!r} resuelve fuera de la ruta permitida "
+            "(¿enlace simbólico?)."
+        )
+    return esperado
+
+
+_AYUDA_DB = (
+    "Solo se admite 'db.sqlite3' o '.local/bases/<nombre>.sqlite3' "
+    "con <nombre> de 1 a 40 caracteres [A-Za-z0-9_-]."
+)
 
 
 SESION_IDLE_DEFECTO = 900

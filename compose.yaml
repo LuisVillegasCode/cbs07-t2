@@ -22,6 +22,8 @@ services:
           - cbs07-app
 
   caddy:
+    # TODO: fijar la imagen con el digest real (RepoDigest) obtenido en WSL;
+    # no se inventa aquí. Ver README (pendientes).
     image: caddy:2
     pull_policy: never
     ports:
@@ -29,6 +31,7 @@ services:
     volumes:
       - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./sites:/srv:ro
+      - ./staticfiles:/var/www/helpdesk-static:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:
