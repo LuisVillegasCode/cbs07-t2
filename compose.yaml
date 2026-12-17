@@ -22,13 +22,15 @@ services:
           - cbs07-app
 
   caddy:
-    image: caddy:2
+    # Con digest, Docker resuelve la imagen por digest; la etiqueta 2.11.9 es informativa.
+    image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     pull_policy: never
     ports:
       - "127.0.0.1:8443:8443"
     volumes:
       - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./sites:/srv:ro
+      - ./staticfiles:/var/www/helpdesk-static:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:

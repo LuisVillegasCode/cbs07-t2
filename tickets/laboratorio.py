@@ -34,6 +34,13 @@ TICKETS_INICIALES = (
     ),
 )
 
+# usuario -> (nombre_visible, firma); valores benignos del estado inicial
+PERFILES_INICIALES = {
+    "usuario_a": ("Usuario A", ""),
+    "usuario_b": ("Usuario B", ""),
+    USUARIO_SOPORTE: ("Soporte", ""),
+}
+
 NOMBRE_CREDENCIALES = "credenciales_laboratorio.json"
 
 
@@ -279,6 +286,33 @@ def restablecer_tickets():
     return eliminados, comentarios
 
 
+def restablecer_perfiles():
+    """Deja los tres perfiles del laboratorio en sus valores iniciales.
+
+    Crea los que falten. Retorna cuántos perfiles se crearon o modificaron.
+    """
+    from django.contrib.auth import get_user_model
+
+    from tickets.models import Perfil
+
+    User = get_user_model()
+    cambiados = 0
+    for nombre, (visible, firma) in PERFILES_INICIALES.items():
+        perfil, creado = Perfil.objects.get_or_create(
+            usuario=User.objects.get(username=nombre),
+            defaults={"nombre_visible": visible, "firma": firma},
+        )
+        if not creado and (
+            perfil.nombre_visible != visible or perfil.firma != firma
+        ):
+            perfil.nombre_visible = visible
+            perfil.firma = firma
+            perfil.save(update_fields=["nombre_visible", "firma"])
+            creado = True
+        cambiados += creado
+    return cambiados
+
+
 def invalidar_sesiones():
     """Borra django_session (la base es exclusiva del laboratorio)."""
     from django.contrib.sessions.models import Session
@@ -312,5 +346,14 @@ def verificar_estado_final():
     ]
     if real != esperado or Ticket.objects.count() != len(esperado):
         raise CommandError("Estado final incorrecto en los tickets.")
+    from tickets.models import Perfil
+
+    for nombre, (visible, firma) in PERFILES_INICIALES.items():
+        if not Perfil.objects.filter(
+            usuario__username=nombre, nombre_visible=visible, firma=firma
+        ).exists():
+            raise CommandError(f"Estado final incorrecto en el perfil de {nombre}.")
+    if Perfil.objects.count() != len(PERFILES_INICIALES):
+        raise CommandError("Hay perfiles ajenos al laboratorio tras la restauración.")
     if Comentario.objects.exists():
         raise CommandError("Quedaron comentarios tras la restauración.")

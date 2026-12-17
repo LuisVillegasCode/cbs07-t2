@@ -1,3 +1,5 @@
+> **OBSOLETO:** este documento describe un estado anterior del proyecto. El estado vigente del hito 2 está en [`HITO2_CIERRE.md`](../HITO2_CIERRE.md).
+
 # Informe del hito 2 (borrador para revisión)
 
 Fecha de las comprobaciones: 2026-12-17. Sin secretos, contraseñas, cookies ni tokens.

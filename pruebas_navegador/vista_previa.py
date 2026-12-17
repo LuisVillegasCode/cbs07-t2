@@ -1,7 +1,12 @@
 """Prueba de navegador (Playwright, Chromium headless) de la vista previa de borradores.
 
-Uso (con el servidor y Caddy ya arrancados):
-    .venv-navegador/bin/python pruebas_navegador/vista_previa.py
+Uso (con el servidor y Caddy ya arrancados; normalmente vía scripts/navegador.sh):
+    LAB_DB_PATH=.local/bases/navegador.sqlite3 .venv-navegador/bin/python pruebas_navegador/vista_previa.py
+
+LAB_DB_PATH es obligatorio y debe apuntar a una base de .local/bases/: el script
+se niega a ejecutarse si no está definido o apunta a db.sqlite3 (la base de
+trabajo no se escribe). Los casos asumen CT-03 on (textContent): si la
+aplicación publica data-ct03="off", se informan como no aplicables.
 
 HTTPS: Chromium confia en la CA publica de Caddy (.local/caddy-root.crt) mediante
 una base NSS temporal en un HOME temporal; no se ignoran errores de certificado.
@@ -20,39 +25,24 @@ from urllib.parse import quote
 
 from playwright.sync_api import sync_playwright
 
+from comun import (BASE, CA, CREDENCIALES, base_de_pruebas, enc, entorno_chromium,  # noqa: F401
+                   preparar_home)
+from comun import conteos as _conteos
+
 RAIZ = Path(__file__).resolve().parent.parent
-BASE = "https://helpdesk.test:8443"
-DB = RAIZ / "db.sqlite3"
-CA = RAIZ / ".local" / "caddy-root.crt"
-CREDENCIALES = RAIZ / ".local" / "credenciales_laboratorio.json"
+DB = base_de_pruebas()
+
+
+class NoAplica(Exception):
+    pass
+
+
 MARCA = f"[prueba-navegador {uuid.uuid4()}]"
 TEXTO = f'{MARCA} <b>texto</b> "comillas" \'simples\' 100% a+b & c # tildes áéíóú ñ\nsegunda línea'
 
 
-def enc(texto):
-    # Equivalente a encodeURIComponent
-    return quote(texto, safe="-_.!~*'()")
-
-
 def conteos():
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
-    try:
-        return {
-            "tickets": con.execute("select count(*) from tickets_ticket").fetchone()[0],
-            "comentarios": con.execute("select count(*) from tickets_comentario").fetchone()[0],
-        }
-    finally:
-        con.close()
-
-
-def preparar_home(destino):
-    home = destino / "home"
-    nss = home / ".pki" / "nssdb"
-    nss.mkdir(parents=True)
-    subprocess.run(["certutil", "-d", f"sql:{nss}", "-N", "--empty-password"], check=True)
-    subprocess.run(["certutil", "-d", f"sql:{nss}", "-A", "-t", "C,,", "-n", "cbs07-caddy",
-                    "-i", str(CA)], check=True)
-    return home
+    return _conteos(DB)
 
 
 resultados = []
@@ -81,8 +71,9 @@ def logout(page):
 
 def main():
     marca_tiempo = datetime.now().strftime("%Y%m%d-%H%M%S")
-    salida = RAIZ / ".local" / f"navegador-{marca_tiempo}"
-    salida.mkdir(parents=True)
+    salida = Path(os.environ["NAVEGADOR_SALIDA"]) if os.environ.get("NAVEGADOR_SALIDA") \
+        else RAIZ / ".local" / f"navegador-{marca_tiempo}"
+    salida.mkdir(parents=True, exist_ok=True)
     home = preparar_home(salida)
     credenciales = json.loads(CREDENCIALES.read_text())
     inicial = conteos()
@@ -102,6 +93,9 @@ def main():
             page = ctx.new_page()
             login(page, "usuario_a", credenciales["usuario_a"])
             caso("login usuario_a", page.url.startswith(f"{BASE}/tickets"), page.url)
+            ct03 = page.get_attribute("body", "data-ct03")
+            if ct03 != "on":
+                raise NoAplica(f"data-ct03={ct03!r}")
 
             def borrar_peticiones():
                 peticiones.clear()
@@ -244,6 +238,10 @@ def main():
             ctx_b.close()
             ctx.close()
             navegador.close()
+    except NoAplica as motivo:
+        print(f"N/A: CT-03 no está activo ({motivo}); los casos literales (textContent) no aplican.")
+        resultados.append({"caso": "casos literales de la vista previa", "resultado": "N/A",
+                           "detalle": f"CT-03 no activo: {motivo}"})
     except Exception as exc:  # noqa: BLE001
         errores_fatales = f"{type(exc).__name__}: {exc}"
         caso("ejecución sin excepciones", False, errores_fatales)

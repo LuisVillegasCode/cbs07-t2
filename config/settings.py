@@ -14,9 +14,14 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
+from config import lab
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".local" / "django.env")
+
+# Interruptores del laboratorio (valor inválido => ImproperlyConfigured).
+LAB = lab.cargar(os.environ)
 
 
 # Quick-start development settings - unsuitable for production
@@ -26,7 +31,8 @@ load_dotenv(BASE_DIR / ".local" / "django.env")
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# LAB_DEBUG (true/false/1/0/yes/no/on/off); por defecto False.
+DEBUG = lab.depurar(os.environ)
 
 ALLOWED_HOSTS = ["helpdesk.test"]
 
@@ -35,6 +41,7 @@ ALLOWED_HOSTS = ["helpdesk.test"]
 
 INSTALLED_APPS = [
     "config.sesion.SesionConfig",
+    "config.lab.LabConfig",
     "tickets",
     'django.contrib.admin',
     'django.contrib.auth',
@@ -45,7 +52,11 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'config.lab.LabMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    # CSP justo tras SecurityMiddleware: su respuesta cubre también los rechazos
+    # de CSRF y de sesión posteriores; el nonce existe antes de renderizar.
+    'config.csp.LabCSPMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -67,6 +78,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'config.lab.contexto',
             ],
         },
     },
@@ -78,10 +90,13 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# LAB_DB_PATH (lista blanca): db.sqlite3 o .local/bases/<nombre>.sqlite3.
+LABORATORIO_SQLITE = lab.ruta_base_datos(os.environ, BASE_DIR)
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': LABORATORIO_SQLITE,
     }
 }
 
@@ -120,7 +135,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+# Con DEBUG=False Caddy sirve estos archivos (collectstatic) en /static/.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -134,24 +151,27 @@ SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_NAME = "__Host-helpdesk"
 SESSION_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = "Lax"
+# Valor inicial coherente con LAB; la cookie real la fija LabMiddleware (CT-08).
+SESSION_COOKIE_SAMESITE = lab.samesite_para(LAB)
 SESSION_COOKIE_PATH = "/"
 SESSION_COOKIE_DOMAIN = None
 
-# Sesión: inactividad 15 min y máximo absoluto 4 h desde la autenticación
-# (aplicados por config.sesion.LimitesSesionMiddleware con reloj del servidor).
-# Defensa en profundidad: la expiración de Django en servidor (expire_date) se
-# renueva en cada solicitud y es algo mayor que la inactividad máxima.
-SESION_INACTIVIDAD_MAXIMA = 15 * 60
-SESION_DURACION_MAXIMA = 4 * 60 * 60
-# Margen de 60 s: el middleware decide el límite exacto (y la redirección sin
-# next en métodos no seguros); la expiración de Django solo actúa como respaldo.
-SESSION_COOKIE_AGE = SESION_INACTIVIDAD_MAXIMA + 60
+# Sesión (CT-09). Inactividad: la caducidad de Django en servidor (expire_date,
+# renovada en cada petición por SESSION_SAVE_EVERY_REQUEST) con
+# SESSION_COOKIE_AGE = inactividad; el middleware repite la comprobación
+# (defensa en profundidad) y aplica además la vida máxima desde la autenticación.
+# Variables LAB_SESSION_IDLE_SECONDS (900) y LAB_SESSION_MAX_SECONDS (14400).
+SESION_INACTIVIDAD_MAXIMA, SESION_DURACION_MAXIMA = lab.sesion_desde_entorno(os.environ)
+SESSION_COOKIE_AGE = SESION_INACTIVIDAD_MAXIMA
 SESSION_SAVE_EVERY_REQUEST = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+# Sin HSTS (SECURE_HSTS_SECONDS no se define): con una CA local complicaría el
+# cambio entre perfiles y el uso de HTTP/otros hosts del laboratorio.
 
 CSRF_USE_SESSIONS = True
 CSRF_TRUSTED_ORIGINS = []
+CSRF_FAILURE_VIEW = "config.politica.fallo_csrf"
 # END LAB HTTPS
 
 
@@ -160,3 +180,40 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "tickets:lista"
 LOGOUT_REDIRECT_URL = "login"
 # END LAB AUTH
+
+
+# Las pruebas no escriben en logs/ ni en stdout (ver config/pruebas.py).
+TEST_RUNNER = "config.pruebas.EjecutorAislado"
+
+# La carpeta de registros debe existir al configurar el logging.
+(BASE_DIR / "logs").mkdir(mode=0o700, exist_ok=True)
+
+# Registro: "laboratorio" a consola (otras entregas añaden más loggers aquí).
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
+        # El mensaje ya es una línea JSON: se emite tal cual.
+        "crudo": {"format": "%(message)s"},
+    },
+    "handlers": {
+        "consola": {"class": "logging.StreamHandler", "formatter": "simple"},
+        "seguridad_archivo": {
+            "class": "config.registro.ArchivoSeguro",
+            "filename": str(BASE_DIR / "logs" / "security.jsonl"),
+            "formatter": "crudo",
+            "encoding": "utf-8",
+        },
+        "seguridad_consola": {
+            "class": "logging.StreamHandler",
+            "formatter": "crudo",
+            "stream": "ext://sys.stdout",
+        },
+    },
+    "loggers": {
+        # Eventos de seguridad (JSON por línea) a logs/security.jsonl y stdout.
+        "seguridad": {"handlers": ["seguridad_archivo", "seguridad_consola"], "level": "INFO", "propagate": False},
+        "laboratorio": {"handlers": ["consola"], "level": "INFO", "propagate": False},
+    },
+}

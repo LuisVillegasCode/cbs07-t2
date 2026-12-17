@@ -1,19 +1,24 @@
 {% extends "tickets/base.html" %}
+{% load lab %}
 {% block titulo %}Tickets · Helpdesk{% endblock %}
 {% block contenido %}
     <h2>Tickets disponibles</h2>
     <form method="get" action="{% url 'tickets:lista' %}">
-        {{ formulario.as_p }}
+        {{ formulario.q.errors }}
+        <p>
+            <label for="id_q">Buscar:</label>
+            <input type="search" name="q" id="id_q" maxlength="200"{% if formulario.is_valid %} value="{{ consulta|lab_out }}"{% endif %}>
+        </p>
         <button type="submit">Buscar</button>
         <a href="{% url 'tickets:lista' %}">Limpiar búsqueda</a>
     </form>
-    {% if consulta %}<p>Búsqueda: {{ consulta }}</p>{% endif %}
+    {% if consulta %}<p>Búsqueda: {{ consulta|lab_out }}</p>{% endif %}
     <ul>
         {% for ticket in tickets %}
             <li>
                 <a href="{% url 'tickets:detalle' ticket.pk %}">T-{{ ticket.pk|stringformat:"02d" }}: {{ ticket.titulo }}</a>
                 — {{ ticket.get_estado_display }}
-                — Propietario: {{ ticket.propietario.username }}
+                — Propietario: {% if ver_nombre_visible %}<span title="{{ ticket.propietario.perfil.nombre_visible|lab_out }}">{{ ticket.propietario.username }}</span>{% else %}{{ ticket.propietario.username }}{% endif %}
             </li>
         {% empty %}<li>No hay tickets para mostrar.</li>{% endfor %}
     </ul>

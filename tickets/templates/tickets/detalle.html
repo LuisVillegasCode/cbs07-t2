@@ -1,5 +1,5 @@
 {% extends "tickets/base.html" %}
-{% load static %}
+{% load static lab %}
 {% block titulo %}Detalle del ticket · Helpdesk{% endblock %}
 {% block contenido %}
     <h2>T-{{ ticket.pk|stringformat:"02d" }}: {{ ticket.titulo }}</h2>
@@ -28,8 +28,9 @@
     <h3>Comentarios</h3>
     {% for comentario in comentarios %}
         <article>
-            <p>{{ comentario.autor.username }} — {{ comentario.creado_en|date:"Y-m-d H:i:s" }}</p>
-            <p>{{ comentario.contenido|linebreaksbr }}</p>
+            <p>{{ comentario.autor.username }} ({{ comentario.autor.perfil.nombre_visible }}) — {{ comentario.creado_en|date:"Y-m-d H:i:s" }}</p>
+            <p class="comentario-contenido">{{ comentario.contenido|lab_out }}</p>
+            <p class="comentario-firma">{{ comentario.autor.perfil.firma }}</p>
         </article>
     {% empty %}<p>Este ticket todavía no tiene comentarios.</p>{% endfor %}
 
@@ -61,5 +62,5 @@
         <noscript><p>La vista previa requiere JavaScript; el formulario funciona sin él.</p></noscript>
     </section>
     <link rel="stylesheet" href="{% static 'tickets/borrador.css' %}">
-    <script src="{% static 'tickets/borrador.js' %}" defer></script>
+    <script src="{% static 'tickets/borrador.js' %}" nonce="{{ request.csp_nonce }}" defer></script>
 {% endblock %}

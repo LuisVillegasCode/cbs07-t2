@@ -2,9 +2,10 @@ import re
 from pathlib import Path
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from config.lab import cargar
 from .models import Comentario, Ticket
 
 HOST = {"HTTP_HOST": "helpdesk.test:8443"}
@@ -35,7 +36,7 @@ class BorradorTests(TestCase):
         self.assertEqual(r.status_code, 200)
         html = r.content.decode()
         self.assertIn("tickets/borrador.js", html)
-        self.assertRegex(html, r'<script src="[^"]*tickets/borrador\.js" defer>')
+        self.assertRegex(html, r'<script src="[^"]*tickets/borrador\.js" nonce="[^"]+" defer>')
         for ident in ("id_contenido", "borrador-vista", "borrador-estado",
                       "borrador-descartar", "borrador-enlace", "borrador-contador"):
             self.assertIn(f'id="{ident}"', html)
@@ -47,7 +48,7 @@ class BorradorTests(TestCase):
     def test_js_sin_apis_prohibidas(self):
         codigo = JS.read_text(encoding="utf-8")
         prohibidos = [
-            "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(",
+            "outerHTML", "insertAdjacentHTML", "document.write", "eval(",
             "new Function", "setTimeout", "setInterval", "fetch(", "XMLHttpRequest",
             "sendBeacon", "localStorage", "sessionStorage", "indexedDB", "document.cookie",
             "location.search =", "location.href",
@@ -55,8 +56,19 @@ class BorradorTests(TestCase):
         for p in prohibidos:
             with self.subTest(p=p):
                 self.assertNotIn(p, codigo)
+        # innerHTML solo en la rama off de CT-03
+        self.assertEqual(codigo.count("innerHTML"), 1)
+        self.assertIn('dataset.ct03 === "off"', codigo)
+        self.assertIn("textContent", codigo)
         self.assertIn("Array.from", codigo)
         self.assertIn("decodeURIComponent", codigo)
+
+    def test_data_ct03_refleja_el_interruptor(self):
+        self.client.force_login(self.a)
+        for valor in ("on", "off"):
+            with self.subTest(ct03=valor), override_settings(LAB=cargar({"LAB_CT03": valor})):
+                html = self.get(reverse("tickets:detalle", args=[self.t1.pk])).content.decode()
+                self.assertIn(f'<body data-ct03="{valor}">', html)
 
     def test_get_no_modifica_datos(self):
         self.client.force_login(self.a)

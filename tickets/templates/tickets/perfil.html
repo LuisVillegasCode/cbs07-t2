@@ -1,0 +1,10 @@
+{% extends "tickets/base.html" %}
+{% block titulo %}Perfil · Helpdesk{% endblock %}
+{% block contenido %}
+    <h2>Mi perfil</h2>
+    <form method="post" action="{% url 'perfil' %}">
+        {% csrf_token %}
+        {{ formulario.as_p }}
+        <button type="submit">Guardar perfil</button>
+    </form>
+{% endblock %}

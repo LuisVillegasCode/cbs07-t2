@@ -7,8 +7,19 @@
 https://helpdesk.test:8443 {
     tls internal
 
-    reverse_proxy cbs07-app:8000 {
-        header_up X-Forwarded-Proto https
+    # Estáticos de Django (collectstatic) con DEBUG=False. handle_path quita
+    # el prefijo /static, así /static/tickets/x.js -> <root>/tickets/x.js.
+    handle_path /static/* {
+        root * /var/www/helpdesk-static
+        file_server
+        header X-Content-Type-Options nosniff
+        header Referrer-Policy same-origin
+    }
+
+    handle {
+        reverse_proxy cbs07-app:8000 {
+            header_up X-Forwarded-Proto https
+        }
     }
 }
 
@@ -16,6 +27,11 @@ https://attacker.test:8443 {
     tls internal
     root * /srv/attacker
     file_server
+
+    # file_server fija el Content-Type tras el handler; el prefijo ">" difiere
+    # la operación hasta escribir la respuesta y así lo sobrescribe.
+    @mjs path /m.js
+    header @mjs >Content-Type application/javascript
 }
 
 https://evil.helpdesk.test:8443 {

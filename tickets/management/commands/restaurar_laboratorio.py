@@ -46,6 +46,7 @@ class Command(BaseCommand):
             laboratorio.verificar_destino()
             laboratorio.verificar_ambito()
             corregidas = laboratorio.restablecer_cuentas()
+            perfiles = laboratorio.restablecer_perfiles()
             tickets, comentarios = laboratorio.restablecer_tickets()
             sesiones = laboratorio.invalidar_sesiones()
             laboratorio.verificar_estado_final()
@@ -57,6 +58,7 @@ class Command(BaseCommand):
         self.stdout.write(f"Comentarios eliminados: {comentarios}")
         self.stdout.write(f"Sesiones invalidadas: {sesiones}")
         self.stdout.write(f"Cuentas corregidas: {corregidas}")
+        self.stdout.write(f"Perfiles restablecidos: {perfiles}")
         self.stdout.write(f"Respaldo: {respaldo}")
         self.stdout.write(
             "Todas las sesiones se invalidaron: hay que iniciar sesión "
