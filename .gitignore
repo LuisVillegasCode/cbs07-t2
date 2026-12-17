@@ -42,3 +42,6 @@ blob-report/
 
 # --- Salida de collectstatic ---
 staticfiles/
+
+# Corpus/experimentos: cachés
+experiments/__pycache__/
