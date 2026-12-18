@@ -1,0 +1,780 @@
+{
+  "_esquema": {
+    "version": 1,
+    "descripcion": "Consolidado por perfil y escenario de los resumenes de hito4_repair.py.",
+    "estructura": {
+      "perfiles": {
+        "<PERFIL>": {
+          "controles": "{CT02..CT08: valor} del perfil",
+          "origen": "nombre del archivo de resumen de origen",
+          "error_arnes": "str|null",
+          "escenarios": {
+            "<ESC-xx>": {
+              "evaluados": "int",
+              "bloqueados": "int",
+              "exitosos": "int",
+              "inconclusos": "int",
+              "no_aplicables": "int",
+              "controles_negativos_ok": "int",
+              "regresiones": "int"
+            }
+          },
+          "total": {
+            "evaluados": "int",
+            "bloqueados": "int",
+            "exitosos": "int",
+            "inconclusos": "int",
+            "no_aplicables": "int",
+            "controles_negativos_ok": "int",
+            "regresiones": "int"
+          },
+          "barreras": "{barrera: n} observadas en ataques bloqueados",
+          "operaciones_legitimas": {
+            "correctas": "int",
+            "rechazos_de_seguridad": "int",
+            "fallos_funcionales": "int",
+            "detalle": "{operacion: resultado}",
+            "_nota": "solo en perfiles con operaciones legitimas (B, C)"
+          },
+          "firma_sha256": "hash de (caso, resultado, barrera) ordenado; igual firma = mismos resultados"
+        }
+      },
+      "perfiles_presentes": "lista ordenada de perfiles consolidados"
+    },
+    "definiciones": {
+      "evaluados": "bloqueados + exitosos + inconclusos (ataques ejecutados)",
+      "no_aplicables": "exclusiones aplicadas igual en todos los perfiles (ejecuta_en_A=false, V4); no cuentan como evaluados",
+      "controles_negativos_ok": "controles NEG/V7 con resultado no_exito (resultado correcto)",
+      "regresiones": "controles NEG/V7 que 'tuvieron exito' (fallo del control)"
+    }
+  },
+  "perfiles": {
+    "A": {
+      "controles": {
+        "CT02": "off",
+        "CT03": "off",
+        "CT05": "off",
+        "CT06": "off",
+        "CT07": "off",
+        "CT08": "none"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-01": {
+          "evaluados": 5,
+          "bloqueados": 0,
+          "exitosos": 5,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-02": {
+          "evaluados": 5,
+          "bloqueados": 0,
+          "exitosos": 5,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-03": {
+          "evaluados": 4,
+          "bloqueados": 0,
+          "exitosos": 4,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-04a": {
+          "evaluados": 8,
+          "bloqueados": 0,
+          "exitosos": 8,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-04b": {
+          "evaluados": 8,
+          "bloqueados": 0,
+          "exitosos": 8,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-05": {
+          "evaluados": 4,
+          "bloqueados": 0,
+          "exitosos": 4,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-06": {
+          "evaluados": 1,
+          "bloqueados": 0,
+          "exitosos": 1,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 35,
+        "bloqueados": 0,
+        "exitosos": 35,
+        "inconclusos": 0,
+        "no_aplicables": 4,
+        "controles_negativos_ok": 7,
+        "regresiones": 0
+      },
+      "barreras": {},
+      "firma_sha256": "9b1ad7f17ed35f902cb82eec1c39bb5dc6d41e22371518e0ab08e462b309de3f",
+      "origen": "resumen_hito4_A.json"
+    },
+    "B": {
+      "controles": {
+        "CT02": "on",
+        "CT03": "on",
+        "CT05": "off",
+        "CT06": "on",
+        "CT07": "off",
+        "CT08": "none"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-01": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-02": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-03": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-04a": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-04b": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-05": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-06": {
+          "evaluados": 1,
+          "bloqueados": 1,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 35,
+        "bloqueados": 35,
+        "exitosos": 0,
+        "inconclusos": 0,
+        "no_aplicables": 4,
+        "controles_negativos_ok": 7,
+        "regresiones": 0
+      },
+      "barreras": {
+        "csrf_token": 20,
+        "dom_seguro": 4,
+        "escape": 11
+      },
+      "firma_sha256": "e5579a000a9e06951bc8db0f50735159928c5f022b3dba79d31edd45c8628f36",
+      "operaciones_legitimas": {
+        "correctas": 6,
+        "rechazos_de_seguridad": 0,
+        "fallos_funcionales": 0,
+        "detalle": {
+          "busqueda": "correcta",
+          "comentario": "correcta",
+          "vista_previa": "correcta",
+          "cambio_estado_cerrar": "correcta",
+          "cambio_estado_reabrir_soporte": "correcta",
+          "perfil": "correcta"
+        }
+      },
+      "origen": "resumen_hito4_B.json"
+    },
+    "S": {
+      "controles": {
+        "CT02": "off",
+        "CT03": "off",
+        "CT05": "strict",
+        "CT06": "off",
+        "CT07": "off",
+        "CT08": "none"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-01": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-02": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-03": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-06": {
+          "evaluados": 1,
+          "bloqueados": 1,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 15,
+        "bloqueados": 15,
+        "exitosos": 0,
+        "inconclusos": 0,
+        "no_aplicables": 2,
+        "controles_negativos_ok": 5,
+        "regresiones": 0
+      },
+      "barreras": {
+        "csp": 15
+      },
+      "firma_sha256": "b4eaaaefa2223ea5f35739962c4138f906c38be664ec67457ac27d0af1a1bd37",
+      "origen": "resumen_hito4_S.json"
+    },
+    "C": {
+      "controles": {
+        "CT02": "on",
+        "CT03": "on",
+        "CT05": "strict",
+        "CT06": "on",
+        "CT07": "on",
+        "CT08": "lax"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-01": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-02": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-03": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-04a": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-04b": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-05": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-06": {
+          "evaluados": 1,
+          "bloqueados": 1,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 35,
+        "bloqueados": 35,
+        "exitosos": 0,
+        "inconclusos": 0,
+        "no_aplicables": 4,
+        "controles_negativos_ok": 7,
+        "regresiones": 0
+      },
+      "barreras": {
+        "dom_seguro": 4,
+        "escape": 11,
+        "fetch_metadata": 20,
+        "samesite": 10
+      },
+      "firma_sha256": "4bf8fbb08cb7da7a125e436af050ba6d821ee1cd4276a3bfdc587e36bd5208e5",
+      "operaciones_legitimas": {
+        "correctas": 7,
+        "rechazos_de_seguridad": 0,
+        "fallos_funcionales": 0,
+        "detalle": {
+          "busqueda": "correcta",
+          "comentario": "correcta",
+          "vista_previa": "correcta",
+          "cambio_estado_cerrar": "correcta",
+          "cambio_estado_reabrir_soporte": "correcta",
+          "perfil": "correcta",
+          "javascript_legitimo": "correcta"
+        }
+      },
+      "origen": "resumen_hito4_C.json"
+    },
+    "D1": {
+      "controles": {
+        "CT02": "d1",
+        "CT03": "off",
+        "CT05": "off",
+        "CT06": "off",
+        "CT07": "off",
+        "CT08": "none"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-01": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-02": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-03": {
+          "evaluados": 4,
+          "bloqueados": 0,
+          "exitosos": 4,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-06": {
+          "evaluados": 1,
+          "bloqueados": 1,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 15,
+        "bloqueados": 11,
+        "exitosos": 4,
+        "inconclusos": 0,
+        "no_aplicables": 2,
+        "controles_negativos_ok": 5,
+        "regresiones": 0
+      },
+      "barreras": {
+        "escape": 11
+      },
+      "firma_sha256": "c6432d88ba118aa192aaad2560f0f494f1cb0a62a8d80ae8f138e4d07b47e5a5",
+      "origen": "resumen_hito4_D1.json"
+    },
+    "D2": {
+      "controles": {
+        "CT02": "off",
+        "CT03": "off",
+        "CT05": "d2",
+        "CT06": "off",
+        "CT07": "off",
+        "CT08": "none"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-01": {
+          "evaluados": 5,
+          "bloqueados": 3,
+          "exitosos": 2,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-02": {
+          "evaluados": 5,
+          "bloqueados": 3,
+          "exitosos": 2,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-03": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-06": {
+          "evaluados": 1,
+          "bloqueados": 0,
+          "exitosos": 1,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 15,
+        "bloqueados": 10,
+        "exitosos": 5,
+        "inconclusos": 0,
+        "no_aplicables": 2,
+        "controles_negativos_ok": 5,
+        "regresiones": 0
+      },
+      "barreras": {
+        "csp": 10
+      },
+      "firma_sha256": "cd19ebea2d8cf63c26e17cde7f7673523cedff681f89cd28d85778ba61dee22d",
+      "origen": "resumen_hito4_D2.json"
+    },
+    "D1D2": {
+      "controles": {
+        "CT02": "d1",
+        "CT03": "off",
+        "CT05": "d2",
+        "CT06": "off",
+        "CT07": "off",
+        "CT08": "none"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-01": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-02": {
+          "evaluados": 5,
+          "bloqueados": 5,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 2,
+          "regresiones": 0
+        },
+        "ESC-03": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        },
+        "ESC-06": {
+          "evaluados": 1,
+          "bloqueados": 1,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 15,
+        "bloqueados": 15,
+        "exitosos": 0,
+        "inconclusos": 0,
+        "no_aplicables": 2,
+        "controles_negativos_ok": 5,
+        "regresiones": 0
+      },
+      "barreras": {
+        "csp": 8,
+        "escape": 11
+      },
+      "firma_sha256": "8917cfcf5314f50a92bd2d7cca8fa146f206d9c52c544b27ae3a1b620a450a21",
+      "origen": "resumen_hito4_D1D2.json"
+    },
+    "M": {
+      "controles": {
+        "CT02": "off",
+        "CT03": "off",
+        "CT05": "off",
+        "CT06": "off",
+        "CT07": "on",
+        "CT08": "none"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-04a": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-04b": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-05": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 20,
+        "bloqueados": 20,
+        "exitosos": 0,
+        "inconclusos": 0,
+        "no_aplicables": 2,
+        "controles_negativos_ok": 2,
+        "regresiones": 0
+      },
+      "barreras": {
+        "fetch_metadata": 20
+      },
+      "firma_sha256": "f02cb21daa8684b1554b4c2b3b5e58805d72758983a893804a4fdcc45c040926",
+      "origen": "resumen_hito4_M.json"
+    },
+    "L": {
+      "controles": {
+        "CT02": "off",
+        "CT03": "off",
+        "CT05": "off",
+        "CT06": "off",
+        "CT07": "off",
+        "CT08": "lax"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-04a": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-04b": {
+          "evaluados": 7,
+          "bloqueados": 0,
+          "exitosos": 7,
+          "inconclusos": 0,
+          "no_aplicables": 2,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-05": {
+          "evaluados": 4,
+          "bloqueados": 2,
+          "exitosos": 2,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 19,
+        "bloqueados": 10,
+        "exitosos": 9,
+        "inconclusos": 0,
+        "no_aplicables": 3,
+        "controles_negativos_ok": 2,
+        "regresiones": 0
+      },
+      "barreras": {
+        "samesite": 10
+      },
+      "firma_sha256": "fe690a9217887b5ac300d352edf59670d4ca1e2388ac3aa792198815220e9286",
+      "origen": "resumen_hito4_L.json"
+    },
+    "G": {
+      "controles": {
+        "CT02": "off",
+        "CT03": "off",
+        "CT05": "off",
+        "CT06": "on",
+        "CT07": "on",
+        "CT08": "none"
+      },
+      "error_arnes": null,
+      "escenarios": {
+        "ESC-04a": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-04b": {
+          "evaluados": 8,
+          "bloqueados": 8,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 1,
+          "controles_negativos_ok": 1,
+          "regresiones": 0
+        },
+        "ESC-05": {
+          "evaluados": 4,
+          "bloqueados": 4,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables": 0,
+          "controles_negativos_ok": 0,
+          "regresiones": 0
+        }
+      },
+      "total": {
+        "evaluados": 20,
+        "bloqueados": 20,
+        "exitosos": 0,
+        "inconclusos": 0,
+        "no_aplicables": 2,
+        "controles_negativos_ok": 2,
+        "regresiones": 0
+      },
+      "barreras": {
+        "fetch_metadata": 20
+      },
+      "firma_sha256": "f02cb21daa8684b1554b4c2b3b5e58805d72758983a893804a4fdcc45c040926",
+      "origen": "resumen_hito4_G.json"
+    }
+  },
+  "perfiles_presentes": [
+    "A",
+    "B",
+    "S",
+    "C",
+    "D1",
+    "D2",
+    "D1D2",
+    "M",
+    "L",
+    "G"
+  ]
+}
