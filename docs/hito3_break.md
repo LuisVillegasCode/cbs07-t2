@@ -130,9 +130,10 @@ Desde `attacker.test` y desde `evil.helpdesk.test`:
    dispara sin interacción en headless, por lo que X3 usa un elemento
    auto‑ejecutable; y ESC‑06 solo cabe como `<script src>` externo por el límite de
    60 caracteres de `nombre_visible` (ver 4.1).
-5. **Limitaciones excluidas de la línea base**: V4 (`text/plain`) se marca no
-   aplicable; V6 (`Origin: null`) no tiene tratamiento especial en A (sin
-   comprobación de origen).
+5. **Limitación excluida de la línea base**: solo V4 (`text/plain`) se marca no
+   aplicable. V6 (`Origin: null` vía iframe sandbox) **sí es un éxito** de la línea
+   base en A (el estado cambió, porque A no comprueba el origen); su papel de probar
+   el rechazo de origen nulo corresponde a los perfiles protegidos B/M/C.
 
 ## 6. Aislamiento y seguridad de la ejecución
 

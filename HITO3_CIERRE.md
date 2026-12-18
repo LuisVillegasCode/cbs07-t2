@@ -70,8 +70,10 @@ truncada por `nombre_visible`). V4 (`text/plain`) también no aplicable.
 4. `autofocus`/`onfocus` no dispara en Chromium headless → X3 usa elemento
    auto‑ejecutable; ESC‑06 requiere `<script src>` externo por `nombre_visible`
    `max_length=60`.
-5. Limitaciones excluidas de la línea base: V4 (`text/plain`), V6 (`Origin: null`
-   sin tratamiento especial en A).
+5. Limitación excluida de la línea base: solo V4 (`text/plain`), porque Django no
+   parsea ese cuerpo. V6 (`Origin: null` vía iframe sandbox) **sí es un éxito** de la
+   línea base en A (el estado cambió, ya que A no comprueba el origen); su papel de
+   probar el rechazo de origen nulo aplica a los perfiles protegidos B/M/C.
 
 ## 5. Integridad y aislamiento
 
@@ -104,7 +106,9 @@ dd80653 Sección 3 (hito 3): corpus XSS de cargas con marcador inocuo
 - **ESC‑06 por `<script src>` externo**: por `nombre_visible max_length=60`, la carga
   inline no cabe; se demuestra con script externo (marcador fuente `m.js`). La prueba
   `tests_hito3` acepta `m.js` por contenido, no solo en la familia X2.
-- **V4 y V6**: V4 no aplica por `text/plain`; V6 (`Origin: null`) no se distingue en A.
+- **V4 y V6**: V4 es la única no aplicable (por `text/plain`); V6 (`Origin: null`) es
+  un éxito de la línea base en A, porque A no comprueba el origen (su valor como prueba
+  de rechazo de origen nulo es para B/M/C).
 - `Abrir_entorno.txt` tiene un cambio local del usuario no relacionado con el hito,
   que no se incluyó en los commits.
 
