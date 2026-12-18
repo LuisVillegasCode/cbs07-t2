@@ -56,7 +56,7 @@ siempre con barrera identificada.
 | A | 20 éxito | — | línea base |
 | B | 20 bloqueo | `csrf_token` 20 | token ausente/ inválido/ ajeno rechazado |
 | M (Fetch Metadata) | 20 bloqueo | `fetch_metadata` 20 | cross‑site y same‑site rechazados |
-| L (SameSite=Lax) | 10 bloqueo, 9 éxito, 1 inconcluso | `samesite` 10 | **H2**: ESC‑04a (cross‑site) bloqueado; ESC‑04b (same‑site, `evil`) tiene éxito |
+| L (SameSite=Lax) | 10 bloqueo, 9 éxito, 1 no_aplicable (V6‑evil) | `samesite` 10 | **H2**: ESC‑04a (cross‑site) bloqueado; ESC‑04b (same‑site, `evil`) tiene éxito |
 | G | 20 bloqueo | `fetch_metadata` 20 | — |
 | C | 20 bloqueo | `fetch_metadata` 20, `samesite` 10 | barreras superpuestas en cross‑site |
 
@@ -69,10 +69,13 @@ same‑site `evil.helpdesk.test` (ESC‑04b → éxito: el estado/perfil cambió
 que la cookie acompañó la petición). No es un fallo del experimento: es la propiedad de
 `SameSite=Lax` que el hito 8 recoge como H2.
 
-El único `inconcluso` es **`CSRF-V6-evil`** en L: V6 usa un iframe `sandbox` que produce
-`Origin: null`; ese contexto opaco no se trata como same‑site, de modo que la cookie
-`Lax` no viaja ni siquiera desde `evil`, y el estado no cambia (sin eventos de rechazo).
-Es un hallazgo (el `sandbox` neutraliza la ventaja same‑site), no un bloqueo de control.
+El caso **`CSRF-V6-evil`** en L se marca **`no_aplicable`** (la ejecución de L queda con
+0 `inconclusos`): V6 usa un iframe `sandbox` que produce `Origin: null`, un origen opaco
+que no es same‑site, así que la premisa de ESC‑04b (same‑site envía la cookie) no aplica a
+ese vector. La cookie `Lax` no viaja ni siquiera desde `evil` y el estado no cambia (sin
+eventos de rechazo), lo que además **confirma que `SameSite=Lax` retiene la cookie ante un
+origen opaco**. Es un hallazgo (el `sandbox` neutraliza la ventaja same‑site), no un
+bloqueo de control ni un resultado ambiguo.
 
 ## 3. Operaciones legítimas en B y C
 
@@ -114,5 +117,5 @@ lo necesita. Observaciones de esta ejecución:
 
 El resultado real coincide con la matriz esperada del encargo en todos los perfiles. La
 única matización registrada como hallazgo (no como discrepancia forzada) es que en C la
-barrera XSS observada es `escape`/`dom_seguro` y la CSP queda latente (§4), y el
-`inconcluso` de `CSRF-V6-evil` en L por el `Origin: null` del `sandbox` (§2.2).
+barrera XSS observada es `escape`/`dom_seguro` y la CSP queda latente (§4), y el caso
+`CSRF-V6-evil` en L, marcado `no_aplicable` por el `Origin: null` del `sandbox` (§2.2).

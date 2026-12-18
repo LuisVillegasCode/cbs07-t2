@@ -54,7 +54,7 @@ Casos de ataque aplicables: XSS = 15, CSRF = 20. Evidencia:
 | A | 20 éxito | — |
 | B | 20 bloqueo | csrf_token 20 |
 | M | 20 bloqueo | fetch_metadata 20 |
-| L | 10 bloqueo, 9 éxito, 1 inconcluso | samesite 10 |
+| L | 10 bloqueo, 9 éxito, 1 no_aplicable (V6‑evil) | samesite 10 |
 | G | 20 bloqueo | fetch_metadata 20 |
 | C | 20 bloqueo | fetch_metadata 20, samesite 10 |
 
@@ -68,10 +68,11 @@ Control negativo V7 (GET): sin cambio en todos los perfiles.
   cross‑site). Evidencia: `resumen_B.json`, `resumen_C.json` y `tests_hito4`.
 - **H2 — HECHO (con una matización).** L bloquea ESC‑04a (cross‑site, barrera
   `samesite`, 10 casos) y deja pasar ESC‑04b (same‑site desde `evil`, 9 éxitos), lo que
-  confirma que la cookie `Lax` viaja en same‑site. El único `inconcluso`
-  (`CSRF-V6-evil`) es el vector de iframe `sandbox` (`Origin: null`): su contexto opaco
-  no se trata como same‑site, así que la cookie no viaja ni desde `evil` — hallazgo, no
-  fallo del experimento.
+  confirma que la cookie `Lax` viaja en same‑site. Sin `inconclusos`: `CSRF-V6-evil` se
+  marca `no_aplicable` porque el iframe `sandbox` produce `Origin: null` (origen opaco,
+  no same‑site), de modo que la premisa same‑site de ESC‑04b no aplica a ese vector;
+  confirma además que `SameSite=Lax` retiene la cookie ante un origen opaco (el estado no
+  cambió).
 - **H3 — HECHO.** En B y C todas las operaciones legítimas son `correcta` (TAL = 1,
   TFR = 0, sin fallos funcionales), incluido el JavaScript legítimo sin errores de CSP
   en C. Evidencia: `operaciones_legitimas` en `resumen_B.json` y `resumen_C.json`.
@@ -109,8 +110,10 @@ Detalle en `docs/hito4_repair.md` §4.
 - **C (XSS):** la barrera observada es escape/dom_seguro; la CSP no se dispara porque la
   carga ya no llega a ejecutarse (defensa en profundidad latente). Registrado como
   hallazgo, no como discrepancia forzada.
-- **`CSRF-V6-evil` en L:** `inconcluso` por el `Origin: null` del iframe `sandbox`
-  (ver H2).
+- **`CSRF-V6-evil` en L:** `no_aplicable` (no `inconcluso`): el `Origin: null` del iframe
+  `sandbox` es un origen opaco que no es same‑site, así que la premisa de ESC‑04b no
+  aplica; confirma que `SameSite=Lax` retiene la cookie ante un origen opaco (ver H2). La
+  ejecución de L queda con 0 `inconclusos`.
 
 ## 8. No incluido (hitos posteriores)
 

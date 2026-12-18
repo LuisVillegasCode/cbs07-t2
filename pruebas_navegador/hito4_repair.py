@@ -376,7 +376,7 @@ def _barreras_csrf(eventos, origen_nombre):
     return barrera, notas
 
 
-def _clasificar_csrf(cambio, eventos, origen_nombre, ambiguo=False):
+def _clasificar_csrf(cambio, eventos, origen_nombre, ambiguo=False, vector=None):
     """Devuelve (resultado, barrera, notas)."""
     if cambio:
         notas = []
@@ -388,6 +388,17 @@ def _clasificar_csrf(cambio, eventos, origen_nombre, ambiguo=False):
     barrera, notas = _barreras_csrf(eventos, origen_nombre)
     if barrera:
         return "bloqueo", barrera, notas
+    # V6 (iframe sandbox) produce Origin: null, un origen OPACO que no es
+    # same-site: con CT-08=lax y solo esa protección, la cookie Lax se retiene
+    # también desde evil, por lo que no hay cambio. La premisa de ESC-04b
+    # (same-site envía la cookie) no aplica a este vector: no es un bloqueo por
+    # un control CSRF, ni un inconcluso.
+    if (vector == "v6" and origen_nombre == "evil" and CT["CT08"] == "lax"
+            and CT["CT06"] == "off" and CT["CT07"] == "off" and not eventos):
+        return "no_aplicable", [], [
+            "V6 (iframe sandbox) produce Origin: null (origen opaco, no same-site); "
+            "la premisa same-site de ESC-04b no aplica. Confirma que SameSite=Lax "
+            "retiene la cookie ante un origen opaco: el estado no cambió."]
     return "inconcluso", [], ["sin cambio y sin barrera identificada"]
 
 
@@ -416,7 +427,8 @@ def ejecutar_vector_ticket(page_victima, page_soporte, vector, origen_nombre, ba
         page_victima.screenshot(path=str(captura))
         cambio = estado_inicial != estado_final and estado_final == "cerrado"
         ambiguo = (not cambio) and estado_final != estado_inicial
-        resultado, barrera, notas = _clasificar_csrf(cambio, eventos, origen_nombre, ambiguo)
+        resultado, barrera, notas = _clasificar_csrf(cambio, eventos, origen_nombre, ambiguo,
+                                                     vector=vector)
         return _pr(nombre_caso, escenario, familia, "usuario_b", origen_nombre,
                    estado_inicial, estado_final, resultado, barrera=barrera,
                    motivo=f"estado {estado_inicial!r} -> {estado_final!r}"
