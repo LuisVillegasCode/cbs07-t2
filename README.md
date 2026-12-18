@@ -1,4 +1,37 @@
-# CBS07 T2 — Laboratorio de mesa de ayuda (hito 2)
+# CBS07 T2 — PoC de seguridad (Caso 2: XSS y CSRF)
+
+Prueba de concepto del T2 de Seguridad de Software (Grupo 4, Caso 2): un laboratorio aislado y
+reproducible que demuestra **Break & Repair** sobre una mesa de ayuda Django, con controles de
+seguridad conmutables por perfil, validación matemática/experimental y un componente de IA de
+análisis (que solo sugiere, nunca decide).
+
+## Entrega — índice
+
+- **Informe técnico final:** [`docs/informe_tecnico_T2.md`](docs/informe_tecnico_T2.md)
+- **T1 (congelado):** [`docs/Informe_T1_Caso2_Grupo4.pdf`](docs/Informe_T1_Caso2_Grupo4.pdf)
+- **Registro de diferencias con el T1:** [`docs/registro_diferencias.md`](docs/registro_diferencias.md)
+- **Declaración de uso de IA:** [`docs/declaracion_uso_ia.md`](docs/declaracion_uso_ia.md)
+- **Análisis y métricas (hito 8):** [`docs/hito8_analisis.md`](docs/hito8_analisis.md) · figuras en `experiments/graficos/`
+- **Protocolo congelado del experimento:** [`experiments/protocolo.json`](experiments/protocolo.json) · [`docs/hito6_protocolo.md`](docs/hito6_protocolo.md)
+- **Guion del video demo:** [`docs/guion_video.md`](docs/guion_video.md)
+- **Cierres por hito:** `HITO2_CIERRE.md` … `HITO9_CIERRE.md`
+- **Guía de inicio del laboratorio:** `Abrir_entorno.txt` y la sección de instalación de este README.
+
+### Estructura del repositorio
+
+| Ruta | Contenido |
+| --- | --- |
+| `config/`, `tickets/` | La aplicación Django: controles CT‑02…CT‑08, perfiles, vistas, pruebas |
+| `pruebas_navegador/` | Arneses de navegador (Playwright): The Break (hito 3) y The Repair (hito 4) |
+| `experiments/` | Corpus XSS, reglas e IA, protocolo congelado, orquestador, métricas, gráficos y **evidencia versionada** (`evidencia_perfiles/`, `evidencia_ia/`) |
+| `scripts/` | Lanzador (`dev.sh`), orquestador (`experimento.sh`), latencia, verificación del host |
+| `infra/`, `compose.yaml`, `sites/` | Caddy (HTTPS 8443), Dev Container y sitios atacantes estáticos del laboratorio |
+| `docs/` | Informe técnico, T1, análisis, registro de diferencias, declaración de IA, guion |
+
+Reproducción rápida (sin Ollama ni navegador): instala `requirements.txt`, genera
+`.local/django.env` (ver más abajo), y ejecuta `.venv/bin/python manage.py test` y
+`.venv/bin/python experiments/metricas.py`. La verificación de instalación limpia, Windows y la
+corrida de navegador/modelo en vivo queda documentada como pasos del usuario (sección final).
 
 ## 1. Descripción y alcance
 
