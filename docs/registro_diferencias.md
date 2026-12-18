@@ -93,6 +93,12 @@ figuran como **pendientes de verificación**.
   soporte.
 - **Justificación:** incorpora FL-05, ESC-05 y ESC-06 al laboratorio; el segundo
   endpoint protegido por CT-06/CT-07.
+- **Amenaza nueva TH-08:** el flujo de perfil introduce una superficie de XSS
+  almacenado por atributo (ESC-06: `nombre_visible` en `title=""` del listado de
+  soporte, con `max_length=60`) y un segundo endpoint de escritura (`POST /perfil/`)
+  susceptible de CSRF. Se añade al modelo de amenazas del T1 (que está congelado): en
+  el perfil seguro C queda cubierta por CT-02 (escape) y CT-06/CT-07; verificada en los
+  hitos 4 y 7 (C bloquea ESC-06 y el CSRF de perfil).
 - **Dónde:** `tickets/models.py`; `tickets/migrations/0002_perfil.py` y
   `0003_perfiles_existentes.py`; `tickets/views.py` (`perfil`);
   `tickets/templates/tickets/lista.html` (`title`) y `detalle.html` (nombre visible y
@@ -196,3 +202,37 @@ figuran como **pendientes de verificación**.
   la cookie, no solo con `SESSION_COOKIE_SAMESITE`; por eso, tras cambiar de perfil
   hay que reiniciar y volver a iniciar sesión.
 - **Dónde:** `config/lab.py` (`samesite_para`, `LabMiddleware`).
+
+## D. Diferencias de los hitos 3‑5 y reconciliación final
+
+### 18. Reclasificación de V6 (iframe sandbox, `Origin: null`)
+
+- **Diferencia:** el vector CSRF V6 usa un iframe `sandbox`, que produce `Origin: null`
+  (origen opaco, no same-site). En el perfil L (solo `SameSite=Lax`) la premisa de
+  ESC-04b (el subdominio same-site envía la cookie) no aplica a este vector: la cookie
+  `Lax` se retiene también desde `evil`, y el estado no cambia. Se clasifica
+  `no_aplicable` (no `inconcluso`), y además confirma que `SameSite=Lax` retiene la
+  cookie ante un origen opaco.
+- **Dónde:** `pruebas_navegador/hito4_repair.py` (`_clasificar_csrf`); evidencia en
+  `experiments/evidencia_perfiles/resumen_hito4_L.json` y el consolidado.
+
+### 19. Componente de IA de análisis (hito 5)
+
+- **Diferencia:** se añade un analizador de eventos basado en un modelo de lenguaje
+  local (Ollama `qwen2.5:3b`) que **solo sugiere** para revisión humana; no decide, no
+  está en la ruta de petición y no modifica controles (III.f, verificado por `ast`).
+- **Reconciliación con los resultados:** sobre 113 eventos el analizador queda por debajo
+  de las reglas deterministas (recall 0.653 vs 0.901; H6 no se cumple) y es **manipulable**
+  (resistencia a inyección 0.125); aporta solo en el grupo ambiguo donde las reglas fallan
+  (F1 0.714 vs 0.0). Por eso se mantiene fuera de la ruta de decisión.
+- **Dónde:** `experiments/analizar.py`, `evaluar_ia.py`, `revisar.py`,
+  `experiments/evidencia_ia/`; `docs/hito5_ia.md`.
+
+## Nota de reconciliación (III.a)
+
+El T1 está **congelado**: ninguna de estas diferencias edita el T1. Los cambios que
+afectan al DFD, al análisis STRIDE o a la arquitectura (p. ej. la amenaza TH-08 del flujo
+de perfil, los perfiles adicionales, el componente de IA, la red interna y el puerto 8443)
+se registran **aquí**. Todas las diferencias quedan reconciliadas con los resultados
+finales de la corrida definitiva (hito 7, `experiments/evidencia_perfiles/consolidado.json`)
+y con el análisis del hito 8 (`docs/hito8_analisis.md`).
