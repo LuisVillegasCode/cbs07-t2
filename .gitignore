@@ -45,3 +45,6 @@ staticfiles/
 
 # Corpus/experimentos: cachés
 experiments/__pycache__/
+
+# Metadatos "mark of the web" de Windows/WSL
+*:Zone.Identifier
