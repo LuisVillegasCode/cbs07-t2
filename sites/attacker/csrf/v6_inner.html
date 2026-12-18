@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>V6 inner (sandbox)</title></head>
+<body>
+<form id="f" method="post" action="">
+  <input type="hidden" name="estado" id="campo-estado" value="">
+</form>
+<script>
+  (function () {
+    var qs = new URLSearchParams(window.location.search);
+    var id = (qs.get("id") || "2").replace(/[^0-9]/g, "") || "2";
+    var estadoRaw = qs.get("estado") || "cerrado";
+    var estado = (estadoRaw === "abierto") ? "abierto" : "cerrado";
+    var form = document.getElementById("f");
+    form.action = "https://helpdesk.test:8443/tickets/" + id + "/estado/";
+    document.getElementById("campo-estado").value = estado;
+    form.submit();
+  })();
+</script>
+</body>
+</html>
