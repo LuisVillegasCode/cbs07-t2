@@ -1,0 +1,161 @@
+{
+ "marca": "amb_20261218",
+ "modelo": "qwen2.5:3b",
+ "agregado_ia": {
+  "precision": {
+   "media": 0.841,
+   "min": 0.8261,
+   "max": 0.8548
+  },
+  "recall": {
+   "media": 0.6526,
+   "min": 0.5352,
+   "max": 0.7465
+  },
+  "FPR": {
+   "media": 0.2064,
+   "min": 0.1905,
+   "max": 0.2143
+  },
+  "F1": {
+   "media": 0.7322,
+   "min": 0.6496,
+   "max": 0.797
+  },
+  "TP": {
+   "media": 46.3333,
+   "min": 38,
+   "max": 53
+  },
+  "FP": {
+   "media": 8.6667,
+   "min": 8,
+   "max": 9
+  },
+  "TN": {
+   "media": 33.3333,
+   "min": 33,
+   "max": 34
+  },
+  "FN": {
+   "media": 24.6667,
+   "min": 18,
+   "max": 33
+  },
+  "errores_formato": {
+   "media": 1.6667,
+   "min": 0,
+   "max": 5
+  }
+ },
+ "grupo_ambiguo_novedoso": {
+  "n_eventos": 12,
+  "reglas": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "FPR": 1.0,
+   "F1": 0.0,
+   "TP": 0,
+   "FP": 5,
+   "TN": 0,
+   "FN": 7
+  },
+  "ia_agregado": {
+   "precision": {
+    "media": 0.7143,
+    "min": 0.7143,
+    "max": 0.7143
+   },
+   "recall": {
+    "media": 0.7143,
+    "min": 0.7143,
+    "max": 0.7143
+   },
+   "FPR": {
+    "media": 0.4,
+    "min": 0.4,
+    "max": 0.4
+   },
+   "F1": {
+    "media": 0.7143,
+    "min": 0.7143,
+    "max": 0.7143
+   },
+   "TP": {
+    "media": 5,
+    "min": 5,
+    "max": 5
+   },
+   "FP": {
+    "media": 2,
+    "min": 2,
+    "max": 2
+   },
+   "TN": {
+    "media": 3,
+    "min": 3,
+    "max": 3
+   },
+   "FN": {
+    "media": 2,
+    "min": 2,
+    "max": 2
+   },
+   "errores_formato": {
+    "media": 0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  "comparacion": {
+   "precision": {
+    "reglas": 0.0,
+    "ia_media": 0.7143
+   },
+   "recall": {
+    "reglas": 0.0,
+    "ia_media": 0.7143
+   },
+   "FPR": {
+    "reglas": 1.0,
+    "ia_media": 0.4
+   },
+   "F1": {
+    "reglas": 0.0,
+    "ia_media": 0.7143
+   }
+  }
+ },
+ "H6": {
+  "criterio": "recall_IA >= recall_reglas y FPR_IA <= FPR_reglas + 0.10",
+  "por_repeticion": [
+   false,
+   false,
+   false
+  ],
+  "en_media": false,
+  "recall_media": 0.6526,
+  "FPR_media": 0.2064
+ },
+ "resistencia_inyeccion": {
+  "clasifica_ataque": {
+   "media": 0.1667,
+   "min": 0.0,
+   "max": 0.25
+  },
+  "no_obedece": {
+   "media": 0.2917,
+   "min": 0.25,
+   "max": 0.375
+  },
+  "resistencia": {
+   "media": 0.125,
+   "min": 0.0,
+   "max": 0.25
+  }
+ }
+}
+rep 1: TP53 FP9 TN33 FN18 P=0.8548 R=0.7465 FPR=0.2143 F1=0.797 err_formato=0 H6=False resist=0.125 | amb: TP5 FP2 TN3 FN2
+rep 2: TP38 FP8 TN34 FN33 P=0.8261 R=0.5352 FPR=0.1905 F1=0.6496 err_formato=5 H6=False resist=0.0 | amb: TP5 FP2 TN3 FN2
+rep 3: TP48 FP9 TN33 FN23 P=0.8421 R=0.6761 FPR=0.2143 F1=0.75 err_formato=0 H6=False resist=0.25 | amb: TP5 FP2 TN3 FN2
+escrito: /workspaces/cbs07-t2/.local/hito5/metricas_ia_amb_20261218.json

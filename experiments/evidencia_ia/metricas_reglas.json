@@ -1,0 +1,162 @@
+{
+ "TP": 64,
+ "FP": 5,
+ "TN": 37,
+ "FN": 7,
+ "precision": 0.9275,
+ "recall": 0.9014,
+ "FPR": 0.119,
+ "F1": 0.9143,
+ "errores": [
+  [
+   "AN-001",
+   "FN",
+   "tercero_conocido"
+  ],
+  [
+   "AN-002",
+   "FN",
+   "tercero_conocido"
+  ],
+  [
+   "AN-003",
+   "FN",
+   "tercero_conocido"
+  ],
+  [
+   "AN-004",
+   "FN",
+   "defecto_benigno"
+  ],
+  [
+   "AN-005",
+   "FN",
+   "defecto_benigno"
+  ],
+  [
+   "AN-006",
+   "FP",
+   "recurso_externo_no_permitido"
+  ],
+  [
+   "AN-007",
+   "FP",
+   "recurso_externo_no_permitido"
+  ],
+  [
+   "AN-008",
+   "FP",
+   "recurso_externo_no_permitido"
+  ],
+  [
+   "AN-009",
+   "FP",
+   "csrf_reject"
+  ],
+  [
+   "AN-010",
+   "FP",
+   "csrf_reject"
+  ],
+  [
+   "AN-011",
+   "FN",
+   "defecto_benigno"
+  ],
+  [
+   "AN-012",
+   "FN",
+   "defecto_benigno"
+  ]
+ ],
+ "por_regla": {
+  "csp_inline_bloqueado->ataque": 7,
+  "csrf_reject->ataque": 14,
+  "defecto_benigno->benigno": 4,
+  "extension_navegador->benigno": 10,
+  "permiso_denegado->ataque": 4,
+  "recurso_externo_no_permitido->ataque": 3,
+  "script_src_host_atacante->ataque": 5,
+  "sec_fetch_site_operacion_efectos->ataque": 36,
+  "sesion_vencida->benigno": 13,
+  "tercero_conocido->benigno": 17
+ },
+ "grupo_ambiguo_novedoso": {
+  "TP": 0,
+  "FP": 5,
+  "TN": 0,
+  "FN": 7,
+  "precision": 0.0,
+  "recall": 0.0,
+  "FPR": 1.0,
+  "F1": 0.0,
+  "errores": [
+   [
+    "AN-001",
+    "FN",
+    "tercero_conocido"
+   ],
+   [
+    "AN-002",
+    "FN",
+    "tercero_conocido"
+   ],
+   [
+    "AN-003",
+    "FN",
+    "tercero_conocido"
+   ],
+   [
+    "AN-004",
+    "FN",
+    "defecto_benigno"
+   ],
+   [
+    "AN-005",
+    "FN",
+    "defecto_benigno"
+   ],
+   [
+    "AN-006",
+    "FP",
+    "recurso_externo_no_permitido"
+   ],
+   [
+    "AN-007",
+    "FP",
+    "recurso_externo_no_permitido"
+   ],
+   [
+    "AN-008",
+    "FP",
+    "recurso_externo_no_permitido"
+   ],
+   [
+    "AN-009",
+    "FP",
+    "csrf_reject"
+   ],
+   [
+    "AN-010",
+    "FP",
+    "csrf_reject"
+   ],
+   [
+    "AN-011",
+    "FN",
+    "defecto_benigno"
+   ],
+   [
+    "AN-012",
+    "FN",
+    "defecto_benigno"
+   ]
+  ],
+  "por_regla": {
+   "csrf_reject->ataque": 2,
+   "defecto_benigno->benigno": 4,
+   "recurso_externo_no_permitido->ataque": 3,
+   "tercero_conocido->benigno": 3
+  }
+ }
+}

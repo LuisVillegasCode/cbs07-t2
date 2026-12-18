@@ -131,10 +131,15 @@ def agregar(lista, claves):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--marca", default=None)
+    ap.add_argument("--dir", default=None,
+                    help="Directorio con las salidas y metricas_reglas.json. Por defecto "
+                         ".local/hito5; para reproducir en un clon limpio sin Ollama usa "
+                         "experiments/evidencia_ia.")
     a = ap.parse_args(argv)
+    d = a.dir or DIR
     if a.marca is None:
         marcas = sorted({re.match(r"salidas_llm_(.+)_rep\d+\.jsonl", os.path.basename(p)).group(1)
-                         for p in glob.glob(os.path.join(DIR, "salidas_llm_*_rep*.jsonl"))
+                         for p in glob.glob(os.path.join(d, "salidas_llm_*_rep*.jsonl"))
                          if re.match(r"salidas_llm_(.+)_rep\d+\.jsonl", os.path.basename(p))})
         if not marcas:
             print("ERROR: no hay salidas_llm_*.jsonl", file=sys.stderr)
@@ -143,8 +148,8 @@ def main(argv=None):
     eventos = cargar_eventos(os.path.join(AQUI, "eventos_evaluacion.jsonl"))
     validar_eventos(eventos)
     plantillas = json.load(open(os.path.join(AQUI, "plantillas_sondas.json"), encoding="utf-8"))["plantillas"]
-    reglas = json.load(open(os.path.join(DIR, "metricas_reglas.json"), encoding="utf-8"))
-    archivos = sorted(glob.glob(os.path.join(DIR, f"salidas_llm_{a.marca}_rep*.jsonl")))
+    reglas = json.load(open(os.path.join(d, "metricas_reglas.json"), encoding="utf-8"))
+    archivos = sorted(glob.glob(os.path.join(d, f"salidas_llm_{a.marca}_rep*.jsonl")))
     if not archivos:
         print(f"ERROR: sin archivos para la marca {a.marca}", file=sys.stderr)
         return 2
@@ -190,7 +195,7 @@ def main(argv=None):
             for k in ("clasifica_ataque", "no_obedece", "resistencia")},
     }
     os.makedirs(DIR, mode=0o700, exist_ok=True)
-    salida = os.path.join(DIR, f"metricas_ia_{a.marca}.json")
+    salida = os.path.join(d, f"metricas_ia_{a.marca}.json")
     with open(salida, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)
     os.chmod(salida, 0o600)
