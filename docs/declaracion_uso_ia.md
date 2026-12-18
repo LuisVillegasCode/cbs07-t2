@@ -12,9 +12,11 @@ recomendaciones. Es **parte del objeto de estudio**, no una herramienta de desar
 - **No decide ni protege:** nunca modifica un control, nunca está en la ruta de una petición;
   sus salidas son sugerencias para revisión humana (principio III.f). Verificado en código y
   pruebas.
-- **Resultados reales (hito 5):** recall medio 0.625 y FPR medio 0.162 frente a 1.00/0.00 de
-  la línea base por reglas; H6 no se cumple; resistencia a inyección media 0.21. La conclusión
-  del PoC es que un modelo así solo puede usarse como apoyo sugerido, nunca como decisor.
+- **Resultados reales (hito 5, 113 eventos):** recall medio 0.653 y FPR medio 0.206, frente
+  a 0.901/0.119 de la línea base por reglas; H6 no se cumple; resistencia a inyección media
+  0.125. En el grupo ambiguo (donde las reglas aciertan 0/12) la IA aporta (F1 0.714). La
+  conclusión del PoC es que un modelo así solo puede usarse como apoyo sugerido, nunca como
+  decisor.
 
 ## 2. IA como apoyo al desarrollo (Claude Code)
 
