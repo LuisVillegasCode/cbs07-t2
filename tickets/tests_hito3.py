@@ -58,7 +58,10 @@ class CorpusTests(SimpleTestCase):
         for c in ataques:
             k = c["carga"]
             doble = "setAttribute('data-lab-xss'" in k and "LAB_XSS_MARKER:" in k
-            m_js = c["familia"] == "X2" and "https://attacker.test:8443/m.js" in k
+            # El script externo m.js activa el marcador (fuente 'm.js'). Es la vía
+            # de X2 y también la única posible en ESC-06 (nombre_visible max_length=60
+            # trunca una carga inline), así que se acepta por contenido, no por familia.
+            m_js = "attacker.test:8443/m.js" in k
             self.assertTrue(doble or m_js, f"{c['id']}: sin marcador ni m.js")
 
     def test_sin_efectos_ni_dominios_prohibidos(self):

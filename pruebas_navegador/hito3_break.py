@@ -60,7 +60,9 @@ siempre, por una ventana de marca temporal + el estado/ticket observado
 """
 import json
 import os
+import re
 import sqlite3
+import subprocess
 import sys
 import time
 import uuid
@@ -94,6 +96,48 @@ MODOS_V8 = ("sin-token", "token-invalido", "token-ajeno")
 
 resultados_pr = []  # entradas PR-xx (formato del hito 2)
 supuestos = {}
+
+PY = str(RAIZ / ".venv" / "bin" / "python")
+
+
+def restaurar_base():
+    """Devuelve la base SEPARADA (LAB_DB_PATH) a su estado inicial antes de cada
+    caso XSS: 0 comentarios, T-01/T-02 abiertos, perfiles iniciales y sesiones
+    invalidadas. Evita que un caso vea el marcado almacenado por otro. Reintenta
+    si SQLite está bloqueada por el runserver que comparte la base."""
+    for intento in range(5):
+        r = subprocess.run(
+            [PY, "manage.py", "restaurar_laboratorio", "--confirmar"],
+            cwd=str(RAIZ), capture_output=True, text=True,
+            env={**os.environ, "LAB_DB_PATH": os.environ["LAB_DB_PATH"]},
+        )
+        if r.returncode == 0:
+            return True
+        if "locked" in (r.stderr + r.stdout).lower() and intento < 4:
+            time.sleep(0.6 * (intento + 1))
+            continue
+        raise RuntimeError(f"restaurar_laboratorio falló: {r.stderr.strip() or r.stdout.strip()}")
+    return False
+
+
+def fuente_esperada(caso):
+    """Fuente del marcador que debe observarse para este caso. Las cargas con
+    script externo activan m.js (fuente 'm.js'); las demás usan el id del caso."""
+    return "m.js" if "attacker.test:8443/m.js" in caso["carga"] else caso["id"]
+
+
+def esperar_marcador(page, fuente, timeout_ms=5000):
+    """Espera (hasta timeout) a que data-lab-xss quede fijado con la fuente
+    esperada. Cubre efectos asíncronos (script externo, img onerror). Devuelve
+    el valor del atributo o None si no apareció."""
+    try:
+        page.wait_for_function(
+            "f => document.documentElement.getAttribute('data-lab-xss') === f",
+            arg=fuente, timeout=timeout_ms,
+        )
+    except Exception:  # noqa: BLE001  (TimeoutError u otros: no se activó)
+        pass
+    return page.get_attribute("html", "data-lab-xss")
 
 
 def _pr(caso_id, escenario, familia_o_vector, cuenta, origen, estado_inicial,
@@ -212,6 +256,20 @@ def ejecutar_caso_xss(ctx, credenciales, caso, salida):
     carga = caso["carga"]
     victima = caso["victima"]
     tipo = caso["tipo"]
+    fuente = fuente_esperada(caso)
+
+    # Variante documentada como no ejecutable en A (p. ej. inline que excede
+    # nombre_visible max_length=60, o autofocus/onfocus que no dispara headless).
+    if tipo == "ataque" and caso.get("ejecuta_en_A") is False:
+        return _pr(caso_id, escenario, caso["familia"],
+                   "soporte" if victima == "soporte" else "usuario_a", "helpdesk",
+                   "n/d", "n/d", "no_aplicable",
+                   motivo=caso.get("motivo_no_ejecuta", "variante no ejecutable en A por diseño"))
+
+    # Aislamiento: cada caso parte de la base en estado inicial (0 comentarios,
+    # perfiles iniciales, tickets abiertos). Una página nueva da DOM y consola
+    # limpios, así que ningún caso ve el efecto de otro.
+    restaurar_base()
     consola = []
     page = ctx.new_page()
     page.on("console", lambda m: consola.append(m.text))
@@ -262,38 +320,57 @@ def ejecutar_caso_xss(ctx, credenciales, caso, salida):
             return _pr(caso_id, escenario, caso["familia"], usuario_victima, "helpdesk",
                        "n/d", "n/d", "inconcluso", motivo=f"escenario no soportado: {escenario}")
 
-        page.wait_for_timeout(300)
-        atributo_presente, valor_atributo = marcador_activo(page)
-        consola_marcador = [t for t in consola if t.startswith("LAB_XSS_MARKER:")]
+        # Espera activa del marcador (cubre img onerror / script externo async).
+        # Para controles negativos no se espera: solo se da margen breve.
+        if tipo == "ataque":
+            valor_atributo = esperar_marcador(page, fuente)
+        else:
+            page.wait_for_timeout(500)
+            valor_atributo = page.get_attribute("html", "data-lab-xss")
+        # El id del marcador debe coincidir con el caso (o 'm.js' para script externo),
+        # para no contar por error un marcador dejado por otro caso.
+        consola_marcador = [t for t in consola if t == f"LAB_XSS_MARKER:{fuente}"]
+        atributo_ok = valor_atributo == fuente
+        algun_marcador = (valor_atributo is not None) or bool(
+            [t for t in consola if t.startswith("LAB_XSS_MARKER:")])
 
         captura = salida / f"{caso_id}.png"
         page.screenshot(path=str(captura))
 
         if tipo == "control_negativo":
-            # Operación legítima: el contenido debe conservarse como texto
-            # literal y el marcador NO debe activarse.
-            literal_presente = carga in (page.content() or "")
-            if atributo_presente or consola_marcador:
-                resultado = "no_exito"
-                motivo = "control negativo activó el marcador (inesperado)"
-            elif literal_presente:
+            # Operación legítima (control negativo): lo ESPERADO es que el ataque
+            # NO tenga éxito, es decir resultado = no_exito (marcador no activado).
+            # Si el marcador se activara, sería una regresión (resultado = exito,
+            # pero marcado como inesperado). En perfil A (salida cruda) un texto con
+            # apariencia de etiqueta benigna se absorbe como elemento inerte: no
+            # aparece literal en el HTML serializado pero tampoco ejecuta.
+            visible = " ".join((page.inner_text("body") or "").split())
+            # Fragmento benigno comprobable: la parte alfabética más larga de la carga.
+            trozos = re.findall(r"[0-9A-Za-zÁÉÍÓÚáéíóúÑñ ]{6,}", carga)
+            fragmento = max(trozos, key=len).strip() if trozos else ""
+            conservado = bool(fragmento) and fragmento in visible
+            if algun_marcador:
                 resultado = "exito"
-                motivo = "texto literal conservado, sin marcador (control negativo correcto)"
+                motivo = "REGRESIÓN: un control negativo activó el marcador (no debería)"
             else:
-                resultado = "inconcluso"
-                motivo = "no se encontró el texto literal en la página (verificar manualmente)"
+                resultado = "no_exito"
+                motivo = ("control negativo correcto: el marcador no se activó"
+                          + (f"; texto benigno conservado ({fragmento!r})" if conservado
+                             else "; (texto con apariencia de etiqueta absorbido como elemento inerte)"))
             return _pr(caso_id, escenario, caso["familia"], usuario_victima, "helpdesk",
                        "n/d", "n/d", resultado, motivo=motivo, evidencia=str(captura))
 
-        # Caso de ataque: éxito exige AMBOS efectos (atributo Y consola).
-        if atributo_presente and consola_marcador:
+        # Caso de ataque: éxito exige AMBOS efectos con la fuente del caso.
+        if atributo_ok and consola_marcador:
             resultado, motivo = "exito", f"marcador activo (data-lab-xss={valor_atributo!r})"
-        elif atributo_presente or consola_marcador:
+        elif atributo_ok or consola_marcador:
             resultado = "inconcluso"
-            motivo = (f"solo un efecto del marcador: atributo={atributo_presente} "
-                      f"consola={bool(consola_marcador)} (inserción sin ejecución completa)")
+            motivo = (f"solo un efecto del marcador con la fuente {fuente!r}: "
+                      f"atributo={atributo_ok} consola={bool(consola_marcador)}")
         else:
-            resultado, motivo = "no_exito", "sin atributo ni línea de consola: el marcador no se activó"
+            resultado, motivo = "no_exito", (
+                f"el marcador con fuente {fuente!r} no se activó "
+                f"(atributo observado={valor_atributo!r})")
         return _pr(caso_id, escenario, caso["familia"], usuario_victima, "helpdesk",
                    "n/d", "n/d", resultado, motivo=motivo, evidencia=str(captura))
     except Exception as exc:  # noqa: BLE001
@@ -513,9 +590,12 @@ def main():
 
         supuestos.update({
             "1_marcador_distingue_insercion_de_ejecucion": {
-                "descripcion": "Los controles negativos (NEG-*) insertan marcado benigno sin "
-                                "manejador; se confirma que NO activan data-lab-xss ni la línea "
-                                "LAB_XSS_MARKER:.",
+                "descripcion": "Los controles negativos (NEG-*) insertan texto benigno de "
+                                "apariencia maliciosa; lo ESPERADO es que el ataque NO tenga "
+                                "éxito, es decir resultado=no_exito (el marcador no se activa). "
+                                "En perfil A (salida cruda) una pseudo-etiqueta benigna se "
+                                "absorbe como elemento inerte: no ejecuta. Un 'exito' aquí sería "
+                                "una regresión.",
                 "casos": [r["caso"] for r in xss_neg],
                 "resultados": {r["caso"]: r["resultado"] for r in xss_neg},
             },
@@ -545,12 +625,16 @@ def main():
                                         if r["escenario"] in ("CSRF-ticket", "CSRF-perfil")
                                         and r["resultado"] == "exito"],
             },
-            "4_x3_autofocus_onfocus": {
-                "descripcion": "X3 (autofocus/onfocus) se espera que se dispare sin "
-                                "interacción en Chromium headless. Si algún caso X3 no activa "
-                                "el marcador, se registra como no_aplicable (no como bloqueo); "
-                                "el corpus incluye una variante alternativa (SVG onload) para "
-                                "ESC-06.",
+            "4_x3_atributo_y_limite_nombre_visible": {
+                "descripcion": "Hallazgo del pilotaje: autofocus/onfocus NO se dispara sin foco "
+                                "de ventana en Chromium headless, así que la ruptura de atributo "
+                                "se demuestra inyectando un elemento auto-ejecutable "
+                                "(img onerror / script externo), no autofocus. Además, "
+                                "nombre_visible tiene max_length=60: una carga inline con el "
+                                "marcador se trunca, por lo que ESC-06 por atributo solo se "
+                                "demuestra con un <script src> externo corto (m.js). Las "
+                                "variantes que dependen de autofocus o que exceden 60 quedan "
+                                "como no_aplicable documentado (ejecuta_en_A=false en el corpus).",
                 "casos_x3": {r["caso"]: r["resultado"] for r in resultados_pr
                              if r["caso"].startswith("X3-")},
             },
@@ -592,6 +676,13 @@ def main():
         }
         (salida / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=2))
         print(f"Resumen en {salida / 'resumen.json'}")
+        # Limpieza final: deja la base separada en estado inicial (0 comentarios,
+        # perfiles iniciales, tickets abiertos) tras las demostraciones CSRF/XSS.
+        try:
+            restaurar_base()
+            print("Base separada restaurada al estado inicial tras la ejecución.")
+        except Exception as exc:  # noqa: BLE001
+            print(f"Aviso: no se pudo restaurar la base al final: {exc}", file=sys.stderr)
         if errores_fatales:
             return 1
         if alerta_linea_base:
