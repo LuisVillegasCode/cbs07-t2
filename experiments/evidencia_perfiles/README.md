@@ -11,3 +11,21 @@ análisis de independencia) necesitará.
 
 Las capturas de pantalla de los arneses quedan fuera de Git (en .local/).
 Sin secretos.
+
+## Consolidado (hito 6)
+
+`consolidado.json` lo genera `experiments/consolidar.py` a partir de los
+`resumen_hito4_<PERFIL>.json` (o de `.local/hito4/resumen_<PERFIL>.json` con
+`--dir`). Es determinista (sin marcas de tiempo) y el esquema esta en su clave
+`_esquema`. Por perfil y escenario: `evaluados` (= `bloqueados` + `exitosos` +
+`inconclusos`), `bloqueados`, `exitosos`, `inconclusos`, `no_aplicables`
+(exclusiones `ejecuta_en_A=false` y V4, iguales en todos los perfiles),
+`controles_negativos_ok` (NEG/V7 con `no_exito`) y `regresiones` (control
+negativo con exito). Ademas `total`, `barreras`, `firma_sha256` y, en B y C,
+`operaciones_legitimas` (`correctas`, `rechazos_de_seguridad`,
+`fallos_funcionales`, `detalle`). Regenerar: `.venv/bin/python experiments/consolidar.py`.
+
+El registro PR-xx (campos caso, escenario, familia_o_vector, perfil, cuenta,
+origen, estado_inicial, estado_final, resultado, barrera, repeticion, evidencia)
+queda fijado en `experiments/protocolo.json` (clave `registro_pr`); los arneses
+actuales hacen una sola pasada y no emiten `repeticion` (se toma como 1).
