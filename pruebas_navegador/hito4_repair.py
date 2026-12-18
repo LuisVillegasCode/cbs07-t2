@@ -193,6 +193,22 @@ def _fragmento(carga):
     return " ".join(carga.split())[:50]
 
 
+def _escape_en_contenido(page, carga):
+    """True si el '<' de una etiqueta de la carga aparece escapado (&lt;tag) en
+    el HTML servido: señal de que CT-02 neutralizó la carga como texto, incluso
+    cuando el DOM resultante (p. ej. un atributo roto por d1) no deja el
+    fragmento donde JS_RENDER lo busca."""
+    import re as _re
+    tags = _re.findall(r"<\s*([a-zA-Z][a-zA-Z0-9]*)", carga)
+    if not tags:
+        return False
+    try:
+        contenido = (page.content() or "").lower()
+    except Exception:  # noqa: BLE001
+        return False
+    return any(("&lt;" + t.lower()) in contenido for t in tags)
+
+
 def ejecutar_caso_xss(ctx, credenciales, caso, salida):
     caso_id, escenario, carga = caso["id"], caso["escenario"], caso["carga"]
     victima, tipo, familia = caso["victima"], caso["tipo"], caso["familia"]
@@ -221,6 +237,14 @@ def ejecutar_caso_xss(ctx, credenciales, caso, salida):
             page.fill("#id_contenido", carga)
             with page.expect_navigation():
                 page.click("button:has-text('Publicar comentario')")
+            # Observar el comentario ALMACENADO en una página nueva (consola
+            # limpia): escribir en el textarea dispara la vista previa innerHTML
+            # cuando CT-03=off (vector ESC-03), lo que contaminaría la medición
+            # del vector almacenado ESC-02. La página nueva aísla ambos vectores.
+            page.close()
+            consola = []
+            page = ctx.new_page()
+            page.on("console", lambda m: consola.append(m.text))
             page.goto(f"{BASE}/tickets/1/")
         elif escenario == "ESC-06":
             ctx_a = ctx.browser.new_context(locale="es-ES")
@@ -282,12 +306,26 @@ def ejecutar_caso_xss(ctx, credenciales, caso, salida):
                        evidencia=str(captura), **extra)
 
         # No se activó: identificar barrera(s).
+        # La barrera 'escape' solo existe si CT-02 está activo (on/d1). Con CT-02
+        # off, una carga neutralizada lo fue por otra barrera (p. ej. csp), no por
+        # escape; así se evita un falso 'escape' cuando el parser recupera un
+        # value="" roto por la carga cruda.
+        escape_activo = CT["CT02"] in ("on", "d1")
         barrera = []
         if render is not None:
             if escenario == "ESC-03" and ct03_dom == "on" and render == "borrador":
                 barrera.append("dom_seguro")
-            elif render != "borrador":
+            elif render != "borrador" and escape_activo:
                 barrera.append("escape")
+        if (escape_activo and "escape" not in barrera and "dom_seguro" not in barrera
+                and _escape_en_contenido(page, carga)):
+            # Respaldo: la carga aparece con sus '<' escapados en el HTML (p. ej.
+            # una ruptura de atributo cuyo '<' se escapó, caso de CT-02=d1), aunque
+            # el DOM resultante no deje el fragmento donde JS_RENDER lo busca.
+            # No aplica a ESC-03 bloqueado por dom_seguro: ahí el texto plano del
+            # <pre> (textContent) se serializa escapado, que es el MISMO mecanismo,
+            # no una segunda barrera CT-02.
+            barrera.append("escape")
         if csp_cons or csp_ev:
             barrera.append("csp")
         if barrera:
