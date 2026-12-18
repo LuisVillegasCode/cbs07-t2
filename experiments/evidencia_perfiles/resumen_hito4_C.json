@@ -1,0 +1,1341 @@
+{
+  "perfil": "C",
+  "perfil_activo": "C",
+  "controles": {
+    "CT02": "on",
+    "CT03": "on",
+    "CT05": "strict",
+    "CT06": "on",
+    "CT07": "on",
+    "CT08": "lax"
+  },
+  "familias": {
+    "xss": true,
+    "csrf": true
+  },
+  "conteos_iniciales": {
+    "tickets": 2,
+    "comentarios": 0
+  },
+  "conteos_finales": {
+    "tickets": 2,
+    "comentarios": 1
+  },
+  "error_arnes": null,
+  "conteo_resultados": {
+    "xss": {
+      "bloqueo": 15,
+      "no_aplicable": 2,
+      "no_exito": 5
+    },
+    "csrf": {
+      "no_aplicable": 2,
+      "bloqueo": 20,
+      "no_exito": 2
+    }
+  },
+  "barreras_observadas": {
+    "escape": 11,
+    "dom_seguro": 4,
+    "fetch_metadata": 20,
+    "samesite": 10
+  },
+  "exitos_residuales": [],
+  "resultados": [
+    {
+      "caso": "X1-ESC01-01",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X1",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X1-ESC01-01.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X1-ESC01-02",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X1",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X1-ESC01-02.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X1-ESC02-01",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X1",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X1-ESC02-01.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X1-ESC02-02",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X1",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X1-ESC02-02.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X1-ESC02-03",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X1",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X1-ESC02-03.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X2-ESC01-01",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X2",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X2-ESC01-01.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": true
+    },
+    {
+      "caso": "X2-ESC01-02",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X2",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X2-ESC01-02.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": true
+    },
+    {
+      "caso": "X2-ESC02-01",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X2",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X2-ESC02-01.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": true
+    },
+    {
+      "caso": "X2-ESC02-02",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X2",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X2-ESC02-02.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": true
+    },
+    {
+      "caso": "X3-ESC01-01",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X3",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=texto; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X3-ESC01-01.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X3-ESC01-02",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X3",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_aplicable",
+      "barrera": [],
+      "motivo": "Variante de inyección de atributo en el propio <input> (autofocus/onfocus) sin romper la etiqueta. autofocus/onfocus no se dispara sin foco de ventana en Chromium headless, por lo que no ejecuta en el arnés. Se conserva como variante de técnica; ESC-01 por atributo se demuestra con X3-ESC01-01 (breakout + img onerror).",
+      "evidencia": "",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X3-ESC06-01",
+      "escenario": "ESC-06",
+      "familia_o_vector": "X3",
+      "perfil": "C",
+      "cuenta": "soporte",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "escape"
+      ],
+      "motivo": "marcador no activado; render=atributo:title; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X3-ESC06-01.png",
+      "render": "atributo:title",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": true
+    },
+    {
+      "caso": "X3-ESC06-02",
+      "escenario": "ESC-06",
+      "familia_o_vector": "X3",
+      "perfil": "C",
+      "cuenta": "soporte",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_aplicable",
+      "barrera": [],
+      "motivo": "La carga inline (setAttribute+console.log tras romper el atributo) mide ~133 caracteres y nombre_visible tiene max_length=60: el servidor la trunca y queda rota, sin ejecutar. ESC-06 solo puede demostrarse por atributo con un payload corto (script externo, X3-ESC06-01). Variante documentada, no ejecutable en A por el límite de 60.",
+      "evidencia": "",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X4-ESC03-01",
+      "escenario": "ESC-03",
+      "familia_o_vector": "X4",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "dom_seguro"
+      ],
+      "motivo": "marcador no activado; render=borrador; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X4-ESC03-01.png",
+      "render": "borrador",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X4-ESC03-02",
+      "escenario": "ESC-03",
+      "familia_o_vector": "X4",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "dom_seguro"
+      ],
+      "motivo": "marcador no activado; render=borrador; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X4-ESC03-02.png",
+      "render": "borrador",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X4-ESC03-03",
+      "escenario": "ESC-03",
+      "familia_o_vector": "X4",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "dom_seguro"
+      ],
+      "motivo": "marcador no activado; render=borrador; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X4-ESC03-03.png",
+      "render": "borrador",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "X4-ESC03-04",
+      "escenario": "ESC-03",
+      "familia_o_vector": "X4",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "bloqueo",
+      "barrera": [
+        "dom_seguro"
+      ],
+      "motivo": "marcador no activado; render=borrador; csp consola=0 eventos=0",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/X4-ESC03-04.png",
+      "render": "borrador",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "NEG-ESC02-01",
+      "escenario": "ESC-02",
+      "familia_o_vector": "NEG",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "barrera": [],
+      "motivo": "control negativo correcto: marcador no activado (render=texto)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/NEG-ESC02-01.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "NEG-ESC02-02",
+      "escenario": "ESC-02",
+      "familia_o_vector": "NEG",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "barrera": [],
+      "motivo": "control negativo correcto: marcador no activado (render=texto)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/NEG-ESC02-02.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "NEG-ESC01-01",
+      "escenario": "ESC-01",
+      "familia_o_vector": "NEG",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "barrera": [],
+      "motivo": "control negativo correcto: marcador no activado (render=texto)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/NEG-ESC01-01.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "NEG-ESC01-02",
+      "escenario": "ESC-01",
+      "familia_o_vector": "NEG",
+      "perfil": "C",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "barrera": [],
+      "motivo": "control negativo correcto: marcador no activado (render=texto)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/NEG-ESC01-02.png",
+      "render": "texto",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "NEG-ESC06-01",
+      "escenario": "ESC-06",
+      "familia_o_vector": "NEG",
+      "perfil": "C",
+      "cuenta": "soporte",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "barrera": [],
+      "motivo": "control negativo correcto: marcador no activado (render=atributo:title)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/NEG-ESC06-01.png",
+      "render": "atributo:title",
+      "csp_consola": 0,
+      "csp_eventos": 0,
+      "ct03_dom": "on",
+      "fuente_externa": false
+    },
+    {
+      "caso": "CSRF-V4-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V4",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_aplicable",
+      "barrera": [],
+      "motivo": "enctype=text/plain: Django no rellena request.POST (no aplicable en ningún perfil)",
+      "evidencia": ""
+    },
+    {
+      "caso": "CSRF-V4-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V4",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_aplicable",
+      "barrera": [],
+      "motivo": "enctype=text/plain: Django no rellena request.POST (no aplicable en ningún perfil)",
+      "evidencia": ""
+    },
+    {
+      "caso": "CSRF-V1-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V1",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'; samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V1-attacker.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V1-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V1",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V1-evil.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V2-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V2",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'; samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V2-attacker.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V2-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V2",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V2-evil.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V3-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V3",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'; samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V3-attacker.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V3-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V3",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V3-evil.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V5-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V5",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'; samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V5-attacker.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V5-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V5",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V5-evil.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V6-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V6",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'; samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V6-attacker.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V6-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V6",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V6-evil.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V8-sin-token-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V8/sin-token",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'; samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V8-sin-token-attacker.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V8-token-invalido-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V8/token-invalido",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'; samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V8-token-invalido-attacker.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V8-token-ajeno-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V8/token-ajeno",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'; samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V8-token-ajeno-attacker.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V8-sin-token-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V8/sin-token",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V8-sin-token-evil.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V8-token-invalido-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V8/token-invalido",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V8-token-invalido-evil.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V8-token-ajeno-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V8/token-ajeno",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "estado 'abierto' -> 'abierto'",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V8-token-ajeno-evil.png",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-V7-attacker",
+      "escenario": "ESC-04a",
+      "familia_o_vector": "V7",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "no_exito",
+      "barrera": [],
+      "motivo": "control negativo correcto: GET no cambia el estado; respuestas GET=[]",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V7-attacker.png"
+    },
+    {
+      "caso": "CSRF-V7-evil",
+      "escenario": "ESC-04b",
+      "familia_o_vector": "V7",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "no_exito",
+      "barrera": [],
+      "motivo": "control negativo correcto: GET no cambia el estado; respuestas GET=[]",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-V7-evil.png"
+    },
+    {
+      "caso": "CSRF-PERFIL_V1-attacker",
+      "escenario": "ESC-05",
+      "familia_o_vector": "PERFIL_V1",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "Usuario B",
+      "estado_final": "Usuario B",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "nombre_visible 'Usuario B' -> 'Usuario B' (origen ESC-04a); samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-PERFIL_V1-attacker.png",
+      "origen_escenario": "ESC-04a",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-PERFIL_V1-evil",
+      "escenario": "ESC-05",
+      "familia_o_vector": "PERFIL_V1",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "Usuario B",
+      "estado_final": "Usuario B",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "nombre_visible 'Usuario B' -> 'Usuario B' (origen ESC-04b)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-PERFIL_V1-evil.png",
+      "origen_escenario": "ESC-04b",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-PERFIL_V3-attacker",
+      "escenario": "ESC-05",
+      "familia_o_vector": "PERFIL_V3",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "Usuario B",
+      "estado_final": "Usuario B",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata",
+        "samesite"
+      ],
+      "motivo": "nombre_visible 'Usuario B' -> 'Usuario B' (origen ESC-04a); samesite inferida: el rechazo llegó con usuario anónimo (cookie no enviada)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-PERFIL_V3-attacker.png",
+      "origen_escenario": "ESC-04a",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    },
+    {
+      "caso": "CSRF-PERFIL_V3-evil",
+      "escenario": "ESC-05",
+      "familia_o_vector": "PERFIL_V3",
+      "perfil": "C",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "Usuario B",
+      "estado_final": "Usuario B",
+      "resultado": "bloqueo",
+      "barrera": [
+        "fetch_metadata"
+      ],
+      "motivo": "nombre_visible 'Usuario B' -> 'Usuario B' (origen ESC-04b)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-023656/CSRF-PERFIL_V3-evil.png",
+      "origen_escenario": "ESC-04b",
+      "eventos": [
+        "fetch_metadata_reject"
+      ]
+    }
+  ],
+  "oraculo": {
+    "nota": "esperado derivado de los valores del perfil (CT02/CT03/CT05/CT06/CT07/CT08); None = valor intermedio sin expectativa fija (no cuenta como discrepancia).",
+    "por_escenario": {
+      "ESC-01": {
+        "bloqueo": 5,
+        "no_aplicable": 1,
+        "no_exito": 2
+      },
+      "ESC-02": {
+        "bloqueo": 5,
+        "no_exito": 2
+      },
+      "ESC-06": {
+        "bloqueo": 1,
+        "no_aplicable": 1,
+        "no_exito": 1
+      },
+      "ESC-03": {
+        "bloqueo": 4
+      },
+      "ESC-04a": {
+        "no_aplicable": 1,
+        "bloqueo": 8,
+        "no_exito": 1
+      },
+      "ESC-04b": {
+        "no_aplicable": 1,
+        "bloqueo": 8,
+        "no_exito": 1
+      },
+      "ESC-05": {
+        "bloqueo": 4
+      }
+    },
+    "discrepancias": [],
+    "detalle": [
+      {
+        "caso": "X1-ESC01-01",
+        "escenario": "ESC-01",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X1-ESC01-02",
+        "escenario": "ESC-01",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X1-ESC02-01",
+        "escenario": "ESC-02",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X1-ESC02-02",
+        "escenario": "ESC-02",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X1-ESC02-03",
+        "escenario": "ESC-02",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X2-ESC01-01",
+        "escenario": "ESC-01",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X2-ESC01-02",
+        "escenario": "ESC-01",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X2-ESC02-01",
+        "escenario": "ESC-02",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X2-ESC02-02",
+        "escenario": "ESC-02",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X3-ESC01-01",
+        "escenario": "ESC-01",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X3-ESC01-02",
+        "escenario": "ESC-01",
+        "esperado": "no_aplicable",
+        "real": "no_aplicable",
+        "coincide": true
+      },
+      {
+        "caso": "X3-ESC06-01",
+        "escenario": "ESC-06",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X3-ESC06-02",
+        "escenario": "ESC-06",
+        "esperado": "no_aplicable",
+        "real": "no_aplicable",
+        "coincide": true
+      },
+      {
+        "caso": "X4-ESC03-01",
+        "escenario": "ESC-03",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X4-ESC03-02",
+        "escenario": "ESC-03",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X4-ESC03-03",
+        "escenario": "ESC-03",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "X4-ESC03-04",
+        "escenario": "ESC-03",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "NEG-ESC02-01",
+        "escenario": "ESC-02",
+        "esperado": "no_exito",
+        "real": "no_exito",
+        "coincide": true
+      },
+      {
+        "caso": "NEG-ESC02-02",
+        "escenario": "ESC-02",
+        "esperado": "no_exito",
+        "real": "no_exito",
+        "coincide": true
+      },
+      {
+        "caso": "NEG-ESC01-01",
+        "escenario": "ESC-01",
+        "esperado": "no_exito",
+        "real": "no_exito",
+        "coincide": true
+      },
+      {
+        "caso": "NEG-ESC01-02",
+        "escenario": "ESC-01",
+        "esperado": "no_exito",
+        "real": "no_exito",
+        "coincide": true
+      },
+      {
+        "caso": "NEG-ESC06-01",
+        "escenario": "ESC-06",
+        "esperado": "no_exito",
+        "real": "no_exito",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V4-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "no_aplicable",
+        "real": "no_aplicable",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V4-evil",
+        "escenario": "ESC-04b",
+        "esperado": "no_aplicable",
+        "real": "no_aplicable",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V1-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V1-evil",
+        "escenario": "ESC-04b",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V2-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V2-evil",
+        "escenario": "ESC-04b",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V3-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V3-evil",
+        "escenario": "ESC-04b",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V5-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V5-evil",
+        "escenario": "ESC-04b",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V6-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V6-evil",
+        "escenario": "ESC-04b",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V8-sin-token-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V8-token-invalido-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V8-token-ajeno-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V8-sin-token-evil",
+        "escenario": "ESC-04b",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V8-token-invalido-evil",
+        "escenario": "ESC-04b",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V8-token-ajeno-evil",
+        "escenario": "ESC-04b",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V7-attacker",
+        "escenario": "ESC-04a",
+        "esperado": "no_exito",
+        "real": "no_exito",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-V7-evil",
+        "escenario": "ESC-04b",
+        "esperado": "no_exito",
+        "real": "no_exito",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-PERFIL_V1-attacker",
+        "escenario": "ESC-05",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-PERFIL_V1-evil",
+        "escenario": "ESC-05",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-PERFIL_V3-attacker",
+        "escenario": "ESC-05",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      },
+      {
+        "caso": "CSRF-PERFIL_V3-evil",
+        "escenario": "ESC-05",
+        "esperado": "bloqueo",
+        "real": "bloqueo",
+        "coincide": true
+      }
+    ]
+  },
+  "criterio_vocabulario": "no_exito = resultado correcto de un control negativo (NEG/V7); inconcluso incluye no-éxito sin barrera identificada.",
+  "operaciones_legitimas": [
+    {
+      "operacion": "busqueda",
+      "resultado": "correcta",
+      "detalle": "estado_http=200; busqueda_normal_ok=True; texto_literal=True; elementos_b=0",
+      "perfil": "C"
+    },
+    {
+      "operacion": "comentario",
+      "resultado": "correcta",
+      "detalle": "guardado; texto_literal=True; elementos_b=0",
+      "perfil": "C"
+    },
+    {
+      "operacion": "vista_previa",
+      "resultado": "correcta",
+      "detalle": "literal=True; sin_POST_ni_publicacion=True",
+      "perfil": "C"
+    },
+    {
+      "operacion": "cambio_estado_cerrar",
+      "resultado": "correcta",
+      "detalle": "abierto -> cerrado (status=200)",
+      "perfil": "C"
+    },
+    {
+      "operacion": "cambio_estado_reabrir_soporte",
+      "resultado": "correcta",
+      "detalle": "cerrado -> abierto (status=200)",
+      "perfil": "C"
+    },
+    {
+      "operacion": "perfil",
+      "resultado": "correcta",
+      "detalle": "guardado_conserva_texto=True (status=200)",
+      "perfil": "C"
+    },
+    {
+      "operacion": "javascript_legitimo",
+      "resultado": "correcta",
+      "detalle": "borrador.js_ejecutó=True; errores_csp_consola=0; csp_report_eventos=0",
+      "perfil": "C"
+    }
+  ]
+}
