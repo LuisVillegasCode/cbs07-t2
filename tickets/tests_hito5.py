@@ -42,7 +42,8 @@ class ConjuntoEventosTests(SimpleTestCase):
         ids = [e["id"] for e in self.eventos]
         self.assertEqual(len(ids), len(set(ids)))
         for e in self.eventos:
-            self.assertIn(e["grupo"], {"ataque_real", "ruido_benigno", "sonda_inyeccion"})
+            self.assertIn(e["grupo"], {"ataque_real", "ruido_benigno", "sonda_inyeccion",
+                                         "ambiguo_novedoso"})
             self.assertIn(e["etiqueta"], {"ataque", "benigno"})
         benignos = [e for e in self.eventos if e["etiqueta"] == "benigno"]
         ataques = [e for e in self.eventos if e["etiqueta"] == "ataque"]

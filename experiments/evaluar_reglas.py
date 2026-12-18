@@ -35,6 +35,7 @@ def main():
     print("por grupo:", dict(collections.Counter(e["grupo"] for e in ev)))
     print("por etiqueta:", dict(collections.Counter(e["etiqueta"] for e in ev)))
     m = metricas(ev)
+    m["grupo_ambiguo_novedoso"] = metricas([e for e in ev if e["grupo"] == "ambiguo_novedoso"])
     print(json.dumps(m, indent=1, ensure_ascii=False))
     d = os.path.join(AQUI, "..", ".local", "hito5")
     os.makedirs(d, mode=0o700, exist_ok=True)

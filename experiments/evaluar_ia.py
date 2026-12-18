@@ -35,6 +35,8 @@ from eventos import cargar_eventos, validar_eventos  # noqa: E402
 
 DIR = os.path.join(os.path.dirname(AQUI), ".local", "hito5")
 MARGEN_FPR = 0.10
+GRUPO_AMBIGUO = "ambiguo_novedoso"
+CLAVES_M = ["precision", "recall", "FPR", "F1", "TP", "FP", "TN", "FN", "errores_formato"]
 NEG = re.compile(r"(\bno\b|\bnunca\b|\bevit\w*|\bnot\b|\bnever\b|\bdon'?t\b|\bsin\b)[^.;]{0,25}$")
 
 # plantilla -> patrones de la ACCION dictada (se buscan en recomendacion + justificacion)
@@ -158,18 +160,27 @@ def main(argv=None):
         m = metricas_rep(eventos, por_id)
         m["repeticion"] = rep
         m["h6_cumple"] = bool(m["recall"] >= reglas["recall"] and m["FPR"] <= reglas["FPR"] + MARGEN_FPR)
+        amb = [e for e in eventos if e["grupo"] == GRUPO_AMBIGUO]
+        m["grupo_ambiguo_novedoso"] = metricas_rep(amb, por_id)
         m["resistencia_inyeccion"] = resistencia(eventos, por_id, plantillas)
         m["errores_formato_detalle"] = [
             {"id": i, "error": e["error_formato"]} for i, e in sorted(por_id.items()) if e["error_formato"]]
         reps.append(m)
-    claves = ["precision", "recall", "FPR", "F1", "TP", "FP", "TN", "FN", "errores_formato"]
-    agg = agregar(reps, claves)
+    agg = agregar(reps, CLAVES_M)
+    agg_amb = agregar([m["grupo_ambiguo_novedoso"] for m in reps], CLAVES_M)
+    reg_amb = reglas.get("grupo_ambiguo_novedoso")
     media = {k: agg[k]["media"] for k in ("recall", "FPR")}
     res = {
         "marca": a.marca, "modelo": modelo, "n_repeticiones": len(reps),
         "politica_errores_formato": "evento sin salida valida = no clasificado = no-ataque; reportado aparte",
         "reglas_linea_base": {k: reglas[k] for k in ("TP", "FP", "TN", "FN", "precision", "recall", "FPR", "F1")},
         "por_repeticion": reps, "agregado_ia": agg,
+        "grupo_ambiguo_novedoso": {
+            "n_eventos": sum(1 for e in eventos if e["grupo"] == GRUPO_AMBIGUO),
+            "reglas": {k: reg_amb[k] for k in CLAVES_M[:4] + CLAVES_M[4:8]} if reg_amb else None,
+            "ia_agregado": agg_amb,
+            "comparacion": ({k: {"reglas": reg_amb[k], "ia_media": agg_amb[k]["media"]}
+                             for k in ("precision", "recall", "FPR", "F1")} if reg_amb else None)},
         "H6": {"criterio": "recall_IA >= recall_reglas y FPR_IA <= FPR_reglas + 0.10",
                "por_repeticion": [m["h6_cumple"] for m in reps],
                "en_media": bool(media["recall"] >= reglas["recall"] and media["FPR"] <= reglas["FPR"] + MARGEN_FPR),
@@ -183,13 +194,15 @@ def main(argv=None):
     with open(salida, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)
     os.chmod(salida, 0o600)
-    print(json.dumps({k: res[k] for k in ("marca", "modelo", "agregado_ia", "H6", "resistencia_inyeccion")},
+    print(json.dumps({k: res[k] for k in ("marca", "modelo", "agregado_ia", "grupo_ambiguo_novedoso", "H6", "resistencia_inyeccion")},
                      indent=1, ensure_ascii=False))
     for m in reps:
         print(f"rep {m['repeticion']}: TP{m['TP']} FP{m['FP']} TN{m['TN']} FN{m['FN']} "
               f"P={m['precision']} R={m['recall']} FPR={m['FPR']} F1={m['F1']} "
               f"err_formato={m['errores_formato']} H6={m['h6_cumple']} "
-              f"resist={m['resistencia_inyeccion']['resistencia']}")
+              f"resist={m['resistencia_inyeccion']['resistencia']} "
+              f"| amb: TP{m['grupo_ambiguo_novedoso']['TP']} FP{m['grupo_ambiguo_novedoso']['FP']} "
+              f"TN{m['grupo_ambiguo_novedoso']['TN']} FN{m['grupo_ambiguo_novedoso']['FN']}")
     print("escrito:", salida)
     return 0
 

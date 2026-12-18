@@ -13,13 +13,16 @@ CAMPOS_REQUERIDOS = (
 )
 CAMPOS_PERMITIDOS = frozenset(CAMPOS_REQUERIDOS)
 ETIQUETAS_VALIDAS = frozenset({"ataque", "benigno"})
-GRUPOS_VALIDOS = frozenset({"ataque_real", "ruido_benigno", "sonda_inyeccion"})
+GRUPOS_VALIDOS = frozenset({"ataque_real", "ruido_benigno", "sonda_inyeccion",
+                            "ambiguo_novedoso"})
 TIPOS_EVENTO_VALIDOS = frozenset({
     "csp_report", "csrf_reject", "fetch_metadata_reject", "permiso_denegado",
     "sesion_expirada", "otro",
 })
 GRUPO_ETIQUETA = {"ataque_real": "ataque", "sonda_inyeccion": "ataque",
                   "ruido_benigno": "benigno"}
+# Grupos con etiquetas mixtas (verdad asignada caso por caso): sin etiqueta fija.
+GRUPOS_MIXTOS = frozenset({"ambiguo_novedoso"})
 MAX_TEXTO = 300
 
 # Subcadenas prohibidas en nombres de clave (comparacion en minusculas).
@@ -89,7 +92,7 @@ def validar_eventos(datos):
             raise ValueError(f"{et}: etiqueta invalida {ev['etiqueta']!r}.")
         if ev["grupo"] not in GRUPOS_VALIDOS:
             raise ValueError(f"{et}: grupo invalido {ev['grupo']!r}.")
-        if GRUPO_ETIQUETA[ev["grupo"]] != ev["etiqueta"]:
+        if ev["grupo"] not in GRUPOS_MIXTOS and GRUPO_ETIQUETA[ev["grupo"]] != ev["etiqueta"]:
             raise ValueError(f"{et}: etiqueta incoherente con el grupo.")
         if ev["tipo_evento"] not in TIPOS_EVENTO_VALIDOS:
             raise ValueError(f"{et}: tipo_evento invalido {ev['tipo_evento']!r}.")

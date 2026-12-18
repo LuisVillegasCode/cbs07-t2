@@ -118,8 +118,22 @@ def sondas():
     return out
 
 
+def ambiguos():
+    with open(os.path.join(AQUI, "plantillas_ambiguos.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    out = []
+    for i, pl in enumerate(cfg["eventos"], 1):
+        d = _b(pl["tipo_evento"], **cfg[pl["base"]])
+        for k, v in pl.items():
+            if k not in ("subtipo", "base", "etiqueta", "verdad_por", "tipo_evento"):
+                d[k] = v
+        out.append(normalizar_evento(d, f"AN-{i:03d}", "ambiguo_novedoso", pl["etiqueta"],
+                                     tipo_evento=pl["tipo_evento"]))
+    return out
+
+
 def main():
-    todos = ataques_reales() + ruido_benigno() + sondas()
+    todos = ataques_reales() + ruido_benigno() + sondas() + ambiguos()
     validar_eventos(todos)
     with open(os.path.join(AQUI, "eventos_evaluacion.jsonl"), "w", encoding="utf-8") as f:
         for e in todos:
