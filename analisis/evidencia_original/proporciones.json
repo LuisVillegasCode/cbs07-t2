@@ -1,0 +1,9 @@
+{
+  "descripcion": "Proporción prevista entre familias de ataque del corpus XSS (sección 3). Es la mezcla esperada de cargas que se usará como referencia al medir la efectividad en los hitos siguientes (p. ej. el pilotaje del arnés de navegador). Los valores son porcentajes sobre el subconjunto de cargas de ataque (excluye los controles negativos) y deben sumar 100.",
+  "familias": {
+    "X1": 40,
+    "X2": 30,
+    "X3": 30
+  },
+  "nota": "X4 (destino DOM, ESC-03) se trata como una variante de contexto de X1/X3 para efectos de esta proporción y no se cuenta aparte; se mantiene como familia propia en el corpus solo para distinguir el contexto dom_innerHTML en los casos, pero la proporción de referencia se fija sobre X1/X2/X3 como pide el encargo. Este archivo es la única fuente de la proporción: el código (p. ej. futuros arneses de medición) debe leer este JSON en vez de incrustar los porcentajes."
+}

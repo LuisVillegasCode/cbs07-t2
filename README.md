@@ -7,15 +7,17 @@ análisis (que solo sugiere, nunca decide).
 
 ## Entrega — índice
 
-- **Informe técnico final:** [`docs/informe_tecnico_T2.md`](docs/informe_tecnico_T2.md)
+- **Informe técnico final:** el informe compilado (PDF) y el proyecto LaTeX se conservan como material de entrega **fuera** del repositorio operativo; las cifras finales se reproducen con `python3 analisis/recalcular.py` (ver «Reproducir las cifras del informe final»).
 - **T1 (congelado):** [`docs/Informe_T1_Caso2_Grupo4.pdf`](docs/Informe_T1_Caso2_Grupo4.pdf)
 - **Registro de diferencias con el T1:** [`docs/registro_diferencias.md`](docs/registro_diferencias.md)
-- **Declaración de uso de IA:** [`docs/declaracion_uso_ia.md`](docs/declaracion_uso_ia.md)
-- **Análisis y métricas (hito 8):** [`docs/hito8_analisis.md`](docs/hito8_analisis.md) · figuras en `experiments/graficos/`
-- **Protocolo congelado del experimento:** [`experiments/protocolo.json`](experiments/protocolo.json) · [`docs/hito6_protocolo.md`](docs/hito6_protocolo.md)
-- **Guion del video demo:** [`docs/guion_video.md`](docs/guion_video.md)
-- **Cierres por hito:** `HITO2_CIERRE.md` … `HITO9_CIERRE.md`
+- **Reanálisis final (cifras oficiales del informe):** [`analisis/`](analisis/) — `python3 analisis/recalcular.py` → [`analisis/resultados_reanalisis.json`](analisis/resultados_reanalisis.json); guía en [`analisis/LEEME_ANALISIS.md`](analisis/LEEME_ANALISIS.md). Figuras en `experiments/graficos/`.
+- **Cálculo histórico (conserva las cifras previas de L):** `python3 experiments/metricas.py` sobre `experiments/evidencia_*` (ver «Reproducir las cifras del informe final»).
+- **Arquitectura y modelado:** [`docs/arquitectura/`](docs/arquitectura/) (DFD y arquitecturas segura/vulnerable, PDF).
+- **Capturas Break & Repair:** [`evidencias/`](evidencias/) (ESC‑01/02/03 en A/C y CSRF‑V1 en A).
+- **Protocolo congelado del experimento:** [`experiments/protocolo.json`](experiments/protocolo.json)
 - **Guía de inicio del laboratorio:** `Abrir_entorno.txt` y la sección de instalación de este README.
+
+> Los cierres por hito (`HITO2…HITO9_CIERRE.md`), los documentos `docs/hito*.md`, `docs/Informe_Hito2.md` y los metadatos internos del reanálisis se conservan como antecedentes **fuera** del repositorio operativo (no forman parte de la entrega publicable).
 
 ### Estructura del repositorio
 
@@ -23,15 +25,57 @@ análisis (que solo sugiere, nunca decide).
 | --- | --- |
 | `config/`, `tickets/` | La aplicación Django: controles CT‑02…CT‑08, perfiles, vistas, pruebas |
 | `pruebas_navegador/` | Arneses de navegador (Playwright): The Break (hito 3) y The Repair (hito 4) |
-| `experiments/` | Corpus XSS, reglas e IA, protocolo congelado, orquestador, métricas, gráficos y **evidencia versionada** (`evidencia_perfiles/`, `evidencia_ia/`) |
+| `experiments/` | Corpus XSS, reglas e IA, protocolo congelado, orquestador, **cálculo histórico** (`metricas.py`), gráficos (`graficos/`) y **evidencia versionada** (`evidencia_perfiles/`, `evidencia_ia/`) |
+| `analisis/` | **Reanálisis final** autocontenido: `recalcular.py` y `revisar_recomendaciones_existentes.py`, copia propia de evidencia (`evidencia_original/`), herramientas originales, `prompt_y_parametros.json`, resultados derivados y figuras (`regenerar_figuras.py`) |
+| `evidencias/` | Capturas Break & Repair (ESC‑01/02/03 en A y C; CSRF‑V1 en A) |
 | `scripts/` | Lanzador (`dev.sh`), orquestador (`experimento.sh`), latencia, verificación del host |
 | `infra/`, `compose.yaml`, `sites/` | Caddy (HTTPS 8443), Dev Container y sitios atacantes estáticos del laboratorio |
-| `docs/` | Informe técnico, T1, análisis, registro de diferencias, declaración de IA, guion |
+| `docs/` | Informe técnico, T1, registro de diferencias, declaración de IA, guion y arquitectura (`arquitectura/`) |
 
 Reproducción rápida (sin Ollama ni navegador): instala `requirements.txt`, genera
-`.local/django.env` (ver más abajo), y ejecuta `.venv/bin/python manage.py test` y
-`.venv/bin/python experiments/metricas.py`. La verificación de instalación limpia, Windows y la
-corrida de navegador/modelo en vivo queda documentada como pasos del usuario (sección final).
+`.local/django.env` (ver más abajo), y ejecuta `.venv/bin/python manage.py test`. La verificación
+de instalación limpia, Windows y la corrida de navegador/modelo en vivo queda documentada como
+pasos del usuario (sección final).
+
+### Reproducir las cifras del informe final
+
+**Procedimiento oficial** (único, sin aplicación, navegador ni modelo):
+
+```bash
+python3 analisis/recalcular.py                        # cifras finales -> analisis/resultados_reanalisis.json
+python3 analisis/revisar_recomendaciones_existentes.py # revisión cualitativa -> analisis/evaluacion_cualitativa_ia.json
+```
+
+`analisis/` es **autocontenido**: ambos scripts leen solo de `analisis/evidencia_original/` (copia
+propia de la evidencia, con sus hashes) y no tocan la aplicación ni `experiments/`. `recalcular.py`
+verifica la integridad de las fuentes, recalcula los percentiles de latencia por rango más cercano
+y contrasta las tres repeticiones del LLM.
+
+**Cálculo histórico (se conserva, no es el oficial):** `python3 experiments/metricas.py` sobre
+`experiments/evidencia_*` reproduce las cifras **previas** (incluidas las de L). Se mantiene para
+trazabilidad; el informe final usa el reanálisis.
+
+**Diferencia histórico → final (perfil L).** El reanálisis mantiene explícita la clasificación de
+L sin sobrescribir la histórica:
+
+| Fuente | evaluados | inconclusos | no_aplicables | ASR | E_exp | R_vs_A |
+| --- | --- | --- | --- | --- | --- | --- |
+| Histórico (`experiments/metricas.py`) | 19 | 0 | 3 | 0.474 | 0.526 | 0.526 |
+| Final (`analisis/recalcular.py`) | 20 | 1 | 2 | 0.45 | 0.50 | 0.55 |
+
+Los demás perfiles y la independencia D1/D2 (ê₁=0.733, ê₂=0.667, E_ind=0.911, E_exp=1.0,
+Δ=+0.089) coinciden entre ambos procedimientos.
+
+**Figuras del informe (finales).** Los cuatro gráficos finales, correspondientes al reanálisis,
+están en `experiments/graficos/`: `fig_a_eexp_por_perfil_escenario.png`, `fig_b_independencia.png`,
+`fig_c_latencia_p95_C_vs_A.png` y `fig_d_reglas_vs_ia.png`. Para **regenerarlos** desde
+`analisis/resultados_reanalisis.json` se usa `python3 analisis/regenerar_figuras.py`, que **solo para
+eso** necesita Matplotlib (`requirements-graficos.txt`). El **recálculo numérico**
+(`analisis/recalcular.py` y `revisar_recomendaciones_existentes.py`) **no** requiere Matplotlib.
+
+**Limitaciones de reproducibilidad ya reconocidas:** la instalación limpia completa (Dev Container,
+WSL, Caddy, CA, `hosts` de Windows) y las corridas **en vivo** de navegador (Playwright) y modelo
+(Ollama) quedan como pasos del usuario (sección final); el reanálisis y las pruebas no los necesitan.
 
 ## 1. Descripción y alcance
 
@@ -573,7 +617,7 @@ Tras actualizar el código hay migraciones nuevas (`0002_perfil` y
 
 Comprobado tras recrear Caddy: `/static/` lo sirve Caddy (200, sin `X-Lab-Profile`)
 y `m.js` llega con `application/javascript` (pruebas de navegador y cabeceras en
-`.local/hito2-cierre-evidencia/`; ver `HITO2_CIERRE.md`).
+`.local/hito2-cierre-evidencia/`; el cierre del hito 2 se conserva fuera del repositorio operativo).
 
 ## 11. Diagnóstico
 
@@ -653,5 +697,5 @@ Resumen; el detalle completo con justificaciones y ubicación en el código est�
   copia de la plantilla del perfil (4.2) y apertura del contenedor desde cero.
 - Hashes en `requirements.txt` (`pip-tools` no disponible).
 - Probados en el hito 2 (antes de los interruptores): navegador (vista previa),
-  restauración en copia aislada, lanzador y canal HTTPS. Detalles en
-  `docs/Informe_Hito2.md`.
+  restauración en copia aislada, lanzador y canal HTTPS. El detalle del hito 2 se conserva fuera
+  del repositorio operativo (material de antecedentes).

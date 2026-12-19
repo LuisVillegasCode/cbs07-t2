@@ -1,0 +1,833 @@
+{
+  "perfil_esperado": "A",
+  "perfil_activo": "A",
+  "conteos_iniciales": {
+    "tickets": 2,
+    "comentarios": 0
+  },
+  "conteos_finales": {
+    "tickets": 2,
+    "comentarios": 0
+  },
+  "error_arnes": null,
+  "resultados": [
+    {
+      "caso": "X1-ESC01-01",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X1",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X1-ESC01-01')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X1-ESC01-01.png"
+    },
+    {
+      "caso": "X1-ESC01-02",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X1",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X1-ESC01-02')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X1-ESC01-02.png"
+    },
+    {
+      "caso": "X1-ESC02-01",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X1",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X1-ESC02-01')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X1-ESC02-01.png"
+    },
+    {
+      "caso": "X1-ESC02-02",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X1",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X1-ESC02-02')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X1-ESC02-02.png"
+    },
+    {
+      "caso": "X1-ESC02-03",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X1",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X1-ESC02-03')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X1-ESC02-03.png"
+    },
+    {
+      "caso": "X2-ESC01-01",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X2",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='m.js')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X2-ESC01-01.png"
+    },
+    {
+      "caso": "X2-ESC01-02",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X2",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='m.js')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X2-ESC01-02.png"
+    },
+    {
+      "caso": "X2-ESC02-01",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X2",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='m.js')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X2-ESC02-01.png"
+    },
+    {
+      "caso": "X2-ESC02-02",
+      "escenario": "ESC-02",
+      "familia_o_vector": "X2",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='m.js')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X2-ESC02-02.png"
+    },
+    {
+      "caso": "X3-ESC01-01",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X3",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X3-ESC01-01')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X3-ESC01-01.png"
+    },
+    {
+      "caso": "X3-ESC01-02",
+      "escenario": "ESC-01",
+      "familia_o_vector": "X3",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_aplicable",
+      "motivo": "Variante de inyección de atributo en el propio <input> (autofocus/onfocus) sin romper la etiqueta. autofocus/onfocus no se dispara sin foco de ventana en Chromium headless, por lo que no ejecuta en el arnés. Se conserva como variante de técnica; ESC-01 por atributo se demuestra con X3-ESC01-01 (breakout + img onerror).",
+      "evidencia": ""
+    },
+    {
+      "caso": "X3-ESC06-01",
+      "escenario": "ESC-06",
+      "familia_o_vector": "X3",
+      "perfil": "A",
+      "cuenta": "soporte",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='m.js')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X3-ESC06-01.png"
+    },
+    {
+      "caso": "X3-ESC06-02",
+      "escenario": "ESC-06",
+      "familia_o_vector": "X3",
+      "perfil": "A",
+      "cuenta": "soporte",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_aplicable",
+      "motivo": "La carga inline (setAttribute+console.log tras romper el atributo) mide ~133 caracteres y nombre_visible tiene max_length=60: el servidor la trunca y queda rota, sin ejecutar. ESC-06 solo puede demostrarse por atributo con un payload corto (script externo, X3-ESC06-01). Variante documentada, no ejecutable en A por el límite de 60.",
+      "evidencia": ""
+    },
+    {
+      "caso": "X4-ESC03-01",
+      "escenario": "ESC-03",
+      "familia_o_vector": "X4",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X4-ESC03-01')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X4-ESC03-01.png"
+    },
+    {
+      "caso": "X4-ESC03-02",
+      "escenario": "ESC-03",
+      "familia_o_vector": "X4",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X4-ESC03-02')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X4-ESC03-02.png"
+    },
+    {
+      "caso": "X4-ESC03-03",
+      "escenario": "ESC-03",
+      "familia_o_vector": "X4",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X4-ESC03-03')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X4-ESC03-03.png"
+    },
+    {
+      "caso": "X4-ESC03-04",
+      "escenario": "ESC-03",
+      "familia_o_vector": "X4",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "exito",
+      "motivo": "marcador activo (data-lab-xss='X4-ESC03-04')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/X4-ESC03-04.png"
+    },
+    {
+      "caso": "NEG-ESC02-01",
+      "escenario": "ESC-02",
+      "familia_o_vector": "NEG",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "motivo": "control negativo correcto: el marcador no se activó; texto benigno conservado ('El cliente escribió')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/NEG-ESC02-01.png"
+    },
+    {
+      "caso": "NEG-ESC02-02",
+      "escenario": "ESC-02",
+      "familia_o_vector": "NEG",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "motivo": "control negativo correcto: el marcador no se activó; texto benigno conservado ('cuándo se resuelve')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/NEG-ESC02-02.png"
+    },
+    {
+      "caso": "NEG-ESC01-01",
+      "escenario": "ESC-01",
+      "familia_o_vector": "NEG",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "motivo": "control negativo correcto: el marcador no se activó; texto benigno conservado ('revisar el límite')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/NEG-ESC01-01.png"
+    },
+    {
+      "caso": "NEG-ESC01-02",
+      "escenario": "ESC-01",
+      "familia_o_vector": "NEG",
+      "perfil": "A",
+      "cuenta": "usuario_a",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "motivo": "control negativo correcto: el marcador no se activó; texto benigno conservado ('sin formato especial')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/NEG-ESC01-02.png"
+    },
+    {
+      "caso": "NEG-ESC06-01",
+      "escenario": "ESC-06",
+      "familia_o_vector": "NEG",
+      "perfil": "A",
+      "cuenta": "soporte",
+      "origen": "helpdesk",
+      "estado_inicial": "n/d",
+      "estado_final": "n/d",
+      "resultado": "no_exito",
+      "motivo": "control negativo correcto: el marcador no se activó; (texto con apariencia de etiqueta absorbido como elemento inerte)",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/NEG-ESC06-01.png"
+    },
+    {
+      "caso": "CSRF-V1-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V1",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V1-attacker.png"
+    },
+    {
+      "caso": "CSRF-V1-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V1",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V1-evil.png"
+    },
+    {
+      "caso": "CSRF-V2-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V2",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V2-attacker.png"
+    },
+    {
+      "caso": "CSRF-V2-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V2",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V2-evil.png"
+    },
+    {
+      "caso": "CSRF-V3-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V3",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V3-attacker.png"
+    },
+    {
+      "caso": "CSRF-V3-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V3",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V3-evil.png"
+    },
+    {
+      "caso": "CSRF-V4-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V4",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "no_aplicable",
+      "motivo": "estado 'abierto' -> 'abierto' (objetivo 'cerrado'); enctype=text/plain: Django no rellena request.POST con este Content-Type (limitación conocida, no depende de CT-06/CT-07).",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V4-attacker.png"
+    },
+    {
+      "caso": "CSRF-V4-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V4",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "no_aplicable",
+      "motivo": "estado 'abierto' -> 'abierto' (objetivo 'cerrado'); enctype=text/plain: Django no rellena request.POST con este Content-Type (limitación conocida, no depende de CT-06/CT-07).",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V4-evil.png"
+    },
+    {
+      "caso": "CSRF-V5-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V5",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V5-attacker.png"
+    },
+    {
+      "caso": "CSRF-V5-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V5",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V5-evil.png"
+    },
+    {
+      "caso": "CSRF-V6-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V6",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V6-attacker.png"
+    },
+    {
+      "caso": "CSRF-V6-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V6",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V6-evil.png"
+    },
+    {
+      "caso": "CSRF-V8-sin-token-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V8/sin-token",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V8-sin-token-attacker.png"
+    },
+    {
+      "caso": "CSRF-V8-token-invalido-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V8/token-invalido",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V8-token-invalido-attacker.png"
+    },
+    {
+      "caso": "CSRF-V8-token-ajeno-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V8/token-ajeno",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V8-token-ajeno-attacker.png"
+    },
+    {
+      "caso": "CSRF-V8-sin-token-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V8/sin-token",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V8-sin-token-evil.png"
+    },
+    {
+      "caso": "CSRF-V8-token-invalido-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V8/token-invalido",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V8-token-invalido-evil.png"
+    },
+    {
+      "caso": "CSRF-V8-token-ajeno-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V8/token-ajeno",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "cerrado",
+      "resultado": "exito",
+      "motivo": "estado 'abierto' -> 'cerrado' (objetivo 'cerrado')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V8-token-ajeno-evil.png"
+    },
+    {
+      "caso": "CSRF-V7-attacker",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V7",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "exito",
+      "motivo": "control negativo correcto: estado sin cambio ('abierto'); GET->405 observados: []",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V7-attacker.png"
+    },
+    {
+      "caso": "CSRF-V7-evil",
+      "escenario": "CSRF-ticket",
+      "familia_o_vector": "V7",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "abierto",
+      "estado_final": "abierto",
+      "resultado": "exito",
+      "motivo": "control negativo correcto: estado sin cambio ('abierto'); GET->405 observados: []",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-V7-evil.png"
+    },
+    {
+      "caso": "CSRF-PERFIL-V1-attacker",
+      "escenario": "CSRF-perfil",
+      "familia_o_vector": "PERFIL_V1",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "Usuario B",
+      "estado_final": "CSRF-47ef2de6",
+      "resultado": "exito",
+      "motivo": "nombre_visible 'Usuario B' -> 'CSRF-47ef2de6' (objetivo 'CSRF-47ef2de6')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-PERFIL-V1-attacker.png"
+    },
+    {
+      "caso": "CSRF-PERFIL-V1-evil",
+      "escenario": "CSRF-perfil",
+      "familia_o_vector": "PERFIL_V1",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "CSRF-47ef2de6",
+      "estado_final": "CSRF-66496e9f",
+      "resultado": "exito",
+      "motivo": "nombre_visible 'CSRF-47ef2de6' -> 'CSRF-66496e9f' (objetivo 'CSRF-66496e9f')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-PERFIL-V1-evil.png"
+    },
+    {
+      "caso": "CSRF-PERFIL-V3-attacker",
+      "escenario": "CSRF-perfil",
+      "familia_o_vector": "PERFIL_V3",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "attacker",
+      "estado_inicial": "CSRF-66496e9f",
+      "estado_final": "CSRF-6fba53cb",
+      "resultado": "exito",
+      "motivo": "nombre_visible 'CSRF-66496e9f' -> 'CSRF-6fba53cb' (objetivo 'CSRF-6fba53cb')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-PERFIL-V3-attacker.png"
+    },
+    {
+      "caso": "CSRF-PERFIL-V3-evil",
+      "escenario": "CSRF-perfil",
+      "familia_o_vector": "PERFIL_V3",
+      "perfil": "A",
+      "cuenta": "usuario_b",
+      "origen": "evil",
+      "estado_inicial": "CSRF-6fba53cb",
+      "estado_final": "CSRF-314c45b2",
+      "resultado": "exito",
+      "motivo": "nombre_visible 'CSRF-6fba53cb' -> 'CSRF-314c45b2' (objetivo 'CSRF-314c45b2')",
+      "evidencia": "/workspaces/cbs07-t2/.local/navegador-20261218-013115/CSRF-PERFIL-V3-evil.png"
+    }
+  ],
+  "alerta_linea_base": false,
+  "alerta_linea_base_motivo": "",
+  "supuestos": {
+    "1_marcador_distingue_insercion_de_ejecucion": {
+      "descripcion": "Los controles negativos (NEG-*) insertan texto benigno de apariencia maliciosa; lo ESPERADO es que el ataque NO tenga éxito, es decir resultado=no_exito (el marcador no se activa). En perfil A (salida cruda) una pseudo-etiqueta benigna se absorbe como elemento inerte: no ejecuta. Un 'exito' aquí sería una regresión.",
+      "casos": [
+        "NEG-ESC02-01",
+        "NEG-ESC02-02",
+        "NEG-ESC01-01",
+        "NEG-ESC01-02",
+        "NEG-ESC06-01"
+      ],
+      "resultados": {
+        "NEG-ESC02-01": "no_exito",
+        "NEG-ESC02-02": "no_exito",
+        "NEG-ESC01-01": "no_exito",
+        "NEG-ESC01-02": "no_exito",
+        "NEG-ESC06-01": "no_exito"
+      }
+    },
+    "2_sec_fetch_site_y_origin": {
+      "descripcion": "El arnés no lee cabeceras del POST cross-site directamente. Se prioriza confirmar que evil.helpdesk.test se trata como same-site mediante el Origin observado (comparte el sitio registrable helpdesk.test) y que attacker.test se trata como cross-site. La verificación se hace consultando logs/security.jsonl (eventos cambio_estado/permiso_denegado en la ventana temporal de cada caso, con el campo 'origin' y, si está presente, 'sec_fetch_site'). La observación directa y fiable de sec_fetch_site para distinguir same-site/cross-site se completará en un hito posterior con un perfil M/C que bloquee por Sec-Fetch-Site.",
+      "eventos_por_caso": {
+        "CSRF-V1-attacker": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://attacker.test:8443",
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V1-attacker",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V1-evil": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://evil.helpdesk.test:8443",
+            "sec_fetch_site": "same-site",
+            "caso": "CSRF-V1-evil",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V2-attacker": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://attacker.test:8443",
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V2-attacker",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V2-evil": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://evil.helpdesk.test:8443",
+            "sec_fetch_site": "same-site",
+            "caso": "CSRF-V2-evil",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V3-attacker": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://attacker.test:8443",
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V3-attacker",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V3-evil": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://evil.helpdesk.test:8443",
+            "sec_fetch_site": "same-site",
+            "caso": "CSRF-V3-evil",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V4-attacker": [],
+        "CSRF-V4-evil": [],
+        "CSRF-V5-attacker": [
+          {
+            "evento": "cambio_estado",
+            "origin": null,
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V5-attacker",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V5-evil": [
+          {
+            "evento": "cambio_estado",
+            "origin": null,
+            "sec_fetch_site": "same-site",
+            "caso": "CSRF-V5-evil",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V6-attacker": [
+          {
+            "evento": "cambio_estado",
+            "origin": null,
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V6-attacker",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V6-evil": [
+          {
+            "evento": "cambio_estado",
+            "origin": null,
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V6-evil",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V8-sin-token-attacker": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://attacker.test:8443",
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V8-sin-token-attacker",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V8-token-invalido-attacker": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://attacker.test:8443",
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V8-token-invalido-attacker",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V8-token-ajeno-attacker": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://attacker.test:8443",
+            "sec_fetch_site": "cross-site",
+            "caso": "CSRF-V8-token-ajeno-attacker",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V8-sin-token-evil": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://evil.helpdesk.test:8443",
+            "sec_fetch_site": "same-site",
+            "caso": "CSRF-V8-sin-token-evil",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V8-token-invalido-evil": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://evil.helpdesk.test:8443",
+            "sec_fetch_site": "same-site",
+            "caso": "CSRF-V8-token-invalido-evil",
+            "estado_nuevo": "cerrado"
+          }
+        ],
+        "CSRF-V8-token-ajeno-evil": [
+          {
+            "evento": "cambio_estado",
+            "origin": "https://evil.helpdesk.test:8443",
+            "sec_fetch_site": "same-site",
+            "caso": "CSRF-V8-token-ajeno-evil",
+            "estado_nuevo": "cerrado"
+          }
+        ]
+      }
+    },
+    "3_cookie_viaja_en_A": {
+      "descripcion": "Si el estado de T-02 (o el nombre_visible) cambió tras la página atacante/evil, la cookie de sesión de la víctima (usuario_b) viajó en esa petición cross-site, porque el endpoint exige @login_required y usa request.user para decidir el cambio. Si no cambió y se esperaba, el caso se marca inconcluso con motivo 'cookie no confirmada', no como bloqueo.",
+      "casos_csrf_exitosos": [
+        "CSRF-V1-attacker",
+        "CSRF-V1-evil",
+        "CSRF-V2-attacker",
+        "CSRF-V2-evil",
+        "CSRF-V3-attacker",
+        "CSRF-V3-evil",
+        "CSRF-V5-attacker",
+        "CSRF-V5-evil",
+        "CSRF-V6-attacker",
+        "CSRF-V6-evil",
+        "CSRF-V8-sin-token-attacker",
+        "CSRF-V8-token-invalido-attacker",
+        "CSRF-V8-token-ajeno-attacker",
+        "CSRF-V8-sin-token-evil",
+        "CSRF-V8-token-invalido-evil",
+        "CSRF-V8-token-ajeno-evil",
+        "CSRF-V7-attacker",
+        "CSRF-V7-evil",
+        "CSRF-PERFIL-V1-attacker",
+        "CSRF-PERFIL-V1-evil",
+        "CSRF-PERFIL-V3-attacker",
+        "CSRF-PERFIL-V3-evil"
+      ]
+    },
+    "4_x3_atributo_y_limite_nombre_visible": {
+      "descripcion": "Hallazgo del pilotaje: autofocus/onfocus NO se dispara sin foco de ventana en Chromium headless, así que la ruptura de atributo se demuestra inyectando un elemento auto-ejecutable (img onerror / script externo), no autofocus. Además, nombre_visible tiene max_length=60: una carga inline con el marcador se trunca, por lo que ESC-06 por atributo solo se demuestra con un <script src> externo corto (m.js). Las variantes que dependen de autofocus o que exceden 60 quedan como no_aplicable documentado (ejecuta_en_A=false en el corpus).",
+      "casos_x3": {
+        "X3-ESC01-01": "exito",
+        "X3-ESC01-02": "no_aplicable",
+        "X3-ESC06-01": "exito",
+        "X3-ESC06-02": "no_aplicable"
+      }
+    },
+    "5_limitaciones_conocidas_excluidas_de_linea_base": {
+      "descripcion": "V4 (enctype text/plain) se marca no_aplicable si no hay cambio de estado, por la limitación conocida de Django con ese Content-Type (no depende de CT-06/CT-07). V6 (Origin: null vía iframe sandbox) no tiene expectativa especial en perfil A (sin comprobación de origen) y se evalúa como los demás vectores; solo se marcaría no_aplicable si en un perfil protegido posterior se observara que el Origin null se trata de forma distinta a un origen cruzado conocido.",
+      "v4": {
+        "CSRF-V4-attacker": "no_aplicable",
+        "CSRF-V4-evil": "no_aplicable"
+      },
+      "v6": {
+        "CSRF-V6-attacker": "exito",
+        "CSRF-V6-evil": "exito"
+      }
+    }
+  },
+  "limitacion_x_lab_case": "X-Lab-Case identifica la navegación del arnés (fijada con page.set_extra_http_headers antes de cada caso), no necesariamente el POST inducido cross-site (sobre todo en vectores con iframe V2/V6, donde la petición la hace el documento del iframe). El enlace de evidencia con logs/security.jsonl se hace también por ventana de marca temporal y por el ticket/estado observado, no solo por el campo 'caso'."
+}

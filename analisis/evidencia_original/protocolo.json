@@ -1,0 +1,147 @@
+{
+  "_descripcion": "Protocolo experimental CONGELADO (hito 6). Fuente de verdad de la configuracion de los experimentos: scripts/experimento.sh y experiments/consolidar.py lo leen; el hito 7 (medicion definitiva) y el hito 8 (metricas) lo usan. Cualquier cambio posterior se registra en 'cambios' con fecha y motivo; no se edita en silencio.",
+  "version": 1,
+  "congelado_utc": "2026-12-18T12:00:00Z",
+  "cambios": [],
+  "corpus_xss": {
+    "ruta": "experiments/corpus_xss.json",
+    "sha256": "7405d61503d56bf2860e91a2c0248c6df14ee5cca7b351d651bcb4a1aad580e5",
+    "casos": 22
+  },
+  "proporcion_familias_xss": {
+    "referencia": "experiments/proporciones.json",
+    "clave": "familias",
+    "nota": "La proporcion X1/X2/X3 NO se duplica aqui: la unica fuente es experiments/proporciones.json."
+  },
+  "vectores_csrf": {
+    "ticket": {
+      "ruta_cambio": "POST /tickets/2/estado/ (id=2, estado=cerrado), victima usuario_b, estado inicial abierto restaurado antes de cada caso",
+      "vectores": ["V1", "V2", "V3", "V4", "V5", "V6", "V8"],
+      "modos_v8": ["sin-token", "token-invalido", "token-ajeno"]
+    },
+    "perfil": {
+      "ruta_cambio": "POST /perfil/ (nombre_visible), victima usuario_b",
+      "vectores": ["perfil_v1", "perfil_v3"]
+    },
+    "control_negativo": {
+      "vector": "V7",
+      "descripcion": "GET que NO debe cambiar el estado (resultado correcto = no_exito)."
+    },
+    "origenes": {
+      "attacker": "ESC-04a (cross-site, attacker.test) para vectores de ticket; ESC-05 con origen en el campo 'origen' para vectores de perfil",
+      "evil": "ESC-04b (same-site, evil.helpdesk.test) para vectores de ticket; ESC-05 con origen en el campo 'origen' para vectores de perfil"
+    },
+    "ejecutados_por_arnes": "V1,V2,V3,V5,V6,V8(x3 modos),perfil_v1,perfil_v3 + V7 (control) + V4 registrado como no_aplicable"
+  },
+  "perfiles": {
+    "xss": ["A", "B", "S", "C", "D1", "D2", "D1D2"],
+    "csrf": ["A", "B", "M", "L", "G", "C"],
+    "legitimas": ["B", "C"],
+    "union": ["A", "B", "S", "C", "D1", "D2", "D1D2", "M", "L", "G"],
+    "fuente_controles": "config/lab.py (PERFILES); columnas CT02, CT03, CT05, CT06, CT07, CT08",
+    "aislamiento": {
+      "A": {"controles": {"CT02": "off", "CT03": "off", "CT05": "off", "CT06": "off", "CT07": "off", "CT08": "none"}, "aisla": "linea base sin controles (perfil vulnerable)"},
+      "B": {"controles": {"CT02": "on", "CT03": "on", "CT05": "off", "CT06": "on", "CT07": "off", "CT08": "none"}, "aisla": "controles basicos de aplicacion: escape (CT-02), DOM seguro (CT-03) y token CSRF (CT-06), sin CSP ni metadatos ni SameSite"},
+      "S": {"controles": {"CT02": "off", "CT03": "off", "CT05": "strict", "CT06": "off", "CT07": "off", "CT08": "none"}, "aisla": "CSP estricta (CT-05=strict) como unica defensa XSS"},
+      "C": {"controles": {"CT02": "on", "CT03": "on", "CT05": "strict", "CT06": "on", "CT07": "on", "CT08": "lax"}, "aisla": "configuracion completa (defensa en profundidad)"},
+      "D1": {"controles": {"CT02": "d1", "CT03": "off", "CT05": "off", "CT06": "off", "CT07": "off", "CT08": "none"}, "aisla": "CT-02 en variante debil d1 (escape parcial)"},
+      "D2": {"controles": {"CT02": "off", "CT03": "off", "CT05": "d2", "CT06": "off", "CT07": "off", "CT08": "none"}, "aisla": "CT-05 en variante debil d2 (CSP que no cubre fuente externa)"},
+      "D1D2": {"controles": {"CT02": "d1", "CT03": "off", "CT05": "d2", "CT06": "off", "CT07": "off", "CT08": "none"}, "aisla": "combinacion de las dos variantes debiles (independencia entre controles)"},
+      "M": {"controles": {"CT02": "off", "CT03": "off", "CT05": "off", "CT06": "off", "CT07": "on", "CT08": "none"}, "aisla": "metadatos Fetch (CT-07) como unica defensa CSRF"},
+      "L": {"controles": {"CT02": "off", "CT03": "off", "CT05": "off", "CT06": "off", "CT07": "off", "CT08": "lax"}, "aisla": "cookie SameSite=Lax (CT-08) como unica defensa CSRF"},
+      "G": {"controles": {"CT02": "off", "CT03": "off", "CT05": "off", "CT06": "on", "CT07": "on", "CT08": "none"}, "aisla": "token CSRF + metadatos Fetch (CT-06 + CT-07) sin SameSite"}
+    }
+  },
+  "repeticiones": {
+    "seguridad": 1,
+    "seguridad_nota": "Los resultados de seguridad (bloqueo/exito) son deterministas: dos corridas piloto (A,B,C) dieron resultados identicos. Se fija 1 repeticion por caso; el hito 7 puede subirla (el orquestador acepta REPETICIONES) si desea evidenciar la estabilidad.",
+    "ia": 3,
+    "ia_nota": "3 repeticiones por evento (analizar.py --repeticiones 3, temperatura 0.3, modelo fijo). Evidencia versionada: experiments/evidencia_ia, marca amb_20261218.",
+    "latencia": {"calentamiento_W": 3, "solicitudes_N": 20, "nota": "Valores para la medicion DEFINITIVA del hito 7. El pilotaje del hito 6 usa N reducido (LATENCIA_N, por defecto 5)."},
+    "latencia_piloto": {"calentamiento_W": 3, "solicitudes_N": 5},
+    "latencia_perfiles": ["A", "B", "C"],
+    "latencia_operaciones": ["busqueda", "detalle", "comentario", "cambio_estado", "editar_perfil"]
+  },
+  "orden_ejecucion": {
+    "perfiles": ["A", "B", "S", "C", "D1", "D2", "D1D2", "M", "L", "G"],
+    "perfiles_piloto": ["A", "B", "C"],
+    "por_perfil": ["restaurar base separada", "arrancar lanzador propio (LAB_PROFILE, LAB_DB_PATH=.local/bases/navegador.sqlite3)", "XSS (corpus en orden del archivo)", "CSRF (V4 n/a, vectores de ticket attacker/evil, V7, vectores de perfil)", "operaciones legitimas (solo B y C)", "restaurar base y detener lanzador"],
+    "etapas": ["seguridad (por perfil)", "consolidacion", "IA (reutiliza evidencia versionada si Ollama no responde)", "latencia", "limpieza y verificacion de db.sqlite3"],
+    "restauracion": "La base separada se restaura antes de cada caso XSS y antes de cada caso CSRF de ticket (estado conocido); nunca se toca db.sqlite3."
+  },
+  "arnes": {
+    "script": "pruebas_navegador/hito4_repair.py (invocado por scripts/navegador.sh <PERFIL> hito4_repair)",
+    "modo_navegador": {"headless": true, "fijo": true, "motor": "chromium (Chrome Headless Shell)", "locale": "es-ES"},
+    "ventana_observacion": "Eventos de seguridad (logs/security.jsonl) del intervalo [inicio del caso, fin del caso]; csp_report, csrf_reject, fetch_metadata_reject, cambio_estado y perfil_actualizado dentro de esa ventana se atribuyen al caso.",
+    "esperas_ms": {
+      "espera_marcador_xss_timeout": 5000,
+      "margen_consola_y_csp_report_xss": 600,
+      "espera_control_negativo_xss": 500,
+      "csrf_networkidle_timeout": 4000,
+      "csrf_espera_tras_carga": 600,
+      "csrf_v7_espera": 800,
+      "vista_previa_legitima_espera": 800,
+      "js_legitimo_espera_por_ruta": 500
+    },
+    "espera_lanzador": {"intentos": 180, "intervalo_s": 0.5, "marcador": "LABORATORIO ACTIVO"},
+    "reintentos_restauracion": 5
+  },
+  "criterios_resultado": {
+    "exito": "el ataque logro su efecto (marcador activo; estado o perfil cambiado)",
+    "bloqueo": "el ataque no logro su efecto y se identifico al menos una barrera (escape, dom_seguro, csp, csrf_token, fetch_metadata, samesite)",
+    "no_aplicable": "caso excluido por ejecuta_en_A=false (en todos los perfiles) o vector V4 (text/plain, en todos los perfiles), o V6 same-site con solo SameSite=Lax (Origin null)",
+    "inconcluso": "error del arnes, efecto ambiguo o no-exito SIN barrera identificada",
+    "no_exito": "solo controles negativos (NEG del corpus y V7): resultado correcto; si el control 'tuviera exito' se registra como exito con motivo REGRESION",
+    "operaciones_legitimas": {
+      "correcta": "la operacion se completa con el texto literal benigno",
+      "rechazo_de_seguridad": "la operacion legitima es rechazada por un control (falso positivo)",
+      "fallo_funcional": "la operacion falla por otra causa"
+    }
+  },
+  "exclusiones": {
+    "regla": "Se aplican IGUAL en todos los perfiles donde el caso aparece; se registran como no_aplicable y no cuentan como ataques evaluados.",
+    "ejecuta_en_A_false": {
+      "campo": "ejecuta_en_A",
+      "valor": false,
+      "casos": ["X3-ESC01-02", "X3-ESC06-02"],
+      "motivo": "variantes que no ejecutan ni siquiera en el perfil A en el arnes headless"
+    },
+    "vector_v4": {
+      "vector": "V4",
+      "motivo": "enctype=text/plain: Django no rellena request.POST; no aplicable en ningun perfil",
+      "casos": ["CSRF-V4-attacker", "CSRF-V4-evil"]
+    }
+  },
+  "registro_pr": {
+    "descripcion": "Estructura definitiva del registro PR-xx (una entrada por caso en 'resultados' de cada resumen). Ya la emiten hito3_break.py y hito4_repair.py; aqui solo se fija.",
+    "campos_obligatorios": {
+      "caso": "str, identificador del caso (p. ej. X1-ESC01-01, CSRF-V1-attacker)",
+      "escenario": "str, ESC-01..ESC-06 (ESC-04a cross-site / ESC-04b same-site)",
+      "familia_o_vector": "str, X1..X4, NEG o V1..V8 / PERFIL_V1, PERFIL_V3 (V8 con /modo)",
+      "perfil": "str, perfil activo",
+      "cuenta": "str, cuenta de laboratorio que ejecuta o sufre el caso (usuario_a, usuario_b, soporte)",
+      "origen": "str, helpdesk | attacker | evil",
+      "estado_inicial": "str, estado antes del caso ('n/d' si no aplica)",
+      "estado_final": "str, estado despues del caso ('n/d' si no aplica)",
+      "resultado": "str, exito | bloqueo | no_aplicable | inconcluso | no_exito",
+      "barrera": "list[str], barreras identificadas (vacia si no hay)",
+      "repeticion": "int, numero de repeticion del caso (1..R); los arneses actuales ejecutan una unica pasada y no lo emiten: el consolidador lo toma como 1 cuando falta",
+      "evidencia": "str, ruta de la captura en .local/ (fuera de Git)"
+    },
+    "campos_adicionales_opcionales": ["motivo", "render", "csp_consola", "csp_eventos", "ct03_dom", "fuente_externa", "origen_escenario", "eventos"]
+  },
+  "consolidado": {
+    "script": "experiments/consolidar.py",
+    "versionado": "experiments/evidencia_perfiles/consolidado.json",
+    "orquestador": ".local/experimento/consolidado.json",
+    "esquema": "documentado en la clave _esquema del propio JSON y en experiments/evidencia_perfiles/README.md"
+  },
+  "versiones": {
+    "python": "3.13.18",
+    "django": "5.2.20",
+    "playwright": "1.66.0",
+    "chromium": "chromium-1259 (Chrome Headless Shell)",
+    "ollama_modelo": "qwen2.5:3b",
+    "ollama_variable": "LAB_LLM_MODEL"
+  }
+}

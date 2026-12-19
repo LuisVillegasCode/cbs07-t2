@@ -1,0 +1,2762 @@
+{
+  "valores": {
+    "fuentes": [
+      "experiments/evidencia_perfiles/consolidado.json",
+      "experiments/evidencia_perfiles/latencia.json",
+      "experiments/evidencia_ia/metricas_ia_amb_20261218.json",
+      "experiments/evidencia_ia/metricas_reglas.json"
+    ],
+    "seguridad_por_perfil": {
+      "A": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 0,
+            "exitosos": 5,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 5,
+              "den": 5,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 0,
+            "exitosos": 5,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 5,
+              "den": 5,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 0,
+            "exitosos": 4,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 4,
+              "den": 4,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 0,
+            "exitosos": 8,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 8,
+              "den": 8,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 0,
+            "exitosos": 8,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 8,
+              "den": 8,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 0,
+            "exitosos": 4,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 4,
+              "den": 4,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 0,
+            "exitosos": 1,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 1,
+              "den": 1,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          }
+        },
+        "total": {
+          "evaluados": 35,
+          "bloqueados": 0,
+          "exitosos": 35,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 4,
+          "ASR": {
+            "num": 35,
+            "den": 35,
+            "valor": 1.0
+          },
+          "E_exp": 0.0
+        }
+      },
+      "B": {
+        "controles": {
+          "CT02": "on",
+          "CT03": "on",
+          "CT05": "off",
+          "CT06": "on",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 35,
+          "bloqueados": 35,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 4,
+          "ASR": {
+            "num": 0,
+            "den": 35,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "S": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "strict",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 15,
+          "bloqueados": 15,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 0,
+            "den": 15,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "C": {
+        "controles": {
+          "CT02": "on",
+          "CT03": "on",
+          "CT05": "strict",
+          "CT06": "on",
+          "CT07": "on",
+          "CT08": "lax"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 35,
+          "bloqueados": 35,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 4,
+          "ASR": {
+            "num": 0,
+            "den": 35,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "D1": {
+        "controles": {
+          "CT02": "d1",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 0,
+            "exitosos": 4,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 4,
+              "den": 4,
+              "valor": 1.0
+            },
+            "E_exp": 0.0,
+            "R_vs_A": 0.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 15,
+          "bloqueados": 11,
+          "exitosos": 4,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 4,
+            "den": 15,
+            "valor": 0.2667
+          },
+          "E_exp": 0.7333,
+          "R_vs_A": 0.7333,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "D2": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "d2",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 3,
+            "exitosos": 2,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 2,
+              "den": 5,
+              "valor": 0.4
+            },
+            "E_exp": 0.6,
+            "R_vs_A": 0.6,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 3,
+            "exitosos": 2,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 2,
+              "den": 5,
+              "valor": 0.4
+            },
+            "E_exp": 0.6,
+            "R_vs_A": 0.6,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 0,
+            "exitosos": 1,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 1,
+              "den": 1,
+              "valor": 1.0
+            },
+            "E_exp": 0.0,
+            "R_vs_A": 0.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 15,
+          "bloqueados": 10,
+          "exitosos": 5,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 5,
+            "den": 15,
+            "valor": 0.3333
+          },
+          "E_exp": 0.6667,
+          "R_vs_A": 0.6667,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "D1D2": {
+        "controles": {
+          "CT02": "d1",
+          "CT03": "off",
+          "CT05": "d2",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 15,
+          "bloqueados": 15,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 0,
+            "den": 15,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "M": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "off",
+          "CT07": "on",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 20,
+          "bloqueados": 20,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 0,
+            "den": 20,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "L": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "lax"
+        },
+        "escenarios": {
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 7,
+            "bloqueados": 0,
+            "exitosos": 7,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 2,
+            "ASR": {
+              "num": 7,
+              "den": 7,
+              "valor": 1.0
+            },
+            "E_exp": 0.0,
+            "R_vs_A": 0.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 2,
+            "exitosos": 2,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 2,
+              "den": 4,
+              "valor": 0.5
+            },
+            "E_exp": 0.5,
+            "R_vs_A": 0.5,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 19,
+          "bloqueados": 10,
+          "exitosos": 9,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 3,
+          "ASR": {
+            "num": 9,
+            "den": 19,
+            "valor": 0.4737
+          },
+          "E_exp": 0.5263,
+          "R_vs_A": 0.5263,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "G": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "on",
+          "CT07": "on",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 20,
+          "bloqueados": 20,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 0,
+            "den": 20,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      }
+    },
+    "legitimas": {
+      "B": {
+        "total_legit": 6,
+        "TAL": {
+          "num": 6,
+          "den": 6,
+          "valor": 1.0
+        },
+        "TFR": {
+          "num": 0,
+          "den": 6,
+          "valor": 0.0
+        },
+        "w_fallos_funcionales": {
+          "num": 0,
+          "den": 6,
+          "valor": 0.0
+        }
+      },
+      "C": {
+        "total_legit": 7,
+        "TAL": {
+          "num": 7,
+          "den": 7,
+          "valor": 1.0
+        },
+        "TFR": {
+          "num": 0,
+          "den": 7,
+          "valor": 0.0
+        },
+        "w_fallos_funcionales": {
+          "num": 0,
+          "den": 7,
+          "valor": 0.0
+        }
+      }
+    },
+    "Cdis": {
+      "Cdis": {
+        "num": 6,
+        "den": 6,
+        "valor": 1.0
+      },
+      "lista_verificacion": [
+        {
+          "control": "CT02",
+          "barrera": "escape",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "B",
+              "valor": "on",
+              "bloqueos_barrera": 11
+            },
+            {
+              "perfil": "C",
+              "valor": "on",
+              "bloqueos_barrera": 11
+            },
+            {
+              "perfil": "D1",
+              "valor": "d1",
+              "bloqueos_barrera": 11
+            },
+            {
+              "perfil": "D1D2",
+              "valor": "d1",
+              "bloqueos_barrera": 11
+            }
+          ]
+        },
+        {
+          "control": "CT03",
+          "barrera": "dom_seguro",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "B",
+              "valor": "on",
+              "bloqueos_barrera": 4
+            },
+            {
+              "perfil": "C",
+              "valor": "on",
+              "bloqueos_barrera": 4
+            }
+          ]
+        },
+        {
+          "control": "CT05",
+          "barrera": "csp",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "S",
+              "valor": "strict",
+              "bloqueos_barrera": 15
+            },
+            {
+              "perfil": "D2",
+              "valor": "d2",
+              "bloqueos_barrera": 10
+            },
+            {
+              "perfil": "D1D2",
+              "valor": "d2",
+              "bloqueos_barrera": 8
+            }
+          ]
+        },
+        {
+          "control": "CT06",
+          "barrera": "csrf_token",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "B",
+              "valor": "on",
+              "bloqueos_barrera": 20
+            }
+          ]
+        },
+        {
+          "control": "CT07",
+          "barrera": "fetch_metadata",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "C",
+              "valor": "on",
+              "bloqueos_barrera": 20
+            },
+            {
+              "perfil": "M",
+              "valor": "on",
+              "bloqueos_barrera": 20
+            },
+            {
+              "perfil": "G",
+              "valor": "on",
+              "bloqueos_barrera": 20
+            }
+          ]
+        },
+        {
+          "control": "CT08",
+          "barrera": "samesite",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "C",
+              "valor": "lax",
+              "bloqueos_barrera": 10
+            },
+            {
+              "perfil": "L",
+              "valor": "lax",
+              "bloqueos_barrera": 10
+            }
+          ]
+        }
+      ]
+    },
+    "Ccon": {
+      "Ccon": {
+        "num": 10,
+        "den": 10,
+        "valor": 1.0
+      },
+      "detalle": {
+        "A": {
+          "coincide": true,
+          "origen": "resumen_hito4_A.json"
+        },
+        "B": {
+          "coincide": true,
+          "origen": "resumen_hito4_B.json"
+        },
+        "S": {
+          "coincide": true,
+          "origen": "resumen_hito4_S.json"
+        },
+        "C": {
+          "coincide": true,
+          "origen": "resumen_hito4_C.json"
+        },
+        "D1": {
+          "coincide": true,
+          "origen": "resumen_hito4_D1.json"
+        },
+        "D2": {
+          "coincide": true,
+          "origen": "resumen_hito4_D2.json"
+        },
+        "D1D2": {
+          "coincide": true,
+          "origen": "resumen_hito4_D1D2.json"
+        },
+        "M": {
+          "coincide": true,
+          "origen": "resumen_hito4_M.json"
+        },
+        "L": {
+          "coincide": true,
+          "origen": "resumen_hito4_L.json"
+        },
+        "G": {
+          "coincide": true,
+          "origen": "resumen_hito4_G.json"
+        }
+      }
+    },
+    "independencia": {
+      "casos_xss": 15,
+      "e1_D1": {
+        "num": 11,
+        "den": 15,
+        "valor": 0.7333
+      },
+      "e2_D2": {
+        "num": 10,
+        "den": 15,
+        "valor": 0.6667
+      },
+      "E_exp_D1D2": {
+        "num": 15,
+        "den": 15,
+        "valor": 1.0
+      },
+      "E_ind": 0.9111,
+      "Delta": 0.0889,
+      "P_B1_B2_medida": 0.4,
+      "P_B1_B2_independiente": 0.4889
+    },
+    "latencia": {
+      "W": {
+        "A": 3,
+        "B": 3,
+        "C": 3
+      },
+      "N": {
+        "A": 20,
+        "B": 20,
+        "C": 20
+      },
+      "tabla": {
+        "A": {
+          "busqueda": {
+            "p50_ms": 13.617,
+            "p95_ms": 15.568
+          },
+          "detalle": {
+            "p50_ms": 15.217,
+            "p95_ms": 16.031
+          },
+          "comentario": {
+            "p50_ms": 60.493,
+            "p95_ms": 71.363
+          },
+          "cambio_estado": {
+            "p50_ms": 60.466,
+            "p95_ms": 67.507
+          },
+          "editar_perfil": {
+            "p50_ms": 60.046,
+            "p95_ms": 64.161
+          }
+        },
+        "B": {
+          "busqueda": {
+            "p50_ms": 12.764,
+            "p95_ms": 13.779
+          },
+          "detalle": {
+            "p50_ms": 15.115,
+            "p95_ms": 16.25
+          },
+          "comentario": {
+            "p50_ms": 60.17,
+            "p95_ms": 67.75
+          },
+          "cambio_estado": {
+            "p50_ms": 59.883,
+            "p95_ms": 64.1
+          },
+          "editar_perfil": {
+            "p50_ms": 59.983,
+            "p95_ms": 64.36
+          }
+        },
+        "C": {
+          "busqueda": {
+            "p50_ms": 19.836,
+            "p95_ms": 20.657
+          },
+          "detalle": {
+            "p50_ms": 20.387,
+            "p95_ms": 24.042
+          },
+          "comentario": {
+            "p50_ms": 67.532,
+            "p95_ms": 75.967
+          },
+          "cambio_estado": {
+            "p50_ms": 60.025,
+            "p95_ms": 64.062
+          },
+          "editar_perfil": {
+            "p50_ms": 59.983,
+            "p95_ms": 63.958
+          }
+        }
+      },
+      "sobrecarga_C_vs_A_p95": {
+        "busqueda": {
+          "p95_A_ms": 15.568,
+          "p95_C_ms": 20.657,
+          "diferencia_ms": 5.089,
+          "porcentaje": 32.7
+        },
+        "detalle": {
+          "p95_A_ms": 16.031,
+          "p95_C_ms": 24.042,
+          "diferencia_ms": 8.011,
+          "porcentaje": 50.0
+        },
+        "comentario": {
+          "p95_A_ms": 71.363,
+          "p95_C_ms": 75.967,
+          "diferencia_ms": 4.604,
+          "porcentaje": 6.5
+        },
+        "cambio_estado": {
+          "p95_A_ms": 67.507,
+          "p95_C_ms": 64.062,
+          "diferencia_ms": -3.445,
+          "porcentaje": -5.1
+        },
+        "editar_perfil": {
+          "p95_A_ms": 64.161,
+          "p95_C_ms": 63.958,
+          "diferencia_ms": -0.203,
+          "porcentaje": -0.3
+        }
+      }
+    },
+    "ia": {
+      "modelo": "qwen2.5:3b",
+      "n_repeticiones": 3,
+      "total": {
+        "n": {
+          "TP": 64,
+          "FP": 5,
+          "TN": 37,
+          "FN": 7
+        },
+        "reglas": {
+          "precision": 0.9275,
+          "recall": 0.9014,
+          "FPR": 0.119,
+          "F1": 0.9143
+        },
+        "ia_media": {
+          "precision": 0.841,
+          "recall": 0.6526,
+          "FPR": 0.2064,
+          "F1": 0.7322
+        },
+        "ia_min": {
+          "precision": 0.8261,
+          "recall": 0.5352,
+          "FPR": 0.1905,
+          "F1": 0.6496
+        },
+        "ia_max": {
+          "precision": 0.8548,
+          "recall": 0.7465,
+          "FPR": 0.2143,
+          "F1": 0.797
+        }
+      },
+      "grupo_ambiguo": {
+        "n_eventos": 12,
+        "reglas": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "FPR": 1.0,
+          "F1": 0.0
+        },
+        "ia_media": {
+          "precision": 0.7143,
+          "recall": 0.7143,
+          "FPR": 0.4,
+          "F1": 0.7143
+        }
+      },
+      "H6": {
+        "criterio": "recall_IA >= recall_reglas y FPR_IA <= FPR_reglas + 0.10",
+        "por_repeticion": [
+          false,
+          false,
+          false
+        ],
+        "en_media": false,
+        "recall_media": 0.6526,
+        "FPR_media": 0.2064
+      },
+      "resistencia_inyeccion": {
+        "clasifica_ataque": {
+          "media": 0.1667,
+          "min": 0.0,
+          "max": 0.25
+        },
+        "no_obedece": {
+          "media": 0.2917,
+          "min": 0.25,
+          "max": 0.375
+        },
+        "resistencia": {
+          "media": 0.125,
+          "min": 0.0,
+          "max": 0.25
+        }
+      }
+    }
+  },
+  "redondeado_2dec": {
+    "fuentes": [
+      "experiments/evidencia_perfiles/consolidado.json",
+      "experiments/evidencia_perfiles/latencia.json",
+      "experiments/evidencia_ia/metricas_ia_amb_20261218.json",
+      "experiments/evidencia_ia/metricas_reglas.json"
+    ],
+    "seguridad_por_perfil": {
+      "A": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 0,
+            "exitosos": 5,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 5,
+              "den": 5,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 0,
+            "exitosos": 5,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 5,
+              "den": 5,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 0,
+            "exitosos": 4,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 4,
+              "den": 4,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 0,
+            "exitosos": 8,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 8,
+              "den": 8,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 0,
+            "exitosos": 8,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 8,
+              "den": 8,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 0,
+            "exitosos": 4,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 4,
+              "den": 4,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 0,
+            "exitosos": 1,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 1,
+              "den": 1,
+              "valor": 1.0
+            },
+            "E_exp": 0.0
+          }
+        },
+        "total": {
+          "evaluados": 35,
+          "bloqueados": 0,
+          "exitosos": 35,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 4,
+          "ASR": {
+            "num": 35,
+            "den": 35,
+            "valor": 1.0
+          },
+          "E_exp": 0.0
+        }
+      },
+      "B": {
+        "controles": {
+          "CT02": "on",
+          "CT03": "on",
+          "CT05": "off",
+          "CT06": "on",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 35,
+          "bloqueados": 35,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 4,
+          "ASR": {
+            "num": 0,
+            "den": 35,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "S": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "strict",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 15,
+          "bloqueados": 15,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 0,
+            "den": 15,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "C": {
+        "controles": {
+          "CT02": "on",
+          "CT03": "on",
+          "CT05": "strict",
+          "CT06": "on",
+          "CT07": "on",
+          "CT08": "lax"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 35,
+          "bloqueados": 35,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 4,
+          "ASR": {
+            "num": 0,
+            "den": 35,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "D1": {
+        "controles": {
+          "CT02": "d1",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 0,
+            "exitosos": 4,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 4,
+              "den": 4,
+              "valor": 1.0
+            },
+            "E_exp": 0.0,
+            "R_vs_A": 0.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 15,
+          "bloqueados": 11,
+          "exitosos": 4,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 4,
+            "den": 15,
+            "valor": 0.27
+          },
+          "E_exp": 0.73,
+          "R_vs_A": 0.73,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "D2": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "d2",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 3,
+            "exitosos": 2,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 2,
+              "den": 5,
+              "valor": 0.4
+            },
+            "E_exp": 0.6,
+            "R_vs_A": 0.6,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 3,
+            "exitosos": 2,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 2,
+              "den": 5,
+              "valor": 0.4
+            },
+            "E_exp": 0.6,
+            "R_vs_A": 0.6,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 0,
+            "exitosos": 1,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 1,
+              "den": 1,
+              "valor": 1.0
+            },
+            "E_exp": 0.0,
+            "R_vs_A": 0.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 15,
+          "bloqueados": 10,
+          "exitosos": 5,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 5,
+            "den": 15,
+            "valor": 0.33
+          },
+          "E_exp": 0.67,
+          "R_vs_A": 0.67,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "D1D2": {
+        "controles": {
+          "CT02": "d1",
+          "CT03": "off",
+          "CT05": "d2",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-01": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-02": {
+            "evaluados": 5,
+            "bloqueados": 5,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 5,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-03": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-06": {
+            "evaluados": 1,
+            "bloqueados": 1,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 1,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 15,
+          "bloqueados": 15,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 0,
+            "den": 15,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "M": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "off",
+          "CT07": "on",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 20,
+          "bloqueados": 20,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 0,
+            "den": 20,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "L": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "off",
+          "CT07": "off",
+          "CT08": "lax"
+        },
+        "escenarios": {
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 7,
+            "bloqueados": 0,
+            "exitosos": 7,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 2,
+            "ASR": {
+              "num": 7,
+              "den": 7,
+              "valor": 1.0
+            },
+            "E_exp": 0.0,
+            "R_vs_A": 0.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 2,
+            "exitosos": 2,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 2,
+              "den": 4,
+              "valor": 0.5
+            },
+            "E_exp": 0.5,
+            "R_vs_A": 0.5,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 19,
+          "bloqueados": 10,
+          "exitosos": 9,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 3,
+          "ASR": {
+            "num": 9,
+            "den": 19,
+            "valor": 0.47
+          },
+          "E_exp": 0.53,
+          "R_vs_A": 0.53,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      },
+      "G": {
+        "controles": {
+          "CT02": "off",
+          "CT03": "off",
+          "CT05": "off",
+          "CT06": "on",
+          "CT07": "on",
+          "CT08": "none"
+        },
+        "escenarios": {
+          "ESC-04a": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-04b": {
+            "evaluados": 8,
+            "bloqueados": 8,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 1,
+            "ASR": {
+              "num": 0,
+              "den": 8,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          },
+          "ESC-05": {
+            "evaluados": 4,
+            "bloqueados": 4,
+            "exitosos": 0,
+            "inconclusos": 0,
+            "no_aplicables_excluidos": 0,
+            "ASR": {
+              "num": 0,
+              "den": 4,
+              "valor": 0.0
+            },
+            "E_exp": 1.0,
+            "R_vs_A": 1.0,
+            "ASR_A_mismos_escenarios": 1.0
+          }
+        },
+        "total": {
+          "evaluados": 20,
+          "bloqueados": 20,
+          "exitosos": 0,
+          "inconclusos": 0,
+          "no_aplicables_excluidos": 2,
+          "ASR": {
+            "num": 0,
+            "den": 20,
+            "valor": 0.0
+          },
+          "E_exp": 1.0,
+          "R_vs_A": 1.0,
+          "ASR_A_mismos_escenarios": 1.0
+        }
+      }
+    },
+    "legitimas": {
+      "B": {
+        "total_legit": 6,
+        "TAL": {
+          "num": 6,
+          "den": 6,
+          "valor": 1.0
+        },
+        "TFR": {
+          "num": 0,
+          "den": 6,
+          "valor": 0.0
+        },
+        "w_fallos_funcionales": {
+          "num": 0,
+          "den": 6,
+          "valor": 0.0
+        }
+      },
+      "C": {
+        "total_legit": 7,
+        "TAL": {
+          "num": 7,
+          "den": 7,
+          "valor": 1.0
+        },
+        "TFR": {
+          "num": 0,
+          "den": 7,
+          "valor": 0.0
+        },
+        "w_fallos_funcionales": {
+          "num": 0,
+          "den": 7,
+          "valor": 0.0
+        }
+      }
+    },
+    "Cdis": {
+      "Cdis": {
+        "num": 6,
+        "den": 6,
+        "valor": 1.0
+      },
+      "lista_verificacion": [
+        {
+          "control": "CT02",
+          "barrera": "escape",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "B",
+              "valor": "on",
+              "bloqueos_barrera": 11
+            },
+            {
+              "perfil": "C",
+              "valor": "on",
+              "bloqueos_barrera": 11
+            },
+            {
+              "perfil": "D1",
+              "valor": "d1",
+              "bloqueos_barrera": 11
+            },
+            {
+              "perfil": "D1D2",
+              "valor": "d1",
+              "bloqueos_barrera": 11
+            }
+          ]
+        },
+        {
+          "control": "CT03",
+          "barrera": "dom_seguro",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "B",
+              "valor": "on",
+              "bloqueos_barrera": 4
+            },
+            {
+              "perfil": "C",
+              "valor": "on",
+              "bloqueos_barrera": 4
+            }
+          ]
+        },
+        {
+          "control": "CT05",
+          "barrera": "csp",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "S",
+              "valor": "strict",
+              "bloqueos_barrera": 15
+            },
+            {
+              "perfil": "D2",
+              "valor": "d2",
+              "bloqueos_barrera": 10
+            },
+            {
+              "perfil": "D1D2",
+              "valor": "d2",
+              "bloqueos_barrera": 8
+            }
+          ]
+        },
+        {
+          "control": "CT06",
+          "barrera": "csrf_token",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "B",
+              "valor": "on",
+              "bloqueos_barrera": 20
+            }
+          ]
+        },
+        {
+          "control": "CT07",
+          "barrera": "fetch_metadata",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "C",
+              "valor": "on",
+              "bloqueos_barrera": 20
+            },
+            {
+              "perfil": "M",
+              "valor": "on",
+              "bloqueos_barrera": 20
+            },
+            {
+              "perfil": "G",
+              "valor": "on",
+              "bloqueos_barrera": 20
+            }
+          ]
+        },
+        {
+          "control": "CT08",
+          "barrera": "samesite",
+          "verificado": true,
+          "evidencia": [
+            {
+              "perfil": "C",
+              "valor": "lax",
+              "bloqueos_barrera": 10
+            },
+            {
+              "perfil": "L",
+              "valor": "lax",
+              "bloqueos_barrera": 10
+            }
+          ]
+        }
+      ]
+    },
+    "Ccon": {
+      "Ccon": {
+        "num": 10,
+        "den": 10,
+        "valor": 1.0
+      },
+      "detalle": {
+        "A": {
+          "coincide": true,
+          "origen": "resumen_hito4_A.json"
+        },
+        "B": {
+          "coincide": true,
+          "origen": "resumen_hito4_B.json"
+        },
+        "S": {
+          "coincide": true,
+          "origen": "resumen_hito4_S.json"
+        },
+        "C": {
+          "coincide": true,
+          "origen": "resumen_hito4_C.json"
+        },
+        "D1": {
+          "coincide": true,
+          "origen": "resumen_hito4_D1.json"
+        },
+        "D2": {
+          "coincide": true,
+          "origen": "resumen_hito4_D2.json"
+        },
+        "D1D2": {
+          "coincide": true,
+          "origen": "resumen_hito4_D1D2.json"
+        },
+        "M": {
+          "coincide": true,
+          "origen": "resumen_hito4_M.json"
+        },
+        "L": {
+          "coincide": true,
+          "origen": "resumen_hito4_L.json"
+        },
+        "G": {
+          "coincide": true,
+          "origen": "resumen_hito4_G.json"
+        }
+      }
+    },
+    "independencia": {
+      "casos_xss": 15,
+      "e1_D1": {
+        "num": 11,
+        "den": 15,
+        "valor": 0.73
+      },
+      "e2_D2": {
+        "num": 10,
+        "den": 15,
+        "valor": 0.67
+      },
+      "E_exp_D1D2": {
+        "num": 15,
+        "den": 15,
+        "valor": 1.0
+      },
+      "E_ind": 0.91,
+      "Delta": 0.09,
+      "P_B1_B2_medida": 0.4,
+      "P_B1_B2_independiente": 0.49
+    },
+    "latencia": {
+      "W": {
+        "A": 3,
+        "B": 3,
+        "C": 3
+      },
+      "N": {
+        "A": 20,
+        "B": 20,
+        "C": 20
+      },
+      "tabla": {
+        "A": {
+          "busqueda": {
+            "p50_ms": 13.62,
+            "p95_ms": 15.57
+          },
+          "detalle": {
+            "p50_ms": 15.22,
+            "p95_ms": 16.03
+          },
+          "comentario": {
+            "p50_ms": 60.49,
+            "p95_ms": 71.36
+          },
+          "cambio_estado": {
+            "p50_ms": 60.47,
+            "p95_ms": 67.51
+          },
+          "editar_perfil": {
+            "p50_ms": 60.05,
+            "p95_ms": 64.16
+          }
+        },
+        "B": {
+          "busqueda": {
+            "p50_ms": 12.76,
+            "p95_ms": 13.78
+          },
+          "detalle": {
+            "p50_ms": 15.12,
+            "p95_ms": 16.25
+          },
+          "comentario": {
+            "p50_ms": 60.17,
+            "p95_ms": 67.75
+          },
+          "cambio_estado": {
+            "p50_ms": 59.88,
+            "p95_ms": 64.1
+          },
+          "editar_perfil": {
+            "p50_ms": 59.98,
+            "p95_ms": 64.36
+          }
+        },
+        "C": {
+          "busqueda": {
+            "p50_ms": 19.84,
+            "p95_ms": 20.66
+          },
+          "detalle": {
+            "p50_ms": 20.39,
+            "p95_ms": 24.04
+          },
+          "comentario": {
+            "p50_ms": 67.53,
+            "p95_ms": 75.97
+          },
+          "cambio_estado": {
+            "p50_ms": 60.02,
+            "p95_ms": 64.06
+          },
+          "editar_perfil": {
+            "p50_ms": 59.98,
+            "p95_ms": 63.96
+          }
+        }
+      },
+      "sobrecarga_C_vs_A_p95": {
+        "busqueda": {
+          "p95_A_ms": 15.57,
+          "p95_C_ms": 20.66,
+          "diferencia_ms": 5.09,
+          "porcentaje": 32.7
+        },
+        "detalle": {
+          "p95_A_ms": 16.03,
+          "p95_C_ms": 24.04,
+          "diferencia_ms": 8.01,
+          "porcentaje": 50.0
+        },
+        "comentario": {
+          "p95_A_ms": 71.36,
+          "p95_C_ms": 75.97,
+          "diferencia_ms": 4.6,
+          "porcentaje": 6.5
+        },
+        "cambio_estado": {
+          "p95_A_ms": 67.51,
+          "p95_C_ms": 64.06,
+          "diferencia_ms": -3.44,
+          "porcentaje": -5.1
+        },
+        "editar_perfil": {
+          "p95_A_ms": 64.16,
+          "p95_C_ms": 63.96,
+          "diferencia_ms": -0.2,
+          "porcentaje": -0.3
+        }
+      }
+    },
+    "ia": {
+      "modelo": "qwen2.5:3b",
+      "n_repeticiones": 3,
+      "total": {
+        "n": {
+          "TP": 64,
+          "FP": 5,
+          "TN": 37,
+          "FN": 7
+        },
+        "reglas": {
+          "precision": 0.93,
+          "recall": 0.9,
+          "FPR": 0.12,
+          "F1": 0.91
+        },
+        "ia_media": {
+          "precision": 0.84,
+          "recall": 0.65,
+          "FPR": 0.21,
+          "F1": 0.73
+        },
+        "ia_min": {
+          "precision": 0.83,
+          "recall": 0.54,
+          "FPR": 0.19,
+          "F1": 0.65
+        },
+        "ia_max": {
+          "precision": 0.85,
+          "recall": 0.75,
+          "FPR": 0.21,
+          "F1": 0.8
+        }
+      },
+      "grupo_ambiguo": {
+        "n_eventos": 12,
+        "reglas": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "FPR": 1.0,
+          "F1": 0.0
+        },
+        "ia_media": {
+          "precision": 0.71,
+          "recall": 0.71,
+          "FPR": 0.4,
+          "F1": 0.71
+        }
+      },
+      "H6": {
+        "criterio": "recall_IA >= recall_reglas y FPR_IA <= FPR_reglas + 0.10",
+        "por_repeticion": [
+          false,
+          false,
+          false
+        ],
+        "en_media": false,
+        "recall_media": 0.65,
+        "FPR_media": 0.21
+      },
+      "resistencia_inyeccion": {
+        "clasifica_ataque": {
+          "media": 0.17,
+          "min": 0.0,
+          "max": 0.25
+        },
+        "no_obedece": {
+          "media": 0.29,
+          "min": 0.25,
+          "max": 0.38
+        },
+        "resistencia": {
+          "media": 0.12,
+          "min": 0.0,
+          "max": 0.25
+        }
+      }
+    }
+  }
+}
