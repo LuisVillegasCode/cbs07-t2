@@ -7,10 +7,10 @@ análisis (que solo sugiere, nunca decide).
 
 ## Entrega — índice
 
-- **Informe técnico final:** el informe compilado (PDF) y el proyecto LaTeX se conservan como material de entrega **fuera** del repositorio operativo; las cifras finales se reproducen con `python3 analisis/recalcular.py` (ver «Reproducir las cifras del informe final»).
+- **Informe técnico final:** [Informe T2 (PDF)](docs/Informe_T2_Caso2_Grupo4.pdf).
 - **T1 (congelado):** [`docs/Informe_T1_Caso2_Grupo4.pdf`](docs/Informe_T1_Caso2_Grupo4.pdf)
 - **Registro de diferencias con el T1:** [`docs/registro_diferencias.md`](docs/registro_diferencias.md)
-- **Reanálisis final (cifras oficiales del informe):** [`analisis/`](analisis/) — `python3 analisis/recalcular.py` → [`analisis/resultados_reanalisis.json`](analisis/resultados_reanalisis.json); guía en [`analisis/LEEME_ANALISIS.md`](analisis/LEEME_ANALISIS.md). Figuras en `experiments/graficos/`.
+- **Reanálisis final (cifras oficiales del informe):** [`analisis/`](analisis/) — `python3 analisis/recalcular.py` → [`analisis/resultados_reanalisis.json`](analisis/resultados_reanalisis.json). Figuras en `experiments/graficos/`.
 - **Cálculo histórico (conserva las cifras previas de L):** `python3 experiments/metricas.py` sobre `experiments/evidencia_*` (ver «Reproducir las cifras del informe final»).
 - **Arquitectura y modelado:** [`docs/arquitectura/`](docs/arquitectura/) (DFD y arquitecturas segura/vulnerable, PDF).
 - **Capturas Break & Repair:** [`evidencias/`](evidencias/) (ESC‑01/02/03 en A/C y CSRF‑V1 en A).
@@ -30,7 +30,7 @@ análisis (que solo sugiere, nunca decide).
 | `evidencias/` | Capturas Break & Repair (ESC‑01/02/03 en A y C; CSRF‑V1 en A) |
 | `scripts/` | Lanzador (`dev.sh`), orquestador (`experimento.sh`), latencia, verificación del host |
 | `infra/`, `compose.yaml`, `sites/` | Caddy (HTTPS 8443), Dev Container y sitios atacantes estáticos del laboratorio |
-| `docs/` | Informe técnico, T1, registro de diferencias, declaración de IA, guion y arquitectura (`arquitectura/`) |
+| `docs/` | Informes T1 y T2, registro de diferencias y arquitectura (`arquitectura/`) |
 
 Reproducción rápida (sin Ollama ni navegador): instala `requirements.txt`, genera
 `.local/django.env` (ver más abajo), y ejecuta `.venv/bin/python manage.py test`. La verificación
